@@ -142,7 +142,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: ig-marquee-left 48s linear infinite;
+  animation: ig-marquee-left 72s linear infinite;
 }
 
 .landing-4 .marquee-wrapper:hover .marquee-track {

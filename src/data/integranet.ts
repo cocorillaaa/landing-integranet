@@ -101,13 +101,6 @@ export const CONTACT = {
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.8214153036733!2d-116.61025668451465!3d31.857074537625103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d88d8745be4277%3A0x5fa82392a6090e88!2sIntegranet!5e0!3m2!1sen!2smx!4v1520918208987',
 };
 
-export const STATS = [
-  { value: '15+', label: 'Años operando', detail: 'Desde 2010 en B.C.' },
-  { value: '35+', label: 'Empresas y comercios', detail: 'Industria, retail, gobierno y PyMEs' },
-  { value: '24/7', label: 'Seguimiento continuo', detail: 'Consultoría y soporte permanente' },
-  { value: '100%', label: 'Redes certificadas', detail: 'Pruebas Fluke y garantía' },
-];
-
 export const METHODOLOGY_STAGES = [
   {
     step: '01',
@@ -245,6 +238,8 @@ export const TRUCKCONTROL_ERP = {
   title: 'TruckControl ERP',
   subtitle: 'Ecosistema integral para autotransporte de carga',
   experience: 'Más de 10 años de experiencia automatizando flotas y logística binacional.',
+  logo: withBase('/assets/software/truckcontrol-logo.png'),
+  logoAlt: 'Logotipo oficial de TruckControl ERP',
   diagramImage: withBase('/assets/software/truckcontrol-erp-diagram.jpg'),
   diagramAlt:
     'Diagrama General de TruckControl ERP mostrando los 17 módulos conectados alrededor del núcleo central',
@@ -391,6 +386,53 @@ export const CLIENTS: ClientLogo[] = [
   { name: 'Distribuidora JC', sector: 'Distribución · PVIntegra', src: withBase('/assets/clients/distribuidora-jc.png'), isMonochromeWhite: true },
   { name: 'Depósito Baja', sector: 'Bebidas · PVIntegra', src: withBase('/assets/clients/deposito-baja.png'), isMonochromeWhite: true },
   { name: "Mariela's Cake Shop", sector: 'Repostería · PVIntegra', src: withBase('/assets/clients/marielas-cake-shop.png'), isMonochromeWhite: true },
+  // 18 clientes reales de transporte, logística e industria · TruckControl (lista de Rubén)
+  { name: 'Tecma Group', sector: 'Logística y Transporte · TruckControl', src: withBase('/assets/clients/tecma.png'), isMonochromeWhite: true },
+  { name: 'Transportes Santa Lucía', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/santa-lucia.png'), isMonochromeWhite: true },
+  { name: 'Carolina Trucking Inc.', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/carolina-trucking.png'), isMonochromeWhite: true },
+  { name: 'DLR Autotransportes', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/dlr.png'), isMonochromeWhite: true },
+  { name: 'Duran Freight Corp', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/duran-freight.png'), isMonochromeWhite: true },
+  { name: 'In Ramírez Logistics', sector: 'Logística · TruckControl', src: withBase('/assets/clients/in-ramirez.png'), isMonochromeWhite: true },
+  { name: 'Ensenada Transport Logistic', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/etl.png'), isMonochromeWhite: true },
+  { name: 'BC Logistics', sector: 'Logística · TruckControl', src: withBase('/assets/clients/bcl.png'), isMonochromeWhite: true },
+  { name: 'ALPI Logistics', sector: 'Logística · TruckControl', src: withBase('/assets/clients/alpi.png'), isMonochromeWhite: true },
+  { name: 'NexGen Transportation', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/nexgen.png'), isMonochromeWhite: true },
+  { name: 'LU Cargo Transportes', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/lu-cargo.png'), isMonochromeWhite: true },
+  { name: 'LTI Logistics Group', sector: 'Logística · TruckControl', src: withBase('/assets/clients/lti.png'), isMonochromeWhite: true },
+  { name: 'Loras Trucking', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/loras-trucking.png'), isMonochromeWhite: true },
+  { name: 'Grupo H Transportes', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/grupo-h.png'), isMonochromeWhite: true },
+  { name: 'Transportes HARF', sector: 'Autotransporte · TruckControl', src: withBase('/assets/clients/harf.png'), isMonochromeWhite: true },
+  { name: 'ABBA Logistic', sector: 'Logística y Almacenaje · TruckControl', src: withBase('/assets/clients/abba-logistic.png'), isMonochromeWhite: true },
+  { name: 'Factory1', sector: 'Manufactura y Fulfillment · TruckControl', src: withBase('/assets/clients/factory1.png'), isMonochromeWhite: true },
+  { name: 'Plextyren', sector: 'Industria y Distribución · TruckControl', src: withBase('/assets/clients/plextyren.png'), isMonochromeWhite: true },
+];
+
+export const STATS = [
+  { value: '15+', label: 'Años operando', detail: 'Desde 2010 en B.C.' },
+  { value: `${CLIENTS.length}+`, label: 'Empresas y comercios', detail: 'Industria, transporte, retail, gobierno y PyMEs' },
+  { value: '24/7', label: 'Seguimiento continuo', detail: 'Consultoría y soporte permanente' },
+  { value: '100%', label: 'Redes certificadas', detail: 'Pruebas Fluke y garantía' },
+];
+
+export const TRUCKCONTROL_CLIENTS: { name: string; sector: string; src: string; darkTile?: boolean }[] = [
+  { name: 'Tecma Group', sector: 'Shelter y Transporte', src: withBase('/assets/clients-truck/tecma.png') },
+  { name: 'Transportes Santa Lucía', sector: 'Carga Federal', src: withBase('/assets/clients-truck/santa-lucia.png') },
+  { name: 'Carolina Trucking Inc.', sector: 'Drayage Fronterizo', src: withBase('/assets/clients-truck/carolina-trucking.png') },
+  { name: 'DLR Autotransportes', sector: 'Autotransporte', src: withBase('/assets/clients-truck/dlr.png') },
+  { name: 'Duran Freight Corp', sector: 'Carga Binacional', src: withBase('/assets/clients-truck/duran-freight.png') },
+  { name: 'In Ramírez Logistics', sector: 'Logística', src: withBase('/assets/clients-truck/in-ramirez.png'), darkTile: true },
+  { name: 'Ensenada Transport Logistic', sector: 'Transporte Refrigerado', src: withBase('/assets/clients-truck/etl.png') },
+  { name: 'BC Logistics', sector: 'C-TPAT / OEA', src: withBase('/assets/clients-truck/bcl.png') },
+  { name: 'ALPI Logistics', sector: 'Logística Binacional', src: withBase('/assets/clients-truck/alpi.png') },
+  { name: 'NexGen Transportation', sector: 'Drayage y Patios', src: withBase('/assets/clients-truck/nexgen.png') },
+  { name: 'LU Cargo Transportes', sector: 'Carga Terrestre', src: withBase('/assets/clients-truck/lu-cargo.png') },
+  { name: 'LTI Logistics Group', sector: 'Comercio Exterior', src: withBase('/assets/clients-truck/lti.png') },
+  { name: 'Loras Trucking', sector: 'Autotransporte', src: withBase('/assets/clients-truck/loras-trucking.png') },
+  { name: 'Grupo H Transportes', sector: 'Contenedores', src: withBase('/assets/clients-truck/grupo-h.png') },
+  { name: 'Transportes HARF', sector: 'Carga Especializada', src: withBase('/assets/clients-truck/harf.png') },
+  { name: 'ABBA Logistic', sector: 'Almacenaje y Carga', src: withBase('/assets/clients-truck/abba-logistic.png') },
+  { name: 'Factory1', sector: 'Fulfillment', src: withBase('/assets/clients-truck/factory1.png'), darkTile: true },
+  { name: 'Plextyren', sector: 'Industria', src: withBase('/assets/clients-truck/plextyren.png') },
 ];
 
 export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; darkTile?: boolean }[] = [

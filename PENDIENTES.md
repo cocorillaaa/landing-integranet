@@ -4,7 +4,8 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 
 ## ✅ Ya integrado en las 11 propuestas (`/` y `/landing-1` a `/landing-11`)
 - [x] **Catálogo real de Desarrollo**: **TruckControl ERP** (con Diagrama General oficial ampliable), **PVIntegra** (arquitectura cloud multi-sucursal) y **Desarrollos a la Medida e IA**.
-- [x] **14 logos reales de clientes de PVIntegra** (enviados por Diego): integrados en el marquee unificado (**35 clientes reales** en total en monocromo blanco) y en la galería a color dentro de la pestaña **PVIntegra** (`Comex`, `El Mejor Pan de Tecate`, `Café la Churrería`, `Steel Materiales`, `D'Volada`, `AD Baños Portátiles`, `Phone Center`, `Pacífico Padel Club`, `Bimba`, `Camalu Produce`, `El Trailero Taquería`, `Distribuidora JC`, `Depósito Baja` y `Mariela's Cake Shop`).
+- [x] **14 logos reales de clientes de PVIntegra** (enviados por Diego): integrados en el marquee unificado y en la galería a color dentro de la pestaña **PVIntegra** (`Comex`, `El Mejor Pan de Tecate`, `Café la Churrería`, `Steel Materiales`, `D'Volada`, `AD Baños Portátiles`, `Phone Center`, `Pacífico Padel Club`, `Bimba`, `Camalu Produce`, `El Trailero Taquería`, `Distribuidora JC`, `Depósito Baja` y `Mariela's Cake Shop`).
+- [x] **Logo oficial de TruckControl + 18 logos reales de clientes de transporte y logística** (lista de Rubén Martínez): descargados de sus sitios oficiales, limpiados en color transparente (`public/assets/clients-truck/`) y monocromo blanco (`public/assets/clients/`), integrados en la pestaña **TruckControl ERP** y en el marquee unificado (**53 clientes reales** en total: 21 PDF 2026 + 14 PVIntegra + 18 TruckControl). Incluidos: `Tecma Group`, `Transportes Santa Lucía`, `Carolina Trucking Inc.`, `DLR Autotransportes`, `Duran Freight Corp`, `In Ramírez Logistics`, `Ensenada Transport Logistic (ETL)`, `BC Logistics`, `ALPI Logistics`, `NexGen Transportation`, `LU Cargo Transportes`, `LTI Logistics Group`, `Loras Trucking`, `Grupo H Transportes`, `Transportes HARF`, `ABBA Logistic`, `Factory1` y `Plextyren`.
 - [x] **Ciclo integral de acompañamiento (`MethodologyStrip.astro`)**: *Resolvemos la problemática → Diseñamos la solución → Implementamos con rigor → Seguimiento y consultoría permanente*.
 - [x] **Landing 11 — Corporativo 2026 · Tech & IA**: fondos geométricos oscuros y arte azul wireframe reales del PDF 2026, IA desde el hero y video promocional en el primer pantallazo.
 - [x] **SEO completo y metadatos**: `description`, `keywords`, `canonical`, Open Graph (`1200×630`), Twitter Cards, geo tags de Ensenada, `Schema.org JSON-LD`, `public/robots.txt` y `public/sitemap.xml`.
@@ -13,8 +14,8 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 ---
 
 ## 1. Clientes y Logos Pendientes (Prioridad)
-- [ ] **Logos de clientes de transporte (Rubén)** para incorporarlos al marquee global y a la pestaña **TruckControl ERP**.
-- [ ] Confirmar que los **35 clientes actuales** (21 del PDF 2026 + 14 de PVIntegra) estén todos autorizados para la web pública.
+- [ ] **Clientes restantes de la lista de Rubén sin sitio/logo público descargable** (por si Rubén los comparte en PNG/SVG más adelante): `Setramak` (el sitio `setramak.com.mx` solo tiene el logo incrustado sobre foto de fondo; `setramak.com` presenta error de certificado SSL), `FIQUIN`, `Globalet`, `Miracle`, `NOE`, `Rios Express`, `Sanchotena`, `SBTR`, `Steelers` y `Wilos`.
+- [ ] Confirmar que los **53 clientes actuales** (21 del PDF 2026 + 14 de PVIntegra + 18 de TruckControl) estén todos autorizados para la web pública.
 - [ ] Solicitar versiones vectoriales (**SVG**) en alta resolución si están disponibles y confirmar si existen **testimonios actuales**.
 
 ## 2. Video Promocional y Material de Software

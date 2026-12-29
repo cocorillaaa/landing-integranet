@@ -24,7 +24,7 @@ const fontsHref =
 
 const heroStats = [
   { value: '15+', label: 'Años operando desde 2010' },
-  { value: '35+', label: 'Empresas y gobierno' },
+  { value: `${CLIENTS.length}+`, label: 'Empresas y gobierno' },
   { value: '24/7', label: 'Soporte en sitio y remoto' },
   { value: 'Fluke', label: 'Certificación en cada red' },
 ];
@@ -129,7 +129,7 @@ const [exteriorPhoto, teamPhoto, interiorPhoto] = OFFICE_GALLERY;
         <div class="l1-container mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <p class="l1-eyebrow">Confianza comprobada en Baja California</p>
           <p class="text-xs text-[#94A3B8]">
-            35 organizaciones · Manufactura, energía, salud, gobierno y vitivinícola
+            {CLIENTS.length} organizaciones · Manufactura, transporte, energía, salud y gobierno
           </p>
         </div>
 

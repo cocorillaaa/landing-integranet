@@ -1,6 +1,6 @@
 ---
 import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
-import { PROMO_VIDEO } from '../../data/integranet';
+import { CLIENTS, PROMO_VIDEO } from '../../data/integranet';
 ---
 
 <section id="l11-top" class="l11-hero border-b border-[#A0C9EE]/15">
@@ -94,7 +94,7 @@ import { PROMO_VIDEO } from '../../data/integranet';
       <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
       <span class="inline-flex items-center gap-2">
         <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
-        <strong class="font-semibold text-[#F8FAFC]">35+ clientes</strong> industria, salud y gobierno
+        <strong class="font-semibold text-[#F8FAFC]">{CLIENTS.length}+ clientes</strong> industria, transporte, salud y gobierno
       </span>
       <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
       <span class="inline-flex items-center gap-2">

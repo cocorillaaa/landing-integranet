@@ -1,0 +1,138 @@
+---
+import { COMPANY, CONTACT } from '../../data/integranet';
+---
+
+<header class="sticky top-0 z-40 border-b border-[#003463]/20 bg-[#F5F7FA]">
+  <div class="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+    <a href="#inicio" class="flex shrink-0 items-center gap-3" aria-label="Integranet — Inicio">
+      <img
+        src={COMPANY.logoWhite}
+        alt="Integranet — Innovación Tecnológica Empresarial"
+        loading="eager"
+        decoding="async"
+        class="bp-logo-dark h-10 w-auto object-contain sm:h-11"
+      />
+      <span class="hidden border-l border-[#003463]/20 pl-3 lg:block">
+        <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4E6981]">
+          Grupo JFTI Soluciones
+        </span>
+        <span class="block text-[11px] font-medium text-[#1E293B]">
+          Ensenada, B.C. · Est. 2010
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
+      <a href="#infraestructura" class="text-[13.5px] font-medium text-[#1E293B] transition-colors hover:text-[#003463]">
+        Infraestructura
+      </a>
+      <a href="#desarrollo" class="text-[13.5px] font-medium text-[#1E293B] transition-colors hover:text-[#003463]">
+        Desarrollo e IA
+      </a>
+      <a href="#respaldo" class="text-[13.5px] font-medium text-[#1E293B] transition-colors hover:text-[#003463]">
+        Instalaciones
+      </a>
+      <a href="#contacto" class="text-[13.5px] font-medium text-[#1E293B] transition-colors hover:text-[#003463]">
+        Contacto
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={CONTACT.phoneHref}
+        class="hidden text-[13px] font-semibold text-[#003463] tabular-nums transition-colors hover:text-[#002549] xl:inline-flex xl:items-center xl:gap-1.5"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        {CONTACT.phoneDisplay}
+      </a>
+
+      <span class="hidden md:inline-flex">
+        <a href="#contacto" class="bp-btn-primary !px-4 !py-2.5 !text-[13px]">
+          Cotizar proyecto
+        </a>
+      </span>
+
+      <button
+        type="button"
+        id="l7-menu-btn"
+        aria-expanded="false"
+        aria-controls="l7-mobile-nav"
+        aria-label="Abrir menú de navegación"
+        class="inline-flex h-10 w-10 items-center justify-center border border-[#003463]/25 bg-white text-[#003463] md:hidden"
+        style="border-radius: 2px;"
+      >
+        <svg id="l7-icon-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+        <svg id="l7-icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="l7-mobile-nav"
+    class="hidden border-t border-[#003463]/15 bg-[#F5F7FA] px-5 py-5 md:hidden"
+  >
+    <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
+      <a href="#infraestructura" class="border-b border-[#003463]/10 py-3 text-[15px] font-medium text-[#1E293B]">
+        Infraestructura
+      </a>
+      <a href="#desarrollo" class="border-b border-[#003463]/10 py-3 text-[15px] font-medium text-[#1E293B]">
+        Desarrollo e IA
+      </a>
+      <a href="#respaldo" class="border-b border-[#003463]/10 py-3 text-[15px] font-medium text-[#1E293B]">
+        Instalaciones y Respaldo
+      </a>
+      <a href="#contacto" class="border-b border-[#003463]/10 py-3 text-[15px] font-medium text-[#1E293B]">
+        Contacto
+      </a>
+      <div class="mt-4 flex flex-col gap-2.5">
+        <a href="#contacto" class="bp-btn-primary w-full">
+          Solicitar cotización
+        </a>
+        <a href={CONTACT.phoneHref} class="bp-btn-secondary w-full tabular-nums">
+          Llamar: {CONTACT.phoneDisplay}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('l7-menu-btn');
+  const nav = document.getElementById('l7-mobile-nav');
+  const openIcon = document.getElementById('l7-icon-open');
+  const closeIcon = document.getElementById('l7-icon-close');
+
+  if (btn && nav && openIcon && closeIcon) {
+    const closeMenu = () => {
+      nav.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    };
+
+    btn.addEventListener('click', () => {
+      const opening = nav.classList.contains('hidden');
+      nav.classList.toggle('hidden', !opening);
+      btn.setAttribute('aria-expanded', String(opening));
+      openIcon.classList.toggle('hidden', opening);
+      closeIcon.classList.toggle('hidden', !opening);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+</script>

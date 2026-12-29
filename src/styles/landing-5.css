@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Landing 5 — Slate & Steel Studio
+   Scoped strictly to .landing-5
+   Derived from Integranet 2026 PDF steel-blue surface family
+   ========================================================================== */
+
+body.landing-5 {
+  --l5-canvas: #1B2638;
+  --l5-surface: #24344D;
+  --l5-recess: #141D2B;
+  --l5-steel: #4E6981;
+  --l5-sky: #A0C9EE;
+  --l5-ink: #F8FAFC;
+  --l5-body: #DCE6F2;
+  --l5-muted: #9FB3C8;
+  --l5-rule: rgba(248, 250, 252, 0.12);
+  --l5-rule-strong: rgba(160, 201, 238, 0.35);
+
+  --l5-font-display: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --l5-font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  background-color: var(--l5-canvas);
+  color: var(--l5-body);
+  font-family: var(--l5-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.landing-5 h1,
+.landing-5 h2,
+.landing-5 h3,
+.landing-5 h4,
+.landing-5 .l5-display {
+  font-family: var(--l5-font-display);
+  color: var(--l5-ink);
+  text-wrap: wrap;
+}
+
+/* Accent emphasis inside GSAP SplitText headings — solid color only */
+.landing-5 .blur-accent {
+  color: var(--l5-sky);
+}
+
+/* Structural container */
+.landing-5 .l5-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .landing-5 .l5-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-5 .l5-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Quiet architectural kicker (no pill, no dot) */
+.landing-5 .l5-kicker {
+  display: block;
+  font-family: var(--l5-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--l5-sky);
+}
+
+/* Primary button: solid crisp white on steel slate */
+.landing-5 .l5-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: #1B2638;
+  font-family: var(--l5-font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  padding: 0.95rem 1.5rem;
+  border-radius: 2px;
+  border: 1px solid #FFFFFF;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.landing-5 .l5-btn-primary:hover {
+  background-color: #DCE6F2;
+  border-color: #DCE6F2;
+}
+
+.landing-5 .l5-btn-primary:focus-visible {
+  outline: 2px solid var(--l5-sky);
+  outline-offset: 3px;
+}
+
+.landing-5 .l5-btn-primary--sm {
+  font-size: 0.875rem;
+  padding: 0.65rem 1.125rem;
+}
+
+/* Quiet secondary underline link */
+.landing-5 .l5-link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--l5-ink);
+  font-family: var(--l5-font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--l5-steel);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.landing-5 .l5-link-quiet:hover {
+  color: var(--l5-sky);
+  border-bottom-color: var(--l5-sky);
+}
+
+.landing-5 .l5-link-quiet:focus-visible {
+  outline: 2px solid var(--l5-sky);
+  outline-offset: 3px;
+}
+
+/* Header navigation links */
+.landing-5 .l5-nav-link {
+  color: var(--l5-body);
+  font-family: var(--l5-font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 160ms ease;
+}
+
+.landing-5 .l5-nav-link:hover {
+  color: var(--l5-ink);
+}
+
+.landing-5 .l5-nav-link:focus-visible {
+  outline: 2px solid var(--l5-sky);
+  outline-offset: 4px;
+}
+
+/* Client marquee subtle background edge fade (pure #141D2B canvas match) */
+.landing-5 .l5-marquee-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-5 .l5-marquee-shell::before,
+.landing-5 .l5-marquee-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.landing-5 .l5-marquee-shell::before {
+  left: 0;
+  background: linear-gradient(to right, #141D2B, rgba(20, 29, 43, 0));
+}
+
+.landing-5 .l5-marquee-shell::after {
+  right: 0;
+  background: linear-gradient(to left, #141D2B, rgba(20, 29, 43, 0));
+}
+
+@media (min-width: 768px) {
+  .landing-5 .l5-marquee-shell::before,
+  .landing-5 .l5-marquee-shell::after {
+    width: 96px;
+  }
+}
+
+.landing-5 .l5-client-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 1.75rem;
+}
+
+.landing-5 .l5-client-logo img {
+  max-height: 36px;
+  max-width: 138px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.82;
+  transition: opacity 200ms ease;
+}
+
+.landing-5 .l5-client-logo:hover img {
+  opacity: 1;
+}
+
+/* 4-Tab Division Explorer */
+.landing-5 .l5-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--l5-rule);
+}
+
+.landing-5 .l5-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.landing-5 .l5-tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0.85rem 0.95rem 0.95rem;
+  font-family: var(--l5-font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--l5-muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.landing-5 .l5-tab:first-child {
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .landing-5 .l5-tab {
+    padding: 0.9rem 1.1rem 1rem;
+    font-size: 0.95rem;
+  }
+  .landing-5 .l5-tab:first-child {
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-5 .l5-tab {
+    padding: 0.95rem 1.45rem 1.05rem;
+    font-size: 1rem;
+  }
+  .landing-5 .l5-tab:first-child {
+    padding-left: 0;
+  }
+}
+
+.landing-5 .l5-tab:hover {
+  color: var(--l5-ink);
+}
+
+.landing-5 .l5-tab[aria-selected='true'] {
+  color: var(--l5-ink);
+  border-bottom-color: var(--l5-sky);
+}
+
+.landing-5 .l5-tab:focus-visible {
+  outline: 2px solid var(--l5-sky);
+  outline-offset: -2px;
+}
+
+.landing-5 .l5-tabpanel {
+  animation: l5PanelFade 240ms ease-out;
+}
+
+.landing-5 .l5-tabpanel[hidden] {
+  display: none;
+}
+
+@keyframes l5PanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Development pillars subtle architectural top rules */
+.landing-5 .l5-pillar {
+  border-top: 2px solid var(--l5-steel);
+  padding-top: 1.75rem;
+}
+
+.landing-5 .l5-pillar--primary {
+  border-top-color: var(--l5-sky);
+}
+
+.landing-5 .l5-pillar--editable {
+  border-top: 2px dashed rgba(160, 201, 238, 0.55);
+}
+
+/* Partner recessed tiles (clean dark surface for ALL 8 incl. Hikvision/Fortinet/Lenovo) */
+.landing-5 .l5-partner-tile {
+  background-color: var(--l5-recess);
+  border: 1px solid rgba(78, 105, 129, 0.35);
+  border-radius: 2px;
+  padding: 1.15rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 102px;
+  transition: border-color 180ms ease;
+}
+
+.landing-5 .l5-partner-logo-cisco {
+  height: 62px;
+  width: auto;
+  transform: translateY(20%);
+}
+
+.landing-5 .l5-partner-logo-hikvision {
+  height: 74px;
+  width: auto;
+  max-width: none;
+  filter: brightness(1.6) contrast(1.08);
+}
+
+.landing-5 .l5-partner-logo-unifi {
+  max-height: 46px;
+}
+
+.landing-5 .l5-partner-tile:hover {
+  border-color: var(--l5-sky);
+}
+
+/* Form controls */
+.landing-5 .l5-label {
+  display: block;
+  font-family: var(--l5-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--l5-body);
+  margin-bottom: 0.4rem;
+}
+
+.landing-5 .l5-input,
+.landing-5 .l5-select,
+.landing-5 .l5-textarea {
+  width: 100%;
+  background-color: var(--l5-recess);
+  color: var(--l5-ink);
+  border: 1px solid rgba(78, 105, 129, 0.55);
+  border-radius: 2px;
+  padding: 0.72rem 0.9rem;
+  font-family: var(--l5-font-body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: border-color 160ms ease;
+}
+
+.landing-5 .l5-input::placeholder,
+.landing-5 .l5-textarea::placeholder {
+  color: #7E96AE;
+}
+
+.landing-5 .l5-input:focus,
+.landing-5 .l5-select:focus,
+.landing-5 .l5-textarea:focus {
+  outline: none;
+  border-color: var(--l5-sky);
+}
+
+.landing-5 .l5-input[aria-invalid='true'],
+.landing-5 .l5-select[aria-invalid='true'],
+.landing-5 .l5-textarea[aria-invalid='true'] {
+  border-color: #FCA5A5;
+}
+
+.landing-5 .l5-map-frame {
+  filter: grayscale(0.32) contrast(1.03) brightness(0.92);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .landing-5 .l5-tabpanel {
+    animation: none;
+  }
+  .landing-5 .l5-client-logo img,
+  .landing-5 .l5-btn-primary,
+  .landing-5 .l5-tab,
+  .landing-5 .l5-partner-tile {
+    transition: none;
+  }
+}

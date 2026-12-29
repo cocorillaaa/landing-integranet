@@ -1,0 +1,394 @@
+---
+import { withBase } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
+import FloatingContact from '../components/shared/FloatingContact.astro';
+import Header from '../components/landing-5/Header.astro';
+import DivisionExplorer from '../components/landing-5/DivisionExplorer.astro';
+import ContactHub from '../components/landing-5/ContactHub.astro';
+import '../styles/landing-5.css';
+import {
+  COMPANY,
+  CLIENTS,
+  DEVELOPMENT_PILLARS,
+  OFFICE_GALLERY,
+  PARTNERS,
+  CERTIFICATIONS,
+} from '../data/integranet';
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap';
+---
+
+<BaseLayout
+  title="Integranet · Slate & Steel Studio | Infraestructura TI y Desarrollo con IA"
+  description="Grupo JFTI Soluciones S.A. de C.V. — Redes certificadas Fluke, fibra óptica, seguridad electrónica, software a la medida e integración con agentes de IA en Ensenada, Baja California."
+  fontsHref={fontsHref}
+  bodyClass="landing-5"
+>
+  <!-- 1. Quiet Sticky Header -->
+  <Header />
+
+  <main>
+    <!-- 2. Editorial 2-Column Hero -->
+    <section id="inicio" class="bg-[#1B2638] pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
+      <div class="l5-container">
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
+          <!-- Left: Editorial narrative -->
+          <div class="lg:col-span-7">
+            <span class="l5-kicker mb-4">Ensenada, Baja California</span>
+
+            <h1
+              data-blur-hero
+              class="text-[clamp(2.25rem,4.4vw,3.65rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#F8FAFC] mb-5"
+            >
+              Infraestructura certificada y software con <span class="blur-accent">agentes de IA</span>
+            </h1>
+
+            <p class="text-[1.05rem] sm:text-[1.12rem] text-[#DCE6F2] leading-[1.58] max-w-[54ch] mb-8">
+              Desde 2010 en <strong class="font-semibold text-[#F8FAFC]">Grupo JFTI Soluciones</strong> diseñamos, instalamos y certificamos redes, fibra óptica, seguridad electrónica y plataformas empresariales para industria, gobierno y comercio en Baja California.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-6 mb-8">
+              <a href="#contacto" class="l5-btn-primary">
+                Solicitar diagnóstico
+              </a>
+              <a href="#divisiones" class="l5-link-quiet">
+                Explorar divisiones
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+
+            <ul class="border-t border-white/12 pt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-[#9FB3C8]">
+              <li><strong class="text-[#F8FAFC] font-semibold">+15 años</strong> operando</li>
+              <li><strong class="text-[#F8FAFC] font-semibold">21+</strong> organizaciones</li>
+              <li>Certificación <strong class="text-[#F8FAFC] font-semibold">Fluke Networks</strong></li>
+              <li>Registro <strong class="text-[#F8FAFC] font-semibold">REPSE STPS</strong></li>
+            </ul>
+          </div>
+
+          <!-- Right: Authentic photography stack (matches native image ratios sharply) -->
+          <div class="lg:col-span-5 flex flex-col gap-3 max-w-[400px] lg:max-w-[420px] w-full mx-auto lg:ml-auto lg:mr-0">
+            <figure
+              data-clip-reveal
+              class="border border-[#4E6981]/50 bg-[#141D2B] overflow-hidden"
+              style="border-radius: 2px;"
+            >
+              <div class="aspect-square w-full overflow-hidden bg-[#141D2B]">
+                <img
+                  src={withBase("/assets/photos/infra-cableado-azul.jpg")}
+                  alt="Peinado y etiquetado de cableado estructurado certificado Panduit realizado por Integranet"
+                  width="400"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                  class="h-full w-full object-cover object-center"
+                />
+              </div>
+              <figcaption class="flex items-center justify-between gap-4 border-t border-white/10 bg-[#24344D] px-4 py-2.5 text-xs">
+                <span class="font-semibold text-[#F8FAFC]">Cableado estructurado Panduit</span>
+                <span class="text-[#DCE6F2] whitespace-nowrap">Obra real · B.C.</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              data-reveal
+              class="grid grid-cols-12 border border-white/12 bg-[#141D2B] overflow-hidden"
+              style="border-radius: 2px;"
+            >
+              <div class="col-span-5 aspect-[16/10] overflow-hidden bg-[#141D2B]">
+                <img
+                  src={withBase("/assets/photos/office-exterior.jpg")}
+                  alt="Fachada de las oficinas centrales de Integranet en Isla Santa Catalina 198, Ensenada"
+                  width="640"
+                  height="385"
+                  loading="eager"
+                  decoding="async"
+                  class="h-full w-full object-cover object-center"
+                />
+              </div>
+              <figcaption class="col-span-7 flex flex-col justify-center px-3.5 py-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A0C9EE]">
+                  Oficina central
+                </span>
+                <span class="text-xs font-semibold text-[#F8FAFC] leading-snug mt-0.5">
+                  Isla Santa Catalina 198
+                </span>
+                <span class="text-[11px] text-[#9FB3C8] leading-snug">
+                  Nueva Ensenada · Desde 2010
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Recessed 21-Client Infinite Marquee -->
+    <section id="clientes" aria-label="Clientes de Integranet" class="bg-[#141D2B] border-y border-white/10 py-8 lg:py-9">
+      <div class="l5-container mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#9FB3C8]">
+          Empresas e instituciones que confían en Integranet
+        </span>
+        <span class="text-sm text-[#DCE6F2]">
+          {CLIENTS.length} organizaciones en manufactura, gobierno, salud y hospitalidad
+        </span>
+      </div>
+
+      <div class="l5-marquee-shell ig-marquee-wrapper">
+        <div class="ig-marquee-track items-center">
+          {CLIENTS.map((client) => (
+            <div class="l5-client-logo" title={`${client.name} · ${client.sector}`}>
+              <img
+                src={client.src}
+                alt={client.name}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ))}
+          {CLIENTS.map((client) => (
+            <div class="l5-client-logo" aria-hidden="true">
+              <img
+                src={client.src}
+                alt=""
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive 4-Tab Division Explorer -->
+    <DivisionExplorer />
+
+    <!-- 5. Soluciones de Desarrollo & IA (3 border-top editorial columns) -->
+    <section id="desarrollo" class="bg-[#1B2638] py-14 lg:py-[4.5rem] border-t border-white/10">
+      <div class="l5-container">
+        <div class="max-w-[700px] mb-10">
+          <span class="l5-kicker mb-2.5">División Desarrollo & IA</span>
+          <h2 data-blur-reveal class="text-[clamp(1.85rem,3.3vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.025em] mb-3">
+            Software empresarial e integración con <span class="blur-accent">agentes de IA</span>
+          </h2>
+          <p class="text-[1rem] text-[#DCE6F2] leading-relaxed" data-reveal>
+            Más allá del cableado y el rack, desarrollamos sistemas propios y automatizaciones inteligentes conectadas a tus datos operativos.
+          </p>
+        </div>
+
+        <div class="grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-10" data-stagger>
+          {DEVELOPMENT_PILLARS.map((pillar, idx) => (
+            <article
+              class:list={[
+                'flex flex-col h-full',
+                idx === 0 && 'l5-pillar l5-pillar--primary',
+                idx === 1 && 'l5-pillar',
+                idx === 2 && 'l5-pillar l5-pillar--editable',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+                  {pillar.index} · {pillar.badge}
+                </span>
+              </div>
+
+              <h3 class="text-[1.4rem] font-bold leading-[1.18] tracking-[-0.018em] text-[#F8FAFC] mb-3.5">
+                {pillar.title}
+              </h3>
+
+              <p class="text-[0.98rem] text-[#DCE6F2] leading-relaxed mb-6">
+                {pillar.description}
+              </p>
+
+              <ul class="mt-auto border-t border-white/12">
+                {pillar.highlights.map((item) => (
+                  <li class="py-2.5 border-b border-white/10 text-[0.92rem] text-[#DCE6F2] flex items-start gap-2.5">
+                    <span class="text-[#A0C9EE] mt-[2px] shrink-0" aria-hidden="true">—</span>
+                    <span class={pillar.isEditablePlaceholder ? 'text-[#9FB3C8]' : ''}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {pillar.note && (
+                <p class="mt-4 bg-[#141D2B] border border-[#4E6981]/45 px-3 py-2 text-xs text-[#A0C9EE] leading-snug" style="border-radius: 2px;">
+                  {pillar.note}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <!-- Official PDF #4E6981 steel accent band -->
+        <div
+          data-reveal
+          class="mt-10 bg-[#4E6981] border border-white/15 px-6 py-6 sm:px-8 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+          style="border-radius: 2px;"
+        >
+          <div class="max-w-[640px]">
+            <p class="l5-display text-[1.25rem] sm:text-[1.45rem] font-bold leading-[1.25] tracking-[-0.015em] text-[#FFFFFF]">
+              “{COMPANY.slogans[1]}”
+            </p>
+            <p class="text-sm text-[#EDF3F8] mt-1.5">
+              Un solo socio técnico en Baja California para infraestructura física, nube y automatización con IA.
+            </p>
+          </div>
+          <a href="#contacto" class="l5-btn-primary self-start lg:self-center shrink-0">
+            Agendar sesión técnica
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Oficinas, Equipo, Partners & Certificaciones (#24344D calm elevated band) -->
+    <section id="nosotros" class="bg-[#24344D] py-14 lg:py-[4.5rem] border-t border-white/10">
+      <div class="l5-container">
+        <div class="grid gap-5 lg:grid-cols-12 lg:items-end mb-9">
+          <div class="lg:col-span-7">
+            <span class="l5-kicker mb-2.5">Oficinas, equipo y alianzas</span>
+            <h2 data-blur-reveal class="text-[clamp(1.85rem,3.3vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.025em]">
+              Base en Ensenada, <span class="blur-accent">respaldo oficial</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[0.96rem] text-[#DCE6F2] leading-relaxed" data-reveal>
+              {COMPANY.aboutShort}
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Photo strip -->
+        <div class="grid gap-5 md:grid-cols-3 mb-11" data-stagger>
+          {OFFICE_GALLERY.map((photo, idx) => (
+            <figure
+              class="flex flex-col border border-white/12 bg-[#141D2B] overflow-hidden"
+              style="border-radius: 2px;"
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#141D2B]">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="eager"
+                  decoding="async"
+                  class:list={[
+                    'h-full w-full object-cover',
+                    idx === 1 ? 'object-[center_18%]' : 'object-center',
+                  ]}
+                />
+                {photo.isPlaceholder && (
+                  <span
+                    class="absolute top-3 left-3 bg-[#141D2B]/90 border border-[#4E6981]/65 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#DCE6F2]"
+                    style="border-radius: 2px;"
+                  >
+                    Imagen de referencia
+                  </span>
+                )}
+              </div>
+              <figcaption class="px-4 py-3.5 border-t border-white/10">
+                <p class="l5-display text-[0.98rem] font-bold text-[#F8FAFC] leading-snug">
+                  {photo.title}
+                </p>
+                <p class="text-xs text-[#9FB3C8] mt-1 leading-relaxed">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <!-- 8 Official Partners inside dark #141D2B recessed tiles -->
+        <div class="border-t border-white/12 pt-9 mb-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="l5-kicker mb-1.5">Ecosistema tecnológico</span>
+              <h3 class="text-2xl font-bold text-[#F8FAFC] tracking-[-0.02em]">
+                Partners oficiales
+              </h3>
+            </div>
+            <p class="text-sm text-[#9FB3C8]">
+              8 fabricantes y plataformas con certificación y soporte directo.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5" data-stagger>
+            {PARTNERS.map((partner) => (
+              <div class="l5-partner-tile">
+                <div class="h-10 overflow-hidden flex items-center justify-center w-full">
+                  <img
+                    src={partner.src}
+                    alt={`${partner.name} — ${partner.role}`}
+                    loading="eager"
+                    decoding="async"
+                    class:list={[
+                      'w-auto object-contain',
+                      partner.name === 'Cisco' && 'l5-partner-logo-cisco',
+                      partner.name === 'Hikvision' && 'l5-partner-logo-hikvision',
+                      partner.name === 'UniFi' && 'l5-partner-logo-unifi',
+                      partner.hasColorBg && 'max-h-8 rounded-[2px]',
+                      partner.name !== 'Cisco' && partner.name !== 'Hikvision' && partner.name !== 'UniFi' && !partner.hasColorBg && 'max-h-8 max-w-[138px]',
+                    ]}
+                  />
+                </div>
+                <span class="text-[11px] font-medium text-[#9FB3C8] text-center leading-tight">
+                  {partner.role}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Compact Certifications & Acreditaciones List -->
+        <div class="border-t border-white/12 pt-9" data-reveal>
+          <div class="grid gap-8 lg:grid-cols-12 items-start">
+            <div class="lg:col-span-4">
+              <span class="l5-kicker mb-2">Cumplimiento y membresías</span>
+              <h3 class="text-2xl font-bold text-[#F8FAFC] tracking-[-0.02em] mb-3">
+                Certificaciones y registros
+              </h3>
+              <p class="text-sm text-[#DCE6F2] leading-relaxed">
+                Respaldo técnico, legal y operativo para ejecutar proyectos en planta industrial, sector salud, educación y gobierno.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8">
+              <ul class="grid sm:grid-cols-2 gap-x-8 border-t border-white/12">
+                {CERTIFICATIONS.map((cert) => (
+                  <li class="py-3.5 border-b border-white/10 flex items-start gap-2.5 text-[0.94rem] text-[#DCE6F2] leading-snug">
+                    <svg
+                      class="mt-1 shrink-0 text-[#A0C9EE]"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="square"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{cert}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Hub & Footer -->
+    <ContactHub />
+  </main>
+
+  <DemoSwitcher current={5} />
+  <FloatingContact />
+
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion(document, { headlineEffect: 'masked-words-slide' });
+  </script>
+</BaseLayout>

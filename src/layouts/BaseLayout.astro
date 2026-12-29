@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  fontsHref?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'Integranet (Grupo JFTI Soluciones) — Infraestructura TI certificada, redes, fibra óptica, seguridad electrónica, software a la medida e integración con agentes de IA en Ensenada, Baja California.',
+  fontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+  bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

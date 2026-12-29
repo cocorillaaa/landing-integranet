@@ -1,0 +1,96 @@
+---
+import { CERTIFICATIONS, COMPANY, OFFICE_GALLERY } from '../../data/integranet';
+
+const photoPos = (src: string) => {
+  if (src.includes('team-aniversario')) return 'object-[50%_26%]';
+  return 'object-center';
+};
+---
+
+<section id="presencia" class="l2-section bg-white">
+  <div class="l2-container">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="l2-eyebrow mb-3.5">{COMPANY.legalName} · Ensenada</p>
+        <h2
+          data-blur-reveal
+          class="text-[clamp(1.9rem,3.3vw,2.85rem)] font-bold leading-[1.09] tracking-[-0.03em] text-[#111827]"
+        >
+          Presencia real, equipo certificado y <span class="blur-accent">respaldo formal.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="text-[15.5px] leading-[1.65] text-[#374151]">
+          {COMPANY.aboutShort}
+        </p>
+      </div>
+    </div>
+
+    <!-- 3-photo gallery -->
+    <div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger>
+      {OFFICE_GALLERY.map((photo) => (
+        <figure class="l2-photo-card flex flex-col">
+          <div
+            class="l2-photo-frame aspect-[16/10] w-full border border-[#E2E8F0]"
+            style="border-radius: 2px; box-shadow: 5px 5px 0 rgba(13, 17, 26, 0.05);"
+            data-clip-reveal
+          >
+            <img
+              src={photo.src}
+              alt={photo.title}
+              loading="eager"
+              decoding="async"
+              class={`h-full w-full object-cover ${photoPos(photo.src)}`}
+            />
+          </div>
+          <figcaption class="mt-3.5 flex flex-col gap-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="l2-display text-[0.98rem] font-bold tracking-[-0.015em] text-[#111827]">
+                {photo.title}
+              </span>
+              {photo.isPlaceholder && (
+                <span class="shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#525D6D]">
+                  Temporal
+                </span>
+              )}
+            </div>
+            <span class="text-[13px] leading-[1.5] text-[#525D6D]">
+              {photo.caption}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Compact single-column-bordered certifications list -->
+    <div class="mt-10 grid grid-cols-1 gap-8 border-t border-[#E2E8F0] pt-9 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <p class="l2-eyebrow mb-3">Acreditaciones y membresías</p>
+        <h3 class="text-[1.45rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#111827]">
+          Cumplimiento técnico y normativo listo para industria y gobierno.
+        </h3>
+        <p class="mt-3.5 text-[14.5px] leading-[1.65] text-[#374151]">
+          Nuestros registros, constancias DC3 y alianzas de fabricante facilitan procesos de alta de proveedores, auditorías y ejecución segura en planta.
+        </p>
+        <p class="mt-5 border-l-2 border-[#003463] pl-3.5 text-[13.5px] font-medium text-[#111827]">
+          “{COMPANY.slogans[2]}”
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <ol class="border-b border-[#E2E8F0]" data-stagger>
+          {CERTIFICATIONS.map((cert, index) => (
+            <li class="flex items-baseline gap-4 border-t border-[#E2E8F0] py-2.5 sm:gap-6">
+              <span class="l2-display w-7 shrink-0 text-[12.5px] font-bold text-[#4E6981]">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="text-[14.5px] font-medium leading-[1.5] text-[#111827]">
+                {cert}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

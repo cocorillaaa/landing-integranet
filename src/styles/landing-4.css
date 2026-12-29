@@ -1,0 +1,356 @@
+/* Landing 4 — Swiss Typographic Grid (International Typographic Style) */
+/* Strict 0px corners, 1px architectural grid rules, solid surfaces, Archivo + IBM Plex Sans */
+
+.landing-4 {
+  --l4-white: #ffffff;
+  --l4-tint: #f1f5f9;
+  --l4-blue: #003463;
+  --l4-blue-deep: #00274b;
+  --l4-dark: #0d111a;
+  --l4-sky: #a0c9ee;
+  --l4-rule-light: #cbd5e1;
+  --l4-rule-strong: #0d111a;
+  --l4-rule-dark: rgba(255, 255, 255, 0.16);
+  --l4-ink: #0d111a;
+  --l4-ink-muted: #475569;
+  --l4-ink-body: #334155;
+  --l4-ink-on-dark: #ffffff;
+  --l4-ink-on-dark-muted: #cbd5e1;
+
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--l4-white);
+  color: var(--l4-ink);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+/* Enforce strict 0px Swiss corners inside landing-4 scope */
+.landing-4 *,
+.landing-4 *::before,
+.landing-4 *::after {
+  border-radius: 0px !important;
+}
+
+/* Typography helpers */
+.landing-4 .font-display {
+  font-family: 'Archivo', sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: wrap;
+}
+
+.landing-4 .font-body {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.landing-4 .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ensure SplitText targets never use text-wrap: balance */
+.landing-4 [data-blur-hero],
+.landing-4 [data-blur-reveal] {
+  text-wrap: wrap;
+}
+
+/* Solid editorial emphasis accents (NO gradients, NO bg-clip-text) */
+.landing-4 .blur-accent {
+  color: var(--l4-blue);
+}
+
+.landing-4 .surface-blue .blur-accent,
+.landing-4 .surface-dark .blur-accent {
+  color: var(--l4-sky);
+}
+
+/* Solid architectural surfaces */
+.landing-4 .surface-white {
+  background-color: var(--l4-white);
+  color: var(--l4-ink);
+}
+
+.landing-4 .surface-tint {
+  background-color: var(--l4-tint);
+  color: var(--l4-ink);
+}
+
+.landing-4 .surface-blue {
+  background-color: var(--l4-blue);
+  color: var(--l4-ink-on-dark);
+}
+
+.landing-4 .surface-dark {
+  background-color: var(--l4-dark);
+  color: var(--l4-ink-on-dark);
+}
+
+/* Swiss hairline rules */
+.landing-4 .rule-t-strong {
+  border-top: 1px solid var(--l4-rule-strong);
+}
+
+.landing-4 .rule-b-strong {
+  border-bottom: 1px solid var(--l4-rule-strong);
+}
+
+.landing-4 .rule-l-strong {
+  border-left: 1px solid var(--l4-rule-strong);
+}
+
+.landing-4 .rule-r-strong {
+  border-right: 1px solid var(--l4-rule-strong);
+}
+
+.landing-4 .rule-t-light {
+  border-top: 1px solid var(--l4-rule-light);
+}
+
+.landing-4 .rule-b-light {
+  border-bottom: 1px solid var(--l4-rule-light);
+}
+
+.landing-4 .rule-l-light {
+  border-left: 1px solid var(--l4-rule-light);
+}
+
+.landing-4 .rule-r-light {
+  border-right: 1px solid var(--l4-rule-light);
+}
+
+.landing-4 .rule-t-dark {
+  border-top: 1px solid var(--l4-rule-dark);
+}
+
+.landing-4 .rule-b-dark {
+  border-bottom: 1px solid var(--l4-rule-dark);
+}
+
+.landing-4 .rule-l-dark {
+  border-left: 1px solid var(--l4-rule-dark);
+}
+
+.landing-4 .rule-r-dark {
+  border-right: 1px solid var(--l4-rule-dark);
+}
+
+/* Logo contrast helpers */
+.landing-4 .logo-black {
+  filter: brightness(0);
+}
+
+/* Client marquee cells */
+.landing-4 .marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ig-marquee-left 48s linear infinite;
+}
+
+.landing-4 .marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.landing-4 .client-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 196px;
+  height: 92px;
+  padding: 0 28px;
+  border-right: 1px solid var(--l4-rule-dark);
+  transition: background-color 180ms ease;
+}
+
+.landing-4 .client-cell:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.landing-4 .client-cell img {
+  max-height: 40px;
+  max-width: 136px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 180ms ease;
+}
+
+.landing-4 .client-cell:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .landing-4 .client-cell {
+    width: 164px;
+    height: 80px;
+    padding: 0 20px;
+  }
+  .landing-4 .client-cell img {
+    max-height: 34px;
+    max-width: 118px;
+  }
+}
+
+/* Expandable hairline matrix (accordion) */
+.landing-4 .matrix-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-4 .matrix-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.landing-4 .matrix-panel-inner {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 360ms ease;
+}
+
+.landing-4 .matrix-panel[data-open='true'] .matrix-panel-inner {
+  visibility: visible;
+}
+
+.landing-4 .matrix-toggle-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.landing-4 .matrix-toggle-icon::before,
+.landing-4 .matrix-toggle-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: translateY(-50%);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+.landing-4 .matrix-toggle-icon::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.landing-4 .matrix-trigger[aria-expanded='true'] .matrix-toggle-icon::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+.landing-4 .matrix-trigger {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.landing-4 .matrix-trigger:hover {
+  background-color: var(--l4-tint);
+}
+
+.landing-4 .matrix-trigger[aria-expanded='true'] {
+  background-color: var(--l4-tint);
+}
+
+/* Sharp Swiss buttons */
+.landing-4 .btn-solid-blue {
+  background-color: var(--l4-blue);
+  color: var(--l4-white);
+  border: 1px solid var(--l4-blue);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.landing-4 .btn-solid-blue:hover {
+  background-color: var(--l4-dark);
+  border-color: var(--l4-dark);
+}
+
+.landing-4 .btn-outline-dark {
+  background-color: transparent;
+  color: var(--l4-dark);
+  border: 1px solid var(--l4-dark);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.landing-4 .btn-outline-dark:hover {
+  background-color: var(--l4-dark);
+  color: var(--l4-white);
+}
+
+.landing-4 .btn-invert-white {
+  background-color: var(--l4-white);
+  color: var(--l4-blue);
+  border: 1px solid var(--l4-white);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.landing-4 .btn-invert-white:hover {
+  background-color: var(--l4-dark);
+  border-color: var(--l4-dark);
+  color: var(--l4-white);
+}
+
+/* Minimal border-bottom form fields */
+.landing-4 .swiss-input {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--l4-ink);
+  padding: 12px 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--l4-ink);
+  outline: none;
+  transition: border-color 180ms ease;
+}
+
+.landing-4 .swiss-input::placeholder {
+  color: #64748b;
+}
+
+.landing-4 .swiss-input:focus {
+  border-bottom-color: var(--l4-blue);
+  border-bottom-width: 2px;
+  padding-bottom: 11px;
+}
+
+/* Tasteful architectural map tint */
+.landing-4 .map-frame {
+  filter: grayscale(0.38) contrast(1.04);
+  transition: filter 260ms ease;
+}
+
+.landing-4 .map-frame:hover {
+  filter: grayscale(0) contrast(1);
+}
+
+/* Accessible focus outlines (strictly square) */
+.landing-4 :focus-visible {
+  outline: 2px solid var(--l4-blue);
+  outline-offset: -2px;
+}
+
+.landing-4 .surface-blue :focus-visible,
+.landing-4 .surface-dark :focus-visible {
+  outline: 2px solid var(--l4-sky);
+  outline-offset: -2px;
+}
+
+/* Scroll margin for sticky header */
+.landing-4 section[id],
+.landing-4 footer[id] {
+  scroll-margin-top: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-4 .marquee-track {
+    animation: none;
+  }
+  .landing-4 .matrix-panel,
+  .landing-4 .matrix-panel-inner,
+  .landing-4 .matrix-toggle-icon::before,
+  .landing-4 .matrix-toggle-icon::after {
+    transition: none;
+  }
+}

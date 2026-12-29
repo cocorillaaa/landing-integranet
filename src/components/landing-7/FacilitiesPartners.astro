@@ -1,0 +1,145 @@
+---
+import { CERTIFICATIONS, OFFICE_GALLERY, PARTNERS } from '../../data/integranet';
+
+const darkCellPartners = new Set(['Hikvision', 'Fortinet', 'Lenovo']);
+
+// Optical sizing calibration for each partner PNG based on its inner opaque bounding box
+const partnerImgClass: Record<string, string> = {
+  Hikvision: 'h-[126px] w-auto max-w-none brightness-[1.55] saturate-[1.15]',
+  Cisco: 'h-[86px] w-auto max-w-none translate-y-[24%]',
+  Panduit: 'max-h-10 w-auto max-w-[144px]',
+  AWS: 'max-h-9 w-auto max-w-[100px]',
+  UniFi: 'h-[86px] w-auto max-w-none',
+  Fortinet: 'max-h-12 w-auto max-w-[172px]',
+  'Dell Technologies': 'max-h-8 w-auto max-w-[136px]',
+  Lenovo: 'max-h-8 w-auto max-w-[116px]',
+};
+---
+
+<section id="respaldo" class="bp-paper-grid scroll-mt-[72px] py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-6 border-b border-[#003463]/20 pb-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="bp-label mb-3 text-[#003463]">Instalaciones, Equipo y Respaldo</p>
+        <h2
+          data-blur-reveal
+          class="bp-display text-[2rem] font-bold leading-[1.1] tracking-[-0.025em] text-[#0D111A] sm:text-[2.5rem] lg:text-[2.875rem]"
+        >
+          Presencia real en Ensenada y <span class="blur-accent">alianzas oficiales.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-[0.95rem] leading-[1.6] text-[#4E6981] lg:ml-auto lg:max-w-sm">
+          Más de 15 años operando con base propia, cuadrillas certificadas y respaldo directo de fabricantes líderes.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3-photo strip -->
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3" data-clip-reveal>
+      {OFFICE_GALLERY.map((photo, idx) => (
+        <figure
+          class:list={[
+            'flex flex-col border bg-white p-2',
+            photo.isPlaceholder ? 'border-dashed border-[#003463]/35' : 'border-[#003463]/20',
+          ]}
+          style="border-radius: 2px;"
+        >
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#E2E8F0]">
+            <img
+              src={photo.src}
+              alt={photo.title}
+              loading="eager"
+              decoding="async"
+              class:list={[
+                'h-full w-full object-cover',
+                idx === 1 ? 'object-top' : 'object-center',
+              ]}
+            />
+          </div>
+          <figcaption class="flex flex-1 flex-col justify-between gap-1 px-2 pb-2 pt-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="bp-display text-[0.95rem] font-bold text-[#0D111A]">
+                {photo.title}
+              </span>
+              {photo.isPlaceholder && (
+                <span class="shrink-0 border border-[#003463]/25 bg-[#F5F7FA] px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#4E6981]">
+                  Temporal
+                </span>
+              )}
+            </div>
+            <span class="text-[12.5px] leading-[1.45] text-[#4E6981]">{photo.caption}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- 8 Official Partners Grid -->
+    <div class="mt-12">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <p class="bp-label text-[#003463]">Alianzas Oficiales · 8 Partners Tecnológicos</p>
+        <p class="text-[12px] text-[#4E6981]">Distribuidores e integradores certificados</p>
+      </div>
+
+      <div class="grid grid-cols-2 border-l border-t border-[#003463]/20 sm:grid-cols-4" data-stagger>
+        {PARTNERS.map((partner) => {
+          const isDarkCell = darkCellPartners.has(partner.name);
+          return (
+            <div
+              class:list={[
+                'flex flex-col items-center justify-between gap-3 border-b border-r border-[#003463]/20 px-4 py-6 text-center',
+                isDarkCell ? 'bg-[#0D111A] text-white' : 'bg-white text-[#1E293B]',
+              ]}
+            >
+              <div class="flex h-12 w-full items-center justify-center overflow-hidden">
+                <img
+                  src={partner.src}
+                  alt={partner.name}
+                  loading="eager"
+                  decoding="async"
+                  class:list={[
+                    'object-contain',
+                    partnerImgClass[partner.name] || 'max-h-10 max-w-[132px]',
+                    isDarkCell ? '' : 'bp-partner-light',
+                  ]}
+                />
+              </div>
+              <span
+                class:list={[
+                  'text-[11px] font-medium tracking-[0.02em]',
+                  isDarkCell ? 'text-[#CBD5E1]' : 'text-[#4E6981]',
+                ]}
+              >
+                {partner.role}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Compact Certifications List -->
+    <div class="mt-10 border border-[#003463]/20 bg-white" style="border-radius: 2px;" data-reveal>
+      <div class="flex flex-col gap-1 border-b border-[#003463]/15 bg-[#F8FAFC] px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <span class="bp-label text-[#003463]">Acreditaciones, Membresías y Registros Vigentes</span>
+        <span class="text-[11.5px] font-medium text-[#4E6981] tabular-nums">{CERTIFICATIONS.length} credenciales</span>
+      </div>
+      <ul class="grid grid-cols-1 divide-y divide-[#003463]/12 md:grid-cols-2 md:divide-y-0">
+        {CERTIFICATIONS.map((cert, i) => (
+          <li
+            class:list={[
+              'flex items-start gap-3 px-6 py-3.5 text-[0.875rem] leading-[1.45] text-[#1E293B]',
+              i % 2 === 1 ? 'md:border-l md:border-[#003463]/12' : '',
+              i >= 2 ? 'md:border-t md:border-[#003463]/12' : '',
+            ]}
+          >
+            <span class="bp-index mt-0.5 shrink-0 text-[11.5px] text-[#003463]">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span>{cert}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

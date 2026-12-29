@@ -1,0 +1,51 @@
+---
+import { CLIENTS } from '../../data/integranet';
+
+const getSlug = (src: string) => {
+  const filename = src.split('/').pop() ?? '';
+  return filename.replace('.png', '');
+};
+
+const repeatedClients = [...CLIENTS, ...CLIENTS];
+---
+
+<section
+  class="border-y border-[#1E2C42] bg-[#0B1320] py-7 md:py-9"
+  aria-label="Clientes e instituciones que confían en Integranet"
+>
+  <div class="l3-container">
+    <div class="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+      <p class="l3-eyebrow text-[#8DA2B8]">
+        Empresas e instituciones que confían en nuestra ingeniería
+      </p>
+      <p class="text-[13px] text-[#8DA2B8]">
+        {CLIENTS.length} organizaciones · Industria, salud, gobierno y sector vitivinícola
+      </p>
+    </div>
+  </div>
+
+  <div class="l3-container px-0 sm:px-[clamp(1.25rem,4vw,3rem)]">
+    <div class="ig-marquee-wrapper l3-marquee-mask" role="region" aria-label="Carrusel de logotipos de clientes">
+      <div class="ig-marquee-track items-center gap-6 md:gap-8">
+        {repeatedClients.map((client, idx) => {
+          const isDuplicate = idx >= CLIENTS.length;
+          const slug = getSlug(client.src);
+          return (
+            <div
+              class={`l3-marquee-item l3-client-${slug}`}
+              title={`${client.name} — ${client.sector}`}
+              aria-hidden={isDuplicate ? 'true' : undefined}
+            >
+              <img
+                src={client.src}
+                alt={isDuplicate ? '' : `${client.name} (${client.sector})`}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>

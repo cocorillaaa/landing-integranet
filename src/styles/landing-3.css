@@ -1,0 +1,462 @@
+/* Landing 3 — Navy Editorial Serif (scoped strictly to .landing-3) */
+
+.landing-3 {
+  --l3-navy: #0B1320;
+  --l3-navy-deep: #080E18;
+  --l3-navy-surface: #111C2E;
+  --l3-navy-rule: #1E2C42;
+  --l3-ivory: #F7F8FA;
+  --l3-white: #FFFFFF;
+  --l3-accent-light: #003463;
+  --l3-accent-dark: #A0C9EE;
+  --l3-steel: #4E6981;
+  --l3-rule: #D5DCE4;
+  --l3-ink: #0B1320;
+  --l3-ink-muted: #334155;
+  --l3-ink-soft: #4E6981;
+  --l3-on-dark: #F7F8FA;
+  --l3-on-dark-muted: #C4D0DE;
+  --l3-on-dark-soft: #8DA2B8;
+
+  --l3-font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --l3-font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  background-color: var(--l3-navy);
+  color: var(--l3-ink);
+  font-family: var(--l3-font-sans);
+  overflow-x: clip;
+}
+
+.landing-3 * {
+  box-sizing: border-box;
+}
+
+.landing-3 :focus-visible {
+  outline: 2px solid var(--l3-accent-dark);
+  outline-offset: 2px;
+}
+
+.landing-3 .l3-light-band :focus-visible {
+  outline: 2px solid var(--l3-accent-light);
+  outline-offset: 2px;
+}
+
+/* Container */
+.landing-3 .l3-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Display typography — NEVER use text-wrap: balance on SplitText targets */
+.landing-3 .l3-serif {
+  font-family: var(--l3-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+.landing-3 .l3-hero-h1 {
+  font-family: var(--l3-font-serif);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 5.4vw, 4.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: var(--l3-on-dark);
+  text-wrap: wrap;
+}
+
+.landing-3 .l3-section-h2 {
+  font-family: var(--l3-font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.9vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+/* Emphasis word targeted by GSAP SplitText (.blur-accent) — SOLID accent only, never gradient */
+.landing-3 .l3-hero-h1 .blur-accent {
+  font-style: italic;
+  color: var(--l3-accent-dark);
+  padding-right: 0.08em;
+}
+
+.landing-3 .l3-section-h2 .blur-accent {
+  font-style: italic;
+  color: var(--l3-accent-light);
+  padding-right: 0.06em;
+}
+
+.landing-3 .l3-eyebrow {
+  font-family: var(--l3-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Quiet links & buttons */
+.landing-3 .l3-btn-primary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  background-color: var(--l3-ivory);
+  color: var(--l3-navy);
+  font-family: var(--l3-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--l3-ivory);
+  border-radius: 1px;
+  text-decoration: none;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+}
+
+.landing-3 .l3-btn-primary-dark:hover {
+  background-color: var(--l3-accent-dark);
+  border-color: var(--l3-accent-dark);
+  color: var(--l3-navy);
+}
+
+.landing-3 .l3-btn-primary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.9rem 1.85rem;
+  background-color: var(--l3-navy);
+  color: var(--l3-ivory);
+  font-family: var(--l3-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--l3-navy);
+  border-radius: 1px;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+}
+
+.landing-3 .l3-btn-primary-light:hover {
+  background-color: var(--l3-accent-light);
+  border-color: var(--l3-accent-light);
+}
+
+.landing-3 .l3-btn-ghost-nav {
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--l3-steel);
+  border-radius: 1px;
+  color: var(--l3-ivory);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.landing-3 .l3-btn-ghost-nav:hover {
+  background-color: var(--l3-ivory);
+  border-color: var(--l3-ivory);
+  color: var(--l3-navy);
+}
+
+.landing-3 .l3-underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.landing-3 .l3-underline-link:hover {
+  opacity: 0.78;
+}
+
+/* Header & anchor scroll offset */
+.landing-3 section[id] {
+  scroll-margin-top: 72px;
+}
+
+.landing-3 .l3-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--l3-navy);
+  border-bottom: 1px solid var(--l3-navy-rule);
+}
+
+/* Client marquee edge mask (opacity mask only, no colored glow) */
+.landing-3 .l3-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.landing-3 .l3-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 52px;
+  width: 152px;
+  padding-inline: 1rem;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+}
+
+.landing-3 .l3-marquee-item:hover {
+  opacity: 1;
+}
+
+.landing-3 .l3-marquee-item img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 36px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+/* Optical sizing for client PNGs with generous square whitespace or extreme aspect ratio */
+.landing-3 .l3-client-epione img {
+  max-height: 112px;
+  max-width: 128px;
+}
+
+.landing-3 .l3-client-sirona img {
+  max-height: 108px;
+  max-width: 128px;
+}
+
+.landing-3 .l3-client-sempra-infrastructure img {
+  max-height: 68px;
+  max-width: 126px;
+}
+
+.landing-3 .l3-client-em-manufacturing img {
+  max-height: 56px;
+  max-width: 112px;
+}
+
+.landing-3 .l3-client-holiday-inn-express img {
+  max-height: 54px;
+  max-width: 112px;
+}
+
+.landing-3 .l3-client-hutchison-ports img,
+.landing-3 .l3-client-closure-systems img,
+.landing-3 .l3-client-the-shops-landmark img,
+.landing-3 .l3-client-thor-urbana img {
+  max-height: 34px;
+  max-width: 132px;
+}
+
+.landing-3 .l3-client-crown img,
+.landing-3 .l3-client-chirey-ensenada img,
+.landing-3 .l3-client-universidad-xochicalco img {
+  max-height: 34px;
+  max-width: 122px;
+}
+
+.landing-3 .l3-client-domecq img,
+.landing-3 .l3-client-bodegas-santo-tomas img,
+.landing-3 .l3-client-fender img,
+.landing-3 .l3-client-nissan-ensenada img {
+  max-height: 44px;
+  max-width: 112px;
+}
+
+/* Infraestructura numbered editorial rows */
+.landing-3 .l3-infra-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: clamp(1.75rem, 3vw, 2.35rem);
+  border-top: 1px solid var(--l3-rule);
+}
+
+.landing-3 .l3-infra-row:last-child {
+  border-bottom: 1px solid var(--l3-rule);
+}
+
+@media (min-width: 1024px) {
+  .landing-3 .l3-infra-row {
+    grid-template-columns: 68px minmax(0, 1fr) 368px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.landing-3 .l3-infra-index {
+  font-family: var(--l3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.2vw, 3.75rem);
+  line-height: 0.9;
+  color: var(--l3-accent-light);
+  letter-spacing: -0.03em;
+}
+
+/* Desarrollo 3-column rule treatment */
+.landing-3 .l3-dev-col {
+  border-top: 2px solid var(--l3-accent-light);
+  padding-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-3 .l3-dev-col--editable {
+  border: 1px dashed #7A8FA6;
+  background-color: var(--l3-ivory);
+  padding: 1.75rem 1.5rem;
+}
+
+/* Official Partners crisp #0B1320 frame tiles */
+.landing-3 .l3-partner-tile {
+  background-color: var(--l3-navy);
+  border: 1px solid var(--l3-navy-rule);
+  border-radius: 1px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82px;
+  padding: 0.75rem 1.1rem;
+  position: relative;
+}
+
+.landing-3 .l3-partner-tile img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Optical sizing & centering per partner PNG based on exact alpha bbox */
+.landing-3 .l3-partner-hikvision img {
+  height: 118px;
+  width: auto;
+  max-width: none;
+  transform: translateY(-2px);
+}
+
+.landing-3 .l3-partner-fortinet img {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+}
+
+.landing-3 .l3-partner-cisco img {
+  height: 86px;
+  width: auto;
+  max-width: none;
+  transform: translateY(20px);
+}
+
+.landing-3 .l3-partner-panduit img {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+
+.landing-3 .l3-partner-aws img {
+  height: 34px;
+  width: auto;
+  max-width: 100%;
+}
+
+.landing-3 .l3-partner-unifi img {
+  height: 76px;
+  width: auto;
+  max-width: none;
+  transform: translateY(-2px);
+}
+
+.landing-3 .l3-partner-dell img {
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+}
+
+.landing-3 .l3-partner-lenovo img {
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Quiet editorial form controls */
+.landing-3 .l3-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--l3-ink-soft);
+  margin-bottom: 0.45rem;
+}
+
+.landing-3 .l3-input,
+.landing-3 .l3-select,
+.landing-3 .l3-textarea {
+  width: 100%;
+  background-color: var(--l3-white);
+  border: 0;
+  border-bottom: 1px solid #B8C4D1;
+  border-radius: 0;
+  padding: 0.72rem 0.1rem;
+  font-family: var(--l3-font-sans);
+  font-size: 0.9375rem;
+  color: var(--l3-ink);
+  transition: border-color 0.2s ease;
+}
+
+.landing-3 .l3-input::placeholder,
+.landing-3 .l3-textarea::placeholder {
+  color: #8A99AA;
+}
+
+.landing-3 .l3-input:focus,
+.landing-3 .l3-select:focus,
+.landing-3 .l3-textarea:focus {
+  outline: none;
+  border-bottom-color: var(--l3-accent-light);
+}
+
+/* Subtle muted map presentation that restores full saturation on hover */
+.landing-3 .l3-map-frame {
+  border: 1px solid var(--l3-rule);
+  border-radius: 1px;
+  overflow: hidden;
+  background-color: var(--l3-ivory);
+}
+
+.landing-3 .l3-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.75) contrast(1.03);
+  transition: filter 0.35s ease;
+}
+
+.landing-3 .l3-map-frame:hover iframe,
+.landing-3 .l3-map-frame:focus-within iframe {
+  filter: grayscale(0) contrast(1);
+}
+
+/* Ensure subtle smooth animation on editorial marquee slower pace */
+.landing-3 .ig-marquee-track {
+  animation-duration: 54s;
+}

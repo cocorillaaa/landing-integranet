@@ -1,0 +1,115 @@
+---
+import { COMPANY } from '../../data/integranet';
+
+const navLinks = [
+  { label: 'Infraestructura', href: '#infraestructura' },
+  { label: 'Desarrollo e IA', href: '#desarrollo' },
+  { label: 'Nosotros', href: '#presencia' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="l2-header">
+  <div class="l2-container flex h-[72px] items-center justify-between gap-6">
+    <a
+      href="#inicio"
+      aria-label="Integranet — Inicio"
+      class="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#003463]"
+    >
+      <img
+        src={COMPANY.logoWhite}
+        alt="Integranet — Innovación Tecnológica Empresarial"
+        loading="eager"
+        decoding="async"
+        class="l2-logo-black h-11 w-auto object-contain"
+      />
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-7 lg:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-[14px] font-medium text-[#374151] transition-colors hover:text-[#003463]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <span class="hidden md:inline-flex">
+        <a href="#contacto" class="l2-btn-primary !py-2.5 !px-4 !text-[13px]">
+          Cotizar proyecto
+        </a>
+      </span>
+
+      <button
+        type="button"
+        id="l2-mobile-toggle"
+        aria-expanded="false"
+        aria-controls="l2-mobile-menu"
+        aria-label="Abrir menú de navegación"
+        class="flex h-10 w-10 items-center justify-center border border-[#E2E8F0] text-[#111827] transition-colors hover:border-[#003463] hover:text-[#003463] lg:hidden cursor-pointer"
+        style="border-radius: 2px;"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="l2-mobile-menu"
+    hidden
+    class="border-t border-[#E2E8F0] bg-white lg:hidden"
+  >
+    <div class="l2-container flex flex-col py-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-l2-mobile-link
+          class="border-b border-[#E2E8F0] py-3 text-[15px] font-medium text-[#111827] transition-colors hover:text-[#003463]"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#contacto"
+        data-l2-mobile-link
+        class="l2-btn-primary mt-4 w-full justify-center"
+      >
+        Cotizar proyecto
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('l2-mobile-toggle');
+  const menu = document.getElementById('l2-mobile-menu');
+  if (toggle && menu) {
+    const close = () => {
+      menu.setAttribute('hidden', '');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    toggle.addEventListener('click', () => {
+      const isOpen = !menu.hasAttribute('hidden');
+      if (isOpen) {
+        close();
+      } else {
+        menu.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+    menu.querySelectorAll('[data-l2-mobile-link]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+</script>

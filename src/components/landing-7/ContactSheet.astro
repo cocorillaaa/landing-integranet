@@ -1,0 +1,392 @@
+---
+import { COMPANY, CONTACT } from '../../data/integranet';
+---
+
+<section id="contacto" class="scroll-mt-[72px] border-t border-[#003463]/20 bg-white py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="mb-10 max-w-2xl">
+      <p class="bp-label mb-3 text-[#003463]">Contacto Directo · Ensenada, B.C.</p>
+      <h2
+        data-blur-reveal
+        class="bp-display text-[2rem] font-bold leading-[1.1] tracking-[-0.025em] text-[#0D111A] sm:text-[2.5rem] lg:text-[2.875rem]"
+      >
+        Hablemos de su próximo <span class="blur-accent">proyecto.</span>
+      </h2>
+      <p class="mt-3 text-[0.975rem] leading-[1.6] text-[#4E6981]">
+        Comparta el alcance de su requerimiento en infraestructura, seguridad electrónica o desarrollo con IA. Respondemos directamente desde nuestro equipo técnico en Ensenada.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Left: Technical contact sheet + Map -->
+      <div class="flex flex-col border border-[#003463]/20 bg-[#F5F7FA] lg:col-span-5" style="border-radius: 2px;" data-reveal>
+        <div class="border-b border-[#003463]/15 bg-[#003463] px-6 py-3.5 text-white">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+            Ficha de contacto directo
+          </span>
+        </div>
+
+        <dl class="divide-y divide-[#003463]/14 px-6">
+          <div class="py-4">
+            <dt class="text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#4E6981]">
+              Teléfono oficina
+            </dt>
+            <dd class="mt-1">
+              <a
+                href={CONTACT.phoneHref}
+                class="bp-display text-[1.125rem] font-bold text-[#0D111A] tabular-nums transition-colors hover:text-[#003463]"
+              >
+                {CONTACT.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+
+          <div class="py-4">
+            <dt class="text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#4E6981]">
+              WhatsApp empresarial
+            </dt>
+            <dd class="mt-1 flex items-center justify-between gap-3">
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bp-display text-[1.125rem] font-bold text-[#0D111A] tabular-nums transition-colors hover:text-[#003463]"
+              >
+                {CONTACT.whatsappDisplay}
+              </a>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border border-[#003463]/25 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#003463] transition-colors hover:bg-[#003463] hover:text-white"
+                style="border-radius: 2px;"
+              >
+                Abrir chat
+              </a>
+            </dd>
+          </div>
+
+          <div class="py-4">
+            <dt class="text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#4E6981]">
+              Correo electrónico
+            </dt>
+            <dd class="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={CONTACT.emailHref}
+                class="break-all text-[0.9125rem] font-semibold text-[#003463] hover:underline"
+              >
+                {CONTACT.email}
+              </a>
+              <button
+                type="button"
+                id="l7-copy-email"
+                data-email={CONTACT.email}
+                class="inline-flex shrink-0 items-center gap-1.5 border border-[#003463]/25 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#003463] transition-colors hover:bg-[#003463] hover:text-white cursor-pointer"
+                style="border-radius: 2px;"
+              >
+                <span id="l7-copy-label">Copiar</span>
+              </button>
+            </dd>
+          </div>
+
+          <div class="py-4">
+            <dt class="text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#4E6981]">
+              Ubicación
+            </dt>
+            <dd class="mt-1 text-[0.9rem] leading-[1.5] text-[#1E293B]">
+              {CONTACT.addressLine1}<br />
+              {CONTACT.addressLine2}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-1 flex-col border-t border-[#003463]/18 bg-[#E2E8F0]">
+          <iframe
+            title="Ubicación de Integranet en Ensenada, Baja California"
+            src={CONTACT.mapsEmbedUrl}
+            class="block h-[240px] w-full flex-1 border-0 lg:min-h-[260px]"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right: Clean working client-side form -->
+      <div class="border border-[#003463]/20 bg-white p-6 sm:p-8 lg:col-span-7" style="border-radius: 2px;" data-reveal>
+        <div class="mb-6 flex items-center justify-between border-b border-[#003463]/14 pb-4">
+          <span class="bp-label text-[#003463]">Solicitud de cotización o diagnóstico</span>
+          <span class="text-[11.5px] text-[#4E6981]">Campos requeridos *</span>
+        </div>
+
+        <form id="l7-contact-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="l7-name" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+                Nombre completo *
+              </label>
+              <input
+                id="l7-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Ing. Laura Mendoza"
+                class="bp-field"
+              />
+            </div>
+
+            <div>
+              <label for="l7-company" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+                Empresa u organización
+              </label>
+              <input
+                id="l7-company"
+                name="company"
+                type="text"
+                placeholder="Nombre de su empresa"
+                class="bp-field"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="l7-email" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+                Correo electrónico *
+              </label>
+              <input
+                id="l7-email"
+                name="email"
+                type="email"
+                required
+                placeholder="nombre@empresa.com"
+                class="bp-field"
+              />
+            </div>
+
+            <div>
+              <label for="l7-phone" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+                Teléfono o WhatsApp
+              </label>
+              <input
+                id="l7-phone"
+                name="phone"
+                type="tel"
+                placeholder="646 000 00 00"
+                class="bp-field"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="l7-topic" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+              Área de interés
+            </label>
+            <select id="l7-topic" name="topic" class="bp-field">
+              <option value="Conectividad, Redes y Fibra Óptica">Conectividad, Redes y Fibra Óptica</option>
+              <option value="Seguridad Electrónica, CCTV y Energía">Seguridad Electrónica, CCTV y Energía</option>
+              <option value="Servidores, Nube y Soporte TI">Servidores, Nube y Soporte TI</option>
+              <option value="Integración con Agentes de IA">Integración con Agentes de IA</option>
+              <option value="Desarrollo de Software a la Medida">Desarrollo de Software a la Medida</option>
+              <option value="Proyecto Integral (Infraestructura + IA)">Proyecto Integral (Infraestructura + IA)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="l7-message" class="mb-1.5 block text-[12.5px] font-semibold text-[#1E293B]">
+              Breve descripción del requerimiento *
+            </label>
+            <textarea
+              id="l7-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Indique sitio o ciudad, número aproximado de nodos/usuarios o el proceso que busca automatizar..."
+              class="bp-field resize-y"
+            ></textarea>
+          </div>
+
+          <p id="l7-form-error" class="hidden border border-[#B91C1C]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-[13px] font-medium text-[#991B1B]" style="border-radius: 2px;" role="alert"></p>
+
+          <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="bp-btn-primary sm:min-w-[230px]">
+              Enviar solicitud técnica
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <span class="text-[12px] text-[#4E6981]">
+              Demostración local sin envío externo.
+            </span>
+          </div>
+        </form>
+
+        <div
+          id="l7-form-success"
+          class="hidden border border-[#003463]/25 bg-[#F5F7FA] p-6"
+          style="border-radius: 2px;"
+          role="status"
+        >
+          <p class="bp-label text-[#003463]">Solicitud registrada</p>
+          <h3 class="bp-display mt-2 text-[1.35rem] font-bold text-[#0D111A]">
+            Gracias por contactar a Integranet.
+          </h3>
+          <p id="l7-success-summary" class="mt-2 text-[0.9375rem] leading-[1.6] text-[#334155]"></p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bp-btn-primary !py-2.5 !text-[13px]"
+            >
+              Continuar por WhatsApp
+            </a>
+            <button
+              type="button"
+              id="l7-form-reset"
+              class="bp-btn-secondary !py-2.5 !text-[13px]"
+            >
+              Enviar otra consulta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solid #0D111A Footer -->
+<footer class="bg-[#0D111A] pb-24 pt-12 text-white md:pb-10">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <img
+          src={COMPANY.logoWhite}
+          alt="Integranet — Innovación Tecnológica Empresarial"
+          loading="eager"
+          decoding="async"
+          class="h-12 w-auto object-contain"
+        />
+        <p class="mt-4 max-w-sm text-[0.9rem] leading-[1.6] text-[#CBD5E1]">
+          {COMPANY.slogans[0]}
+        </p>
+        <p class="mt-2 text-[12px] text-[#94A3B8]">
+          {COMPANY.legalName} · {COMPANY.city}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+          Navegación
+        </p>
+        <ul class="mt-4 space-y-2.5 text-[0.875rem] text-[#CBD5E1]">
+          <li><a href="#infraestructura" class="transition-colors hover:text-white">Infraestructura</a></li>
+          <li><a href="#desarrollo" class="transition-colors hover:text-white">Desarrollo e IA</a></li>
+          <li><a href="#respaldo" class="transition-colors hover:text-white">Instalaciones y Respaldo</a></li>
+          <li><a href="#contacto" class="transition-colors hover:text-white">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+          Contacto Directo
+        </p>
+        <ul class="mt-4 space-y-2 text-[0.875rem] text-[#CBD5E1]">
+          <li>
+            <a href={CONTACT.phoneHref} class="tabular-nums transition-colors hover:text-white">
+              Tel. {CONTACT.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="tabular-nums transition-colors hover:text-white">
+              WhatsApp {CONTACT.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.emailHref} class="break-all transition-colors hover:text-white">
+              {CONTACT.email}
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.facebookHref} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
+              Facebook: {CONTACT.facebookLabel}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-7 flex flex-col gap-2 text-[12px] text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
+      <span>© 2026 {COMPANY.legalName}. Todos los derechos reservados.</span>
+      <span class="text-[#CBD5E1]">Propuesta 07 · Minimalist Blueprint</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Copy email action
+  const copyBtn = document.getElementById('l7-copy-email');
+  const copyLabel = document.getElementById('l7-copy-label');
+  if (copyBtn && copyLabel) {
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const input = document.createElement('input');
+        input.value = email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      copyLabel.textContent = 'Copiado';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = 'Copiar';
+      }, 2200);
+    });
+  }
+
+  // Client-side contact form handling
+  const form = document.getElementById('l7-contact-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('l7-form-error');
+  const successBox = document.getElementById('l7-form-success');
+  const successSummary = document.getElementById('l7-success-summary');
+  const resetBtn = document.getElementById('l7-form-reset');
+
+  if (form && errorBox && successBox && successSummary && resetBtn) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const topic = String(data.get('topic') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      if (!name || !email || !message) {
+        errorBox.textContent = 'Complete su nombre, correo electrónico y una breve descripción del requerimiento.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Ingrese un correo electrónico válido.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      successSummary.textContent = `${name}, recibimos los datos de su consulta sobre "${topic}". En un despliegue productivo este formulario enviará su solicitud a contacto@integranetsoluciones.com.`;
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+</script>

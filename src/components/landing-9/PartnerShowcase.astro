@@ -1,0 +1,62 @@
+---
+import { PARTNERS } from '../../data/integranet';
+
+const darkFramePartners = PARTNERS.filter((p) => !p.isMonochromeWhite);
+const monoPartners = PARTNERS.filter((p) => p.isMonochromeWhite);
+const tallMonoNames = new Set(['UniFi', 'AWS']);
+---
+
+<div class="l9-partners" id="alianzas">
+  <div class="l9-subhead-row" data-reveal>
+    <h3 class="l9-subhead-serif">Alianzas tecnológicas oficiales</h3>
+    <span class="l9-eyebrow l9-eyebrow-light">8 fabricantes globales</span>
+  </div>
+
+  <!-- Colored / non-monochrome partners in refined #0A0F1A frames -->
+  <div class="l9-partners-dark-row" data-stagger>
+    {darkFramePartners.map((partner) => (
+      <div class="l9-partner-dark-card">
+        <div class="l9-partner-dark-tile">
+          <img
+            src={partner.src}
+            alt={`Partner oficial ${partner.name}`}
+            loading="eager"
+            decoding="async"
+            class:list={[
+              partner.name === 'Hikvision' && 'l9-partner-hikvision',
+              partner.name === 'Lenovo' && 'l9-partner-lenovo',
+            ]}
+          />
+        </div>
+        <div class="l9-partner-caption">
+          <span class="l9-partner-name">{partner.name}</span>
+          <span class="l9-partner-role">{partner.role}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Monochrome white partner PNGs rendered crisp jet-black on #FFFFFF -->
+  <div class="l9-partners-light-row" data-stagger>
+    {monoPartners.map((partner) => (
+      <div class="l9-partner-light-card">
+        <div class="l9-partner-light-tile">
+          <img
+            src={partner.src}
+            alt={`Partner oficial ${partner.name}`}
+            loading="eager"
+            decoding="async"
+            class:list={[
+              partner.name === 'Cisco' && 'l9-partner-cisco',
+              tallMonoNames.has(partner.name) && 'l9-partner-tall',
+            ]}
+          />
+        </div>
+        <div class="l9-partner-caption">
+          <span class="l9-partner-name">{partner.name}</span>
+          <span class="l9-partner-role">{partner.role}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

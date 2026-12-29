@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --ig-void: #0D111A;
+  --ig-navy-deep: #10131E;
+  --ig-midnight: #181D31;
+  --ig-blue-corp: #003463;
+  --ig-blue-deep: #213C71;
+  --ig-steel: #4E6981;
+  --ig-sky: #A0C9EE;
+  --ig-teal: #059EAF;
+  --ig-cyan: #4DC4CE;
+  --ig-ice: #F4F8FC;
+  --ig-ice-alt: #E6EFF8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes ig-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ig-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ig-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ig-marquee-left 36s linear infinite;
+}
+
+.ig-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ig-marquee-right 42s linear infinite;
+}
+
+.ig-marquee-wrapper:hover .ig-marquee-track,
+.ig-marquee-wrapper:hover .ig-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Protect descenders (g, j, p, q, y) and italic overhangs inside GSAP SplitText masks */
+.ig-line-mask,
+.ig-word-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+
+.ig-line,
+.ig-word,
+.ig-char {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ig-marquee-track,
+  .ig-marquee-track-reverse {
+    animation: none;
+  }
+}

@@ -1,0 +1,75 @@
+---
+import { INFRASTRUCTURE_AREAS } from '../../data/integranet';
+---
+
+<section id="infraestructura" class="bp-paper-grid scroll-mt-[72px] py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-6 border-b border-[#003463]/20 pb-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="bp-label mb-3 text-[#003463]">División 01 · Especificación de Infraestructura</p>
+        <h2
+          data-blur-reveal
+          class="bp-display text-[2rem] font-bold leading-[1.1] tracking-[-0.025em] text-[#0D111A] sm:text-[2.5rem] lg:text-[2.875rem]"
+        >
+          Tres áreas técnicas bajo una misma <span class="blur-accent">certificación.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:text-right">
+        <p class="text-[0.975rem] leading-[1.6] text-[#4E6981] lg:ml-auto lg:max-w-md">
+          Cada enlace, rack y sistema de seguridad se entrega documentado y validado bajo estándares internacionales para operación continua.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger>
+      {INFRASTRUCTURE_AREAS.map((area, idx) => (
+        <article class="bp-card flex flex-col overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#003463]/15 bg-[#F8FAFC] px-5 py-2.5">
+            <span class="bp-index text-[12px] text-[#003463]">ÁREA {area.index}</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4E6981]">
+              {area.metric.value} · {area.metric.label.split(' ')[0]}
+            </span>
+          </div>
+
+          <div class="relative aspect-[4/3] w-full overflow-hidden border-b border-[#003463]/15 bg-[#0D111A]">
+            <img
+              src={area.image}
+              alt={area.imageAlt}
+              loading="eager"
+              decoding="async"
+              class:list={[
+                'h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]',
+                idx === 0 ? 'object-center' : 'object-top',
+              ]}
+            />
+          </div>
+
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="bp-display text-[1.25rem] font-bold leading-[1.25] tracking-[-0.015em] text-[#0D111A]">
+              {area.title}
+            </h3>
+            <p class="mt-2.5 text-[0.9125rem] leading-[1.58] text-[#475569]">
+              {area.tagline}
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-[#003463]/12 pt-5">
+              {area.services.map((service) => (
+                <li class="flex items-start gap-2.5 text-[0.875rem] leading-[1.45] text-[#1E293B]">
+                  <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#003463]" aria-hidden="true"></span>
+                  <span>{service}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto pt-6">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#003463]/12 pt-4 text-[11.5px]">
+                <span class="font-semibold uppercase tracking-[0.1em] text-[#4E6981]">Partners:</span>
+                <span class="font-semibold text-[#003463]">{area.partners.join(' · ')}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

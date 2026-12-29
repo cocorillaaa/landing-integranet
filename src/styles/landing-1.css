@@ -1,0 +1,299 @@
+/* Landing 1 — Obsidian Monograph (Scoped Styles) */
+
+.landing-1 {
+  --l1-ground: #0D111A;
+  --l1-surface: #131926;
+  --l1-marquee: #111722;
+  --l1-tile: #141D2B;
+  --l1-border: #1C2536;
+  --l1-border-hover: #334563;
+  --l1-ink: #F1F5F9;
+  --l1-body: #CBD5E1;
+  --l1-muted: #94A3B8;
+  --l1-accent: #A0C9EE;
+  --l1-steel: #4E6981;
+
+  background-color: var(--l1-ground);
+  color: var(--l1-body);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.landing-1 h1,
+.landing-1 h2,
+.landing-1 h3,
+.landing-1 .l1-display {
+  font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--l1-ink);
+  letter-spacing: -0.03em;
+  text-wrap: wrap;
+}
+
+/* Solid matte accent inside SplitText headlines (never gradient) */
+.landing-1 .blur-accent {
+  color: var(--l1-accent);
+}
+
+.landing-1 .l1-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--l1-muted);
+}
+
+.landing-1 .l1-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .landing-1 .l1-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Clean rectangular architectural buttons — zero glow, zero shadow blobs */
+.landing-1 .l1-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--l1-accent);
+  color: var(--l1-ground);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid var(--l1-accent);
+  border-radius: 2px;
+  transition: background-color 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+}
+
+.landing-1 .l1-btn-primary:hover {
+  background-color: #B9D7F3;
+  border-color: #B9D7F3;
+}
+
+.landing-1 .l1-btn-primary:focus-visible {
+  outline: 2px solid var(--l1-ink);
+  outline-offset: 2px;
+}
+
+.landing-1 .l1-link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--l1-ink);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--l1-steel);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.landing-1 .l1-link-quiet:hover {
+  color: var(--l1-accent);
+  border-bottom-color: var(--l1-accent);
+}
+
+/* Sticky matte header */
+.landing-1 .l1-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--l1-ground);
+  border-bottom: 1px solid var(--l1-border);
+}
+
+/* Hero editorial rhythm */
+.landing-1 .l1-hero-title {
+  font-size: clamp(2.35rem, 4.6vw, 4.05rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.landing-1 .l1-section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Edge-fade masks for the 21-client infinite marquee */
+.landing-1 .l1-marquee-mask {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.landing-1 .l1-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: ig-marquee-left 48s linear infinite;
+}
+
+.landing-1 .l1-marquee-mask:hover .l1-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-1 .l1-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1.5rem 2.25rem;
+  }
+  .landing-1 .l1-marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .landing-1 .l1-marquee-dup {
+    display: none !important;
+  }
+}
+
+/* Infrastructure tab bar & panels */
+.landing-1 .l1-tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 0.25rem 1.05rem;
+  text-align: left;
+  color: var(--l1-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.landing-1 .l1-tab:hover {
+  color: var(--l1-ink);
+}
+
+.landing-1 .l1-tab[aria-selected='true'] {
+  color: var(--l1-ink);
+  border-bottom-color: var(--l1-accent);
+}
+
+.landing-1 .l1-tab[aria-selected='true'] .l1-tab-index {
+  color: var(--l1-accent);
+}
+
+.landing-1 .l1-tab:focus-visible {
+  outline: 2px solid var(--l1-accent);
+  outline-offset: -2px;
+}
+
+.landing-1 .l1-tab-panel {
+  animation: l1-panel-in 260ms ease;
+}
+
+@keyframes l1-panel-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Partner tiles — dark neutral ground for consistent contrast across white, mixed, and Lenovo red logos */
+.landing-1 .l1-partner-tile {
+  background-color: var(--l1-tile);
+  border: 1px solid var(--l1-border);
+  border-radius: 2px;
+  transition: border-color 180ms ease;
+}
+
+.landing-1 .l1-partner-tile:hover {
+  border-color: var(--l1-border-hover);
+}
+
+/* Minimal dark form inputs */
+.landing-1 .l1-input {
+  width: 100%;
+  background-color: var(--l1-surface);
+  border: 1px solid var(--l1-border);
+  border-radius: 2px;
+  color: var(--l1-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  padding: 0.78rem 0.95rem;
+  transition: border-color 180ms ease;
+}
+
+.landing-1 .l1-input::placeholder {
+  color: #64748B;
+}
+
+.landing-1 .l1-input:hover {
+  border-color: var(--l1-border-hover);
+}
+
+.landing-1 .l1-input:focus {
+  outline: none;
+  border-color: var(--l1-accent);
+}
+
+.landing-1 .l1-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--l1-muted);
+  margin-bottom: 0.45rem;
+}
+
+/* Subtle map integration on matte dark surface */
+.landing-1 .l1-map-frame iframe {
+  filter: grayscale(0.75) contrast(1.06) brightness(0.84);
+  transition: filter 280ms ease;
+}
+
+.landing-1 .l1-map-frame:hover iframe {
+  filter: grayscale(0.2) contrast(1.02) brightness(0.95);
+}
+
+/* Subtle focus ring for anchor links */
+.landing-1 a:focus-visible,
+.landing-1 button:focus-visible {
+  outline: 2px solid var(--l1-accent);
+  outline-offset: 2px;
+}
+
+.landing-1 section[id] {
+  scroll-margin-top: 76px;
+}

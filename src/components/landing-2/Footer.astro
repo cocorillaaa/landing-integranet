@@ -1,0 +1,99 @@
+---
+import { COMPANY, CONTACT } from '../../data/integranet';
+---
+
+<footer class="overflow-hidden border-t border-[#E2E8F0] bg-[#F6F8FA] pt-10">
+  <div class="l2-container">
+    <div class="grid grid-cols-1 gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href="#inicio" aria-label="Integranet — Volver al inicio" class="inline-block">
+          <img
+            src={COMPANY.logoWhite}
+            alt="Integranet"
+            loading="eager"
+            decoding="async"
+            class="l2-logo-black h-14 w-auto object-contain"
+          />
+        </a>
+        <p class="mt-4 max-w-[300px] text-[13.5px] leading-[1.6] text-[#374151]">
+          {COMPANY.legalName}. Infraestructura TI certificada y desarrollo de software con agentes de IA en Ensenada, Baja California desde {COMPANY.foundedYear}.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#4E6981]">
+          Navegación
+        </p>
+        <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#374151]">
+          <li><a href="#infraestructura" class="hover:text-[#003463]">Infraestructura</a></li>
+          <li><a href="#desarrollo" class="hover:text-[#003463]">Desarrollo e IA</a></li>
+          <li><a href="#presencia" class="hover:text-[#003463]">Oficinas y equipo</a></li>
+          <li><a href="#faq" class="hover:text-[#003463]">Preguntas frecuentes</a></li>
+          <li><a href="#contacto" class="hover:text-[#003463]">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#4E6981]">
+          Divisiones
+        </p>
+        <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#374151]">
+          <li>Conectividad, Redes y Fibra</li>
+          <li>Seguridad Electrónica y Energía</li>
+          <li>Servidores, Nube (AWS) y Soporte</li>
+          <li>Integración con Agentes de IA</li>
+          <li>Desarrollo de Software a la Medida</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#4E6981]">
+          Ensenada, B.C.
+        </p>
+        <ul class="mt-4 space-y-2.5 text-[13.5px] text-[#374151]">
+          <li>{CONTACT.addressLine1}</li>
+          <li>
+            <a href={CONTACT.phoneHref} class="font-medium text-[#111827] hover:text-[#003463]">
+              Tel. {CONTACT.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#111827] hover:text-[#003463]"
+            >
+              WhatsApp {CONTACT.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.emailHref} class="break-all hover:text-[#003463]">
+              {CONTACT.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.facebookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#003463]"
+            >
+              Facebook · {CONTACT.facebookLabel} ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-2 border-t border-[#CBD5E1] py-4 text-[12px] text-[#525D6D] sm:flex-row sm:items-center">
+      <span>© {new Date().getFullYear()} {COMPANY.brand} · {COMPANY.legalName}</span>
+      <span>{COMPANY.city} · {COMPANY.slogans[0]}</span>
+    </div>
+  </div>
+
+  <!-- Giant cropped editorial wordmark -->
+  <div class="mt-2 overflow-hidden px-2" aria-hidden="true">
+    <div class="l2-footer-wordmark">integranet</div>
+  </div>
+</footer>

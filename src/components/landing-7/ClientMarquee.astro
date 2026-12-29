@@ -1,0 +1,52 @@
+---
+import { CLIENTS } from '../../data/integranet';
+---
+
+<section aria-label="Clientes de Integranet" class="bg-[#003463] py-10 text-white sm:py-12">
+  <div class="mx-auto mb-7 flex max-w-7xl flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+        Trayectoria comprobada · Baja California
+      </p>
+      <p class="bp-display mt-1 text-[1.125rem] font-semibold text-white sm:text-[1.25rem]">
+        21 organizaciones públicas y privadas confían en Integranet
+      </p>
+    </div>
+    <p class="text-[12.5px] text-[#CBD5E1]">
+      Manufactura · Energía · Salud · Gobierno · Retail · Hospitalidad
+    </p>
+  </div>
+
+  <div class="ig-marquee-wrapper bp-marquee-mask w-full overflow-hidden">
+    <div class="ig-marquee-track bp-marquee-slow items-center">
+      <div class="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16">
+        {CLIENTS.map((client) => (
+          <div class="flex h-12 w-[132px] shrink-0 items-center justify-center sm:h-14 sm:w-[148px]">
+            <img
+              src={client.src}
+              alt={client.name}
+              title={`${client.name} — ${client.sector}`}
+              loading="eager"
+              decoding="async"
+              class="max-h-10 max-w-full object-contain opacity-90 transition-opacity duration-200 hover:opacity-100 sm:max-h-11"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="bp-marquee-duplicate flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16" aria-hidden="true">
+        {CLIENTS.map((client) => (
+          <div class="flex h-12 w-[132px] shrink-0 items-center justify-center sm:h-14 sm:w-[148px]">
+            <img
+              src={client.src}
+              alt=""
+              loading="eager"
+              decoding="async"
+              class="max-h-10 max-w-full object-contain opacity-90 sm:max-h-11"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

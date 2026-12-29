@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Landing 6 — Baja Industrial Magazine
+   Photo-led corporate monograph · Newsreader + Public Sans
+   Strictly matte editorial palette: #0E1726 / #FFFFFF / #F3F5F7 / #213C71 / #A0C9EE
+   ========================================================================== */
+
+.landing-6 {
+  --l6-navy: #0e1726;
+  --l6-navy-soft: #152136;
+  --l6-paper: #ffffff;
+  --l6-caption: #f3f5f7;
+  --l6-accent-light: #213c71;
+  --l6-accent-dark: #a0c9ee;
+  --l6-ink: #0e1726;
+  --l6-ink-muted: #4b5563;
+  --l6-ink-subtle: #64748b;
+  --l6-ink-on-dark: #f1f5f9;
+  --l6-ink-muted-dark: #cbd5e1;
+  --l6-ink-subtle-dark: #94a3b8;
+  --l6-rule-light: #dde3ea;
+  --l6-rule-dark: rgba(255, 255, 255, 0.14);
+  --l6-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --l6-sans: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--l6-paper);
+  color: var(--l6-ink);
+  font-family: var(--l6-sans);
+  overflow-x: clip;
+}
+
+.landing-6 *,
+.landing-6 *::before,
+.landing-6 *::after {
+  box-sizing: border-box;
+}
+
+/* Typography roles */
+.l6-serif {
+  font-family: var(--l6-serif);
+  font-optical-sizing: auto;
+}
+
+.l6-sans {
+  font-family: var(--l6-sans);
+}
+
+.l6-eyebrow {
+  font-family: var(--l6-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* Display headings — never text-wrap: balance (SplitText requirement) */
+.l6-hero-title {
+  font-family: var(--l6-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2.55rem, 5.4vw, 4.7rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-wrap: wrap;
+}
+
+.l6-section-title {
+  font-family: var(--l6-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+.l6-spread-title {
+  font-family: var(--l6-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.016em;
+  text-wrap: wrap;
+}
+
+/* Italic serif accent for GSAP SplitText (.blur-accent) — SOLID colors only */
+.landing-6 .blur-accent {
+  font-family: var(--l6-serif);
+  font-style: italic;
+  font-weight: 500;
+  padding-right: 0.06em;
+}
+
+.l6-on-dark .blur-accent,
+.l6-hero .blur-accent {
+  color: var(--l6-accent-dark);
+}
+
+.l6-on-light .blur-accent {
+  color: var(--l6-accent-light);
+}
+
+/* Sticky editorial header */
+.l6-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.l6-header.is-scrolled,
+.l6-header.is-menu-open {
+  background-color: #0e1726;
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.l6-nav-link {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease;
+  padding-block: 0.25rem;
+}
+
+.l6-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--l6-accent-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s ease;
+}
+
+.l6-nav-link:hover,
+.l6-nav-link:focus-visible {
+  color: #ffffff;
+}
+
+.l6-nav-link:hover::after,
+.l6-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Buttons — architectural print rectangles (2px max radius) */
+.l6-btn-primary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  background-color: #ffffff;
+  color: var(--l6-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.l6-btn-primary-dark:hover,
+.l6-btn-primary-dark:focus-visible {
+  background-color: var(--l6-accent-dark);
+  border-color: var(--l6-accent-dark);
+  color: var(--l6-navy);
+}
+
+.l6-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.l6-btn-outline-dark:hover,
+.l6-btn-outline-dark:focus-visible {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+.l6-btn-primary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  background-color: var(--l6-navy);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--l6-navy);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.l6-btn-primary-light:hover,
+.l6-btn-primary-light:focus-visible {
+  background-color: var(--l6-accent-light);
+  border-color: var(--l6-accent-light);
+}
+
+/* Full-bleed photographic hero with editorial scrims */
+.l6-hero {
+  position: relative;
+  min-height: 76svh;
+  max-height: 710px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--l6-navy);
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .l6-hero {
+    min-height: 80svh;
+    max-height: none;
+  }
+}
+
+.l6-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 24%;
+  filter: contrast(1.06) saturate(0.86) brightness(0.92);
+}
+
+@media (max-width: 767px) {
+  .l6-hero-photo {
+    object-position: 64% 22%;
+  }
+}
+
+.l6-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(14, 23, 38, 0.94) 0%,
+      rgba(14, 23, 38, 0.68) 40%,
+      rgba(14, 23, 38, 0.34) 74%,
+      rgba(14, 23, 38, 0.62) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(14, 23, 38, 0.78) 0%,
+      rgba(14, 23, 38, 0.36) 52%,
+      rgba(14, 23, 38, 0.12) 100%
+    );
+}
+
+/* Subtle paper grain over hero photo so low-res field shot feels printed, never digital */
+.l6-hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* Client marquee fade masks matching #0E1726 */
+.l6-marquee-mask {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.l6-marquee-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.5rem;
+  height: 2.85rem;
+  flex-shrink: 0;
+  padding-inline: 0.5rem;
+  opacity: 0.84;
+  transition: opacity 0.2s ease;
+}
+
+.l6-marquee-logo:hover {
+  opacity: 1;
+}
+
+.l6-marquee-logo img {
+  max-height: 2.35rem;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Editorial figures / photographs */
+.l6-figure-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #e6ebf0;
+  border-radius: 2px;
+}
+
+.l6-figure-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.l6-figure:hover .l6-figure-frame img {
+  transform: scale(1.022);
+}
+
+.l6-figure-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--l6-rule-light);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--l6-ink-subtle);
+}
+
+.l6-figure-index {
+  font-weight: 600;
+  color: var(--l6-accent-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Partner dark tiles — guarantees Hikvision, Fortinet, Lenovo & white marks look crisp */
+.l6-partner-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 6.25rem;
+  padding: 1rem 0.85rem;
+  background-color: var(--l6-navy);
+  border-radius: 2px;
+  border: 1px solid rgba(14, 23, 38, 0.1);
+}
+
+.l6-partner-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+.l6-partner-logo-wrap img {
+  max-height: 2.35rem;
+  max-width: 7.4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Compensate transparent canvas padding so every mark shares balanced optical weight */
+.l6-partner-hikvision img {
+  max-height: 3.1rem;
+  max-width: 8rem;
+  transform: scale(1.38);
+  filter: brightness(1.24) contrast(1.06);
+}
+
+.l6-partner-cisco img {
+  transform: scale(1.48);
+}
+
+.l6-partner-unifi img {
+  transform: scale(1.62);
+}
+
+.l6-partner-fortinet img {
+  transform: scale(1.12);
+}
+
+/* Preserve Lenovo's native red plate with crisp framing inside the dark tile */
+.l6-partner-lenovo img {
+  max-height: 1.95rem;
+  border-radius: 2px;
+}
+
+/* Minimal editorial form controls */
+.l6-field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--l6-ink);
+  margin-bottom: 0.45rem;
+}
+
+.l6-input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--l6-sans);
+  font-size: 0.9375rem;
+  color: var(--l6-ink);
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+}
+
+.l6-input:focus {
+  background-color: #ffffff;
+  border-color: var(--l6-accent-light);
+}
+
+.l6-input::placeholder {
+  color: #64748b;
+}
+
+/* Desaturated printed-map look that restores full color on interaction */
+.l6-map-frame {
+  border: 1px solid var(--l6-rule-light);
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #e6ebf0;
+}
+
+.l6-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 195px;
+  border: 0;
+  filter: grayscale(0.32) contrast(1.02);
+  transition: filter 0.35s ease;
+}
+
+.l6-map-frame:hover iframe {
+  filter: grayscale(0);
+}
+
+/* Keep focus outlines clean and accessible */
+.landing-6 a:focus-visible,
+.landing-6 button:focus-visible,
+.landing-6 input:focus-visible,
+.landing-6 select:focus-visible,
+.landing-6 textarea:focus-visible {
+  outline: 2px solid var(--l6-accent-dark);
+  outline-offset: 2px;
+}
+
+.l6-on-light a:focus-visible,
+.l6-on-light button:focus-visible,
+.l6-on-light input:focus-visible,
+.l6-on-light select:focus-visible,
+.l6-on-light textarea:focus-visible {
+  outline-color: var(--l6-accent-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l6-figure-frame img,
+  .l6-header,
+  .l6-nav-link::after {
+    transition: none;
+  }
+}

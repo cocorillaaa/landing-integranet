@@ -1,0 +1,467 @@
+---
+import { CONTACT, FAQS } from '../../data/integranet';
+---
+
+<!-- Compact FAQ band (#F6F8FA) -->
+<section id="faq" class="border-t border-[#E2E8F0] bg-[#F6F8FA] py-10 lg:py-11">
+  <div class="l2-container">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <p class="l2-eyebrow mb-3">Preguntas frecuentes</p>
+        <h2
+          data-blur-reveal
+          class="text-[clamp(1.75rem,2.8vw,2.35rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[#111827]"
+        >
+          Claridad antes de <span class="blur-accent">iniciar.</span>
+        </h2>
+        <p class="mt-3.5 text-[14.5px] leading-[1.65] text-[#374151]">
+          Si tienes un requerimiento técnico específico o bases de licitación, escríbenos y un ingeniero te responde directamente.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="border-b border-[#CBD5E1]" id="l2-faq-list">
+          {FAQS.map((faq) => {
+            return (
+              <div class="border-t border-[#CBD5E1]">
+                <button
+                  type="button"
+                  class="l2-faq-trigger !py-3.5"
+                  aria-expanded="false"
+                  aria-controls={`l2-faq-panel-${faq.id}`}
+                  data-faq-trigger
+                >
+                  <span class="pr-2">
+                    <span class="mb-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#4E6981]">
+                      {faq.category}
+                    </span>
+                    <span class="l2-display text-[0.98rem] font-bold leading-[1.3] text-[#111827]">
+                      {faq.question}
+                    </span>
+                  </span>
+                  <span class="l2-faq-icon" aria-hidden="true"></span>
+                </button>
+                <div
+                  id={`l2-faq-panel-${faq.id}`}
+                  data-faq-panel
+                  class="l2-faq-answer"
+                >
+                  <p class="pb-4 pr-8 text-[14px] leading-[1.6] text-[#374151]">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Hub (#FFFFFF) -->
+<section id="contacto" class="l2-section border-t border-[#E2E8F0] bg-white">
+  <div class="l2-container">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Direct info + Map -->
+      <div class="lg:col-span-5">
+        <p class="l2-eyebrow mb-3.5">Contacto directo</p>
+        <h2
+          data-blur-reveal
+          class="text-[clamp(1.9rem,3.1vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]"
+        >
+          Hablemos de tu <span class="blur-accent">próximo proyecto.</span>
+        </h2>
+        <p class="mt-4 text-[15px] leading-[1.65] text-[#374151]">
+          Atención directa desde Ensenada para proyectos de infraestructura TI, seguridad electrónica, desarrollo de software e integración con agentes de IA.
+        </p>
+
+        <dl class="mt-8 border-b border-[#E2E8F0]">
+          <div class="border-t border-[#E2E8F0] py-3.5 flex items-baseline justify-between gap-4">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#525D6D]">
+              Teléfono
+            </dt>
+            <dd>
+              <a
+                href={CONTACT.phoneHref}
+                class="l2-display text-[1rem] font-bold text-[#111827] hover:text-[#003463]"
+              >
+                {CONTACT.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+
+          <div class="border-t border-[#E2E8F0] py-3.5 flex items-baseline justify-between gap-4">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#525D6D]">
+              WhatsApp
+            </dt>
+            <dd>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l2-display text-[1rem] font-bold text-[#003463] hover:underline"
+              >
+                {CONTACT.whatsappDisplay} ↗
+              </a>
+            </dd>
+          </div>
+
+          <div class="border-t border-[#E2E8F0] py-3.5 flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-3 flex-wrap">
+              <dt class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#525D6D]">
+                Correo
+              </dt>
+              <button
+                type="button"
+                id="l2-copy-email"
+                data-email={CONTACT.email}
+                class="border border-[#CBD5E1] bg-[#F6F8FA] px-2.5 py-1 text-[11.5px] font-semibold text-[#111827] transition-colors hover:border-[#003463] hover:text-[#003463] cursor-pointer"
+                style="border-radius: 2px;"
+              >
+                Copiar correo
+              </button>
+            </div>
+            <dd class="flex items-center justify-between gap-2">
+              <a
+                href={CONTACT.emailHref}
+                class="break-all text-[14.5px] font-medium text-[#111827] hover:text-[#003463]"
+              >
+                {CONTACT.email}
+              </a>
+              <span
+                id="l2-copy-status"
+                aria-live="polite"
+                class="sr-only"
+              ></span>
+            </dd>
+          </div>
+
+          <div class="border-t border-[#E2E8F0] py-3.5 flex flex-col gap-1">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#525D6D]">
+              Oficinas
+            </dt>
+            <dd class="text-[14px] leading-[1.55] text-[#374151]">
+              {CONTACT.addressLine1}<br />
+              {CONTACT.addressLine2}
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Embedded Google Maps -->
+        <div
+          class="l2-map-frame mt-6 overflow-hidden border border-[#E2E8F0]"
+          style="border-radius: 2px; box-shadow: 5px 5px 0 rgba(13, 17, 26, 0.05);"
+        >
+          <iframe
+            title="Ubicación de oficinas Integranet en Ensenada, Baja California"
+            src={CONTACT.mapsEmbedUrl}
+            width="100%"
+            height="190"
+            style="border:0; display:block;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Working client-side form -->
+      <div class="lg:col-span-7">
+        <div
+          class="border border-[#E2E8F0] bg-[#F6F8FA] p-6 lg:p-8"
+          style="border-radius: 2px; box-shadow: 5px 5px 0 rgba(13, 17, 26, 0.05);"
+        >
+          <div class="mb-5 border-b border-[#CBD5E1] pb-4">
+            <h3 class="text-[1.22rem] font-bold tracking-[-0.02em] text-[#111827]">
+              Solicita una propuesta técnica
+            </h3>
+            <p class="mt-1 text-[13.5px] text-[#525D6D]">
+              Cuéntanos brevemente tu necesidad y coordinamos un levantamiento o sesión técnica.
+            </p>
+          </div>
+
+          <form id="l2-contact-form" novalidate class="space-y-3.5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="l2-name" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                  Nombre completo *
+                </label>
+                <input
+                  id="l2-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Ej. Carlos Mendoza"
+                  class="l2-input"
+                />
+              </div>
+              <div>
+                <label for="l2-company" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                  Empresa u organización
+                </label>
+                <input
+                  id="l2-company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Nombre de la empresa"
+                  class="l2-input"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="l2-email" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                  Correo electrónico *
+                </label>
+                <input
+                  id="l2-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="nombre@empresa.com"
+                  class="l2-input"
+                />
+              </div>
+              <div>
+                <label for="l2-phone" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                  Teléfono o WhatsApp
+                </label>
+                <input
+                  id="l2-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="646 000 00 00"
+                  class="l2-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="l2-service" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                Área de interés *
+              </label>
+              <select id="l2-service" name="service" required class="l2-input">
+                <option value="">Selecciona una opción</option>
+                <option value="Conectividad, Redes y Fibra Óptica">Conectividad, Redes y Fibra Óptica</option>
+                <option value="Seguridad Electrónica, CCTV y Energía">Seguridad Electrónica, CCTV y Energía</option>
+                <option value="Servidores, Nube (AWS) y Soporte TI">Servidores, Nube (AWS) y Soporte TI</option>
+                <option value="Integración con Agentes de IA">Integración con Agentes de IA</option>
+                <option value="Desarrollo de Software a la Medida">Desarrollo de Software a la Medida</option>
+                <option value="Proyecto Integral (Infraestructura + Software)">Proyecto Integral (Infraestructura + Software)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="l2-message" class="mb-1.5 block text-[12.5px] font-semibold text-[#111827]">
+                Detalles del proyecto *
+              </label>
+              <textarea
+                id="l2-message"
+                name="message"
+                rows="3"
+                required
+                placeholder="Describe brevemente el sitio, número de nodos/usuarios, proceso a automatizar o fecha objetivo."
+                class="l2-input resize-y"
+              ></textarea>
+            </div>
+
+            <p
+              id="l2-form-error"
+              role="alert"
+              hidden
+              class="border-l-2 border-[#B91C1C] bg-white px-3.5 py-2.5 text-[13px] font-medium text-[#991B1B]"
+            ></p>
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" class="l2-btn-primary">
+                Enviar solicitud
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
+              <span class="text-[12px] text-[#525D6D]">
+                Respuesta directa del equipo técnico en horario hábil.
+              </span>
+            </div>
+          </form>
+
+          <!-- Success confirmation state -->
+          <div id="l2-form-success" hidden class="bg-white border border-[#CBD5E1] p-6 sm:p-7" style="border-radius: 2px;">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#003463]">
+              Solicitud registrada
+            </p>
+            <h4 class="mt-2 l2-display text-[1.25rem] font-bold text-[#111827]">
+              Gracias, <span id="l2-success-name"></span>.
+            </h4>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#374151]">
+              Preparamos tu consulta sobre <strong id="l2-success-service" class="text-[#111827]"></strong>. Este formulario funciona en modo demostración; para atención inmediata puedes enviarla directamente por WhatsApp o correo.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                id="l2-success-wa"
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l2-btn-primary"
+              >
+                Enviar por WhatsApp ↗
+              </a>
+              <button
+                type="button"
+                id="l2-form-reset"
+                class="border border-[#CBD5E1] bg-[#F6F8FA] px-4 py-2.5 text-[13px] font-semibold text-[#111827] hover:border-[#003463] cursor-pointer"
+                style="border-radius: 2px;"
+              >
+                Enviar otra consulta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ Accordion
+  const faqTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]'));
+  const syncOpenFaq = () => {
+    faqTriggers.forEach((btn) => {
+      if (btn.getAttribute('aria-expanded') === 'true') {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.style.maxHeight = `${panel.scrollHeight + 16}px`;
+      }
+    });
+  };
+  syncOpenFaq();
+  window.addEventListener('resize', syncOpenFaq, { passive: true });
+  faqTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      faqTriggers.forEach((otherBtn) => {
+        const otherId = otherBtn.getAttribute('aria-controls');
+        const otherPanel = otherId ? document.getElementById(otherId) : null;
+        otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherPanel) otherPanel.style.maxHeight = '0px';
+      });
+
+      if (!isExpanded && panel) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = `${panel.scrollHeight + 16}px`;
+      }
+    });
+  });
+
+  // Copy email button
+  const copyBtn = document.getElementById('l2-copy-email') as HTMLButtonElement | null;
+  const copyStatus = document.getElementById('l2-copy-status');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email ?? '';
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        const range = document.createRange();
+        const span = document.createElement('span');
+        span.textContent = email;
+        span.style.position = 'fixed';
+        span.style.opacity = '0';
+        document.body.appendChild(span);
+        range.selectNodeContents(span);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        document.body.removeChild(span);
+      }
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = copied ? '¡Copiado!' : email;
+      copyBtn.classList.add('border-[#003463]', 'text-[#003463]');
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? `Correo ${email} copiado al portapapeles.`
+          : `Correo disponible: ${email}`;
+      }
+      window.setTimeout(() => {
+        copyBtn.textContent = prev || 'Copiar correo';
+        copyBtn.classList.remove('border-[#003463]', 'text-[#003463]');
+      }, 2200);
+    });
+  }
+
+  // Contact form validation & client-side submission
+  const form = document.getElementById('l2-contact-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('l2-form-error');
+  const successBox = document.getElementById('l2-form-success');
+  const successName = document.getElementById('l2-success-name');
+  const successService = document.getElementById('l2-success-service');
+  const successWa = document.getElementById('l2-success-wa') as HTMLAnchorElement | null;
+  const resetBtn = document.getElementById('l2-form-reset');
+
+  if (form && errorBox && successBox) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorBox.setAttribute('hidden', '');
+
+      const fields = Array.from(
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[required]')
+      );
+      let firstInvalid: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null = null;
+      for (const f of fields) {
+        f.removeAttribute('aria-invalid');
+        const val = f.value.trim();
+        const isEmailBad = f instanceof HTMLInputElement && f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!val || isEmailBad) {
+          f.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = f;
+        }
+      }
+
+      if (firstInvalid) {
+        errorBox.textContent = 'Por favor completa los campos obligatorios marcados con * y verifica el correo electrónico.';
+        errorBox.removeAttribute('hidden');
+        firstInvalid.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const company = String(data.get('company') ?? '').trim();
+      const service = String(data.get('service') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+
+      if (successName) successName.textContent = name;
+      if (successService) successService.textContent = service;
+      if (successWa) {
+        const waText = `Hola, soy ${name}${company ? ` de ${company}` : ''}. Me interesa: ${service}. ${message}`;
+        successWa.href = `https://wa.me/526461934105?text=${encodeURIComponent(waText)}`;
+      }
+
+      form.setAttribute('hidden', '');
+      successBox.removeAttribute('hidden');
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      form.removeAttribute('hidden');
+      successBox.setAttribute('hidden', '');
+    });
+  }
+</script>

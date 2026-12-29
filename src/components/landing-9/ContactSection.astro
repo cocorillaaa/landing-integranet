@@ -1,0 +1,212 @@
+---
+import { CONTACT } from '../../data/integranet';
+---
+
+<section class="l9-contact" id="contacto" aria-labelledby="l9-contact-heading">
+  <div class="l9-container">
+    <div class="l9-contact-grid">
+      <div>
+        <p class="l9-eyebrow l9-eyebrow-light">Contacto Ejecutivo</p>
+        <h2 id="l9-contact-heading" class="l9-h2 l9-h2-light l9-contact-title" data-blur-reveal>
+          Hablemos de su <span class="blur-accent">próximo proyecto.</span>
+        </h2>
+        <p class="l9-contact-intro" data-reveal>
+          Atención directa desde Ensenada para infraestructura física certificada, seguridad electrónica, software a la medida e integración de agentes de IA en todo Baja California.
+        </p>
+
+        <div class="l9-direct-list" data-reveal>
+          <div class="l9-direct-row">
+            <span class="l9-direct-label">Teléfono</span>
+            <a class="l9-direct-value" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+          </div>
+          <div class="l9-direct-row">
+            <span class="l9-direct-label">WhatsApp</span>
+            <a
+              class="l9-direct-value"
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {CONTACT.whatsappDisplay}
+            </a>
+          </div>
+          <div class="l9-direct-row">
+            <span class="l9-direct-label">Correo</span>
+            <div class="l9-direct-value-group">
+              <a class="l9-direct-value" href={CONTACT.emailHref}>{CONTACT.email}</a>
+              <button
+                type="button"
+                class="l9-copy-btn"
+                id="l9-copy-email"
+                data-email={CONTACT.email}
+                aria-label="Copiar dirección de correo electrónico"
+              >
+                Copiar
+              </button>
+            </div>
+          </div>
+          <div class="l9-direct-row">
+            <span class="l9-direct-label">Dirección</span>
+            <span class="l9-direct-value" style="text-align: right;">
+              {CONTACT.addressLine1}, C.P. 22887
+            </span>
+          </div>
+        </div>
+
+        <div class="l9-map-frame" data-clip-reveal>
+          <iframe
+            src={CONTACT.mapsEmbedUrl}
+            title="Ubicación de Integranet en Ensenada, Baja California"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="l9-form-wrap" data-reveal>
+        <h3 class="l9-form-heading">Solicitud de diagnóstico o cotización</h3>
+        <form class="l9-form" id="l9-contact-form" novalidate>
+          <div class="l9-form-row-2">
+            <div class="l9-field">
+              <label for="l9-name">Nombre completo *</label>
+              <input
+                id="l9-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Ing. Alejandro Morales"
+              />
+            </div>
+            <div class="l9-field">
+              <label for="l9-company">Empresa u organización</label>
+              <input
+                id="l9-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                placeholder="Nombre de la empresa"
+              />
+            </div>
+          </div>
+
+          <div class="l9-form-row-2">
+            <div class="l9-field">
+              <label for="l9-email">Correo electrónico *</label>
+              <input
+                id="l9-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="nombre@empresa.com"
+              />
+            </div>
+            <div class="l9-field">
+              <label for="l9-phone">Teléfono / WhatsApp</label>
+              <input
+                id="l9-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="646 000 00 00"
+              />
+            </div>
+          </div>
+
+          <div class="l9-field">
+            <label for="l9-division">Área de interés</label>
+            <select id="l9-division" name="division">
+              <option value="Infraestructura">Infraestructura, Redes y Fibra Óptica</option>
+              <option value="Seguridad">Seguridad Electrónica y Automatización</option>
+              <option value="Desarrollo e IA">Desarrollo de Software y Agentes de IA</option>
+              <option value="Integral">Proyecto Integral (Infraestructura + Software)</option>
+            </select>
+          </div>
+
+          <div class="l9-field">
+            <label for="l9-message">Breve descripción del requerimiento *</label>
+            <textarea
+              id="l9-message"
+              name="message"
+              required
+              placeholder="Indique sede, alcance estimado o reto operativo que desea resolver."
+            ></textarea>
+          </div>
+
+          <div class="l9-form-feedback" id="l9-form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="l9-form-actions">
+            <p class="l9-form-hint">Respuesta directa por nuestro equipo de ingeniería.</p>
+            <button type="submit" class="l9-btn l9-btn-solid-dark">
+              Enviar solicitud
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('l9-copy-email') as HTMLButtonElement | null;
+  if (copyBtn) {
+    let resetTimer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      copyBtn.textContent = 'Copiado';
+      copyBtn.classList.add('is-copied');
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+        copyBtn.classList.remove('is-copied');
+      }, 2400);
+    });
+  }
+
+  const form = document.getElementById('l9-contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('l9-form-feedback');
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const division = String(data.get('division') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      feedback.classList.remove('is-error', 'is-visible');
+
+      if (!name || !email || !message) {
+        feedback.textContent = 'Complete nombre, correo electrónico y una breve descripción para enviar su solicitud.';
+        feedback.classList.add('is-error', 'is-visible');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.textContent = 'Ingrese una dirección de correo electrónico válida.';
+        feedback.classList.add('is-error', 'is-visible');
+        return;
+      }
+
+      feedback.textContent = `Gracias, ${name}. Registramos su solicitud de ${division} y un especialista de Integranet dará seguimiento a ${email}. (Envío de demostración del lado del cliente).`;
+      feedback.classList.add('is-visible');
+      form.reset();
+    });
+  }
+</script>

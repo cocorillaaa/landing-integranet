@@ -1,0 +1,290 @@
+---
+import { CONTACT } from '../../data/integranet';
+---
+
+<section
+  id="contacto"
+  class="l3-light-band border-t border-[#D5DCE4] bg-[#FFFFFF] py-14 md:py-20"
+  aria-labelledby="l3-contact-heading"
+>
+  <div class="l3-container">
+    <div class="mb-10 max-w-3xl">
+      <p class="l3-eyebrow mb-3 text-[#4E6981]">Contacto Directo</p>
+      <h2 id="l3-contact-heading" class="l3-section-h2 text-[#0B1320]" data-blur-reveal>
+        Iniciemos una conversación <span class="blur-accent">técnica.</span>
+      </h2>
+      <p class="mt-4 max-w-2xl text-[15.5px] leading-[1.6] text-[#334155]" data-reveal>
+        Agenda un diagnóstico en sitio o una sesión remota con nuestro equipo de infraestructura o desarrollo e inteligencia artificial.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <!-- Left column: Direct contact channels + minimal map -->
+      <div class="flex flex-col justify-between gap-7 lg:col-span-5" data-reveal>
+        <div class="divide-y divide-[#D5DCE4] border-y border-[#D5DCE4]">
+          <div class="py-3.5">
+            <span class="l3-eyebrow block text-[#4E6981]">Teléfono</span>
+            <a
+              href={CONTACT.phoneHref}
+              class="mt-1 inline-block text-[17px] font-medium text-[#0B1320] transition-colors hover:text-[#003463]"
+            >
+              {CONTACT.phoneDisplay}
+            </a>
+          </div>
+
+          <div class="py-3.5">
+            <span class="l3-eyebrow block text-[#4E6981]">WhatsApp directo</span>
+            <div class="mt-1 flex items-baseline justify-between gap-4">
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[17px] font-medium text-[#0B1320] transition-colors hover:text-[#003463]"
+              >
+                {CONTACT.whatsappDisplay}
+              </a>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l3-underline-link text-[13px] text-[#003463]"
+              >
+                Escribir
+              </a>
+            </div>
+          </div>
+
+          <div class="py-3.5">
+            <span class="l3-eyebrow block text-[#4E6981]">Correo electrónico</span>
+            <div class="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={CONTACT.emailHref}
+                class="text-[14.5px] font-medium text-[#0B1320] transition-colors hover:text-[#003463]"
+              >
+                {CONTACT.email}
+              </a>
+              <button
+                type="button"
+                id="l3-copy-email"
+                data-email={CONTACT.email}
+                aria-label="Copiar correo electrónico"
+                class="inline-flex shrink-0 items-center gap-1.5 border border-[#B8C4D1] px-2.5 py-1 text-[12px] font-medium text-[#0B1320] transition-colors hover:border-[#003463] hover:text-[#003463] cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+                  <rect width="13" height="13" x="9" y="9" />
+                  <path d="M5 15H4V4h11v1" />
+                </svg>
+                <span id="l3-copy-email-label">Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="py-3.5">
+            <span class="l3-eyebrow block text-[#4E6981]">Oficinas en Ensenada</span>
+            <address class="mt-1 not-italic text-[14.5px] leading-[1.55] text-[#334155]">
+              {CONTACT.addressLine1}<br />
+              {CONTACT.addressLine2}
+            </address>
+          </div>
+        </div>
+
+        <div class="l3-map-frame aspect-[16/9] max-h-[210px] w-full">
+          <iframe
+            src={CONTACT.mapsEmbedUrl}
+            title="Ubicación de oficinas Integranet en Ensenada, Baja California"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right column: Quiet executive inquiry form -->
+      <div class="lg:col-span-7" data-reveal>
+        <form
+          id="l3-contact-form"
+          class="border-t-2 border-[#003463] pt-6"
+          novalidate
+        >
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="l3-name" class="l3-field-label">Nombre completo *</label>
+              <input
+                type="text"
+                id="l3-name"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Ej. Carlos Mendoza"
+                class="l3-input"
+              />
+            </div>
+
+            <div>
+              <label for="l3-company" class="l3-field-label">Empresa u organización</label>
+              <input
+                type="text"
+                id="l3-company"
+                name="company"
+                autocomplete="organization"
+                placeholder="Nombre de la empresa"
+                class="l3-input"
+              />
+            </div>
+
+            <div>
+              <label for="l3-email" class="l3-field-label">Correo electrónico *</label>
+              <input
+                type="email"
+                id="l3-email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="nombre@empresa.com"
+                class="l3-input"
+              />
+            </div>
+
+            <div>
+              <label for="l3-phone" class="l3-field-label">Teléfono / WhatsApp</label>
+              <input
+                type="tel"
+                id="l3-phone"
+                name="phone"
+                autocomplete="tel"
+                placeholder="646 000 0000"
+                class="l3-input"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="l3-area" class="l3-field-label">Área de interés</label>
+            <select id="l3-area" name="area" class="l3-select">
+              <option value="Infraestructura, Redes y Fibra Óptica">Infraestructura, Redes y Fibra Óptica</option>
+              <option value="Seguridad Electrónica, Energía y Automatización">Seguridad Electrónica, Energía y Automatización</option>
+              <option value="Servidores, Nube y Soporte TI">Servidores, Nube y Soporte TI</option>
+              <option value="Integración con Agentes de IA">Integración con Agentes de IA</option>
+              <option value="Desarrollo de Software a la Medida">Desarrollo de Software a la Medida</option>
+              <option value="Consultoría Tecnológica Integral">Consultoría Tecnológica Integral</option>
+            </select>
+          </div>
+
+          <div class="mt-5">
+            <label for="l3-message" class="l3-field-label">Breve descripción del proyecto *</label>
+            <textarea
+              id="l3-message"
+              name="message"
+              rows="3"
+              required
+              placeholder="Cuéntanos brevemente qué necesitas resolver, sede o alcance estimado."
+              class="l3-textarea resize-y"
+            ></textarea>
+          </div>
+
+          <div
+            id="l3-form-status"
+            role="status"
+            aria-live="polite"
+            class="mt-5 hidden border-l-2 px-4 py-3 text-[14px] leading-[1.55]"
+          ></div>
+
+          <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="l3-btn-primary-light">
+              <span>Enviar solicitud</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+
+            <p class="max-w-xs text-[12.5px] leading-[1.5] text-[#4E6981]">
+              Atención en Ensenada y todo Baja California. Respuesta estimada en menos de un día hábil.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Copy email button
+  const copyBtn = document.getElementById('l3-copy-email') as HTMLButtonElement | null;
+  const copyLabel = document.getElementById('l3-copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email ?? '';
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      if (copied) {
+        copyLabel.textContent = 'Copiado';
+        copyBtn.style.borderColor = '#003463';
+        copyBtn.style.color = '#003463';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyLabel.textContent = 'Copiar';
+          copyBtn.style.borderColor = '';
+          copyBtn.style.color = '';
+        }, 2200);
+      }
+    });
+  }
+
+  // Client-side validated inquiry form
+  const form = document.getElementById('l3-contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('l3-form-status');
+
+  if (form && statusEl) {
+    const showStatus = (kind: 'error' | 'success', message: string) => {
+      statusEl.classList.remove('hidden', 'border-[#991B1B]', 'bg-[#FEF2F2]', 'text-[#7F1D1D]', 'border-[#003463]', 'bg-[#F0F4F8]', 'text-[#0B1320]');
+      if (kind === 'error') {
+        statusEl.classList.add('border-[#991B1B]', 'bg-[#FEF2F2]', 'text-[#7F1D1D]');
+      } else {
+        statusEl.classList.add('border-[#003463]', 'bg-[#F0F4F8]', 'text-[#0B1320]');
+      }
+      statusEl.textContent = message;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+      const area = String(data.get('area') ?? '').trim();
+
+      if (!name || !email || !message) {
+        showStatus('error', 'Por favor completa los campos obligatorios: nombre, correo electrónico y descripción del proyecto.');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus('error', 'Ingresa un correo electrónico válido para poder darte seguimiento.');
+        return;
+      }
+
+      showStatus(
+        'success',
+        `Gracias, ${name}. Registramos tu solicitud sobre "${area}". Para atención inmediata en esta demostración, escríbenos por WhatsApp al 646 193 41 05 o a contacto@integranetsoluciones.com.`
+      );
+      form.reset();
+    });
+  }
+</script>

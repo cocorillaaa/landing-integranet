@@ -1,0 +1,369 @@
+---
+import { COMPANY, CONTACT } from '../../data/integranet';
+---
+
+<section id="contacto" class="border-t border-[#1C2536] bg-[#131926] py-16 lg:py-[72px]">
+  <div class="l1-container">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Left: Direct Contact + Map -->
+      <div class="lg:col-span-5">
+        <p class="l1-eyebrow mb-4">Contacto Directo</p>
+        <h2 class="l1-section-title" data-blur-reveal>
+          Hablemos de tu próximo <span class="blur-accent">proyecto.</span>
+        </h2>
+        <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-[#CBD5E1]" data-reveal>
+          Cuéntanos si necesitas certificar infraestructura, reforzar seguridad electrónica o integrar software y agentes de IA.
+        </p>
+
+        <dl class="mt-8 border-t border-[#1C2536]">
+          <div class="flex flex-col gap-1 border-b border-[#1C2536] py-4 sm:flex-row sm:items-baseline sm:justify-between">
+            <dt class="text-xs font-medium uppercase tracking-[0.12em] text-[#94A3B8]">Teléfono</dt>
+            <dd>
+              <a
+                href={CONTACT.phoneHref}
+                class="l1-display text-lg font-semibold text-[#F1F5F9] transition-colors hover:text-[#A0C9EE]"
+              >
+                {CONTACT.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1 border-b border-[#1C2536] py-4 sm:flex-row sm:items-baseline sm:justify-between">
+            <dt class="text-xs font-medium uppercase tracking-[0.12em] text-[#94A3B8]">WhatsApp</dt>
+            <dd>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l1-display inline-flex items-center gap-2 text-lg font-semibold text-[#F1F5F9] transition-colors hover:text-[#A0C9EE]"
+              >
+                <span>{CONTACT.whatsappDisplay}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-[#A0C9EE]" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-2 border-b border-[#1C2536] py-4">
+            <dt class="text-xs font-medium uppercase tracking-[0.12em] text-[#94A3B8]">Correo electrónico</dt>
+            <dd class="flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={CONTACT.emailHref}
+                class="break-all text-[0.9375rem] font-medium text-[#F1F5F9] transition-colors hover:text-[#A0C9EE]"
+              >
+                {CONTACT.email}
+              </a>
+              <button
+                type="button"
+                id="l1-copy-email"
+                data-email={CONTACT.email}
+                class="inline-flex shrink-0 items-center gap-1.5 border border-[#334563] px-2.5 py-1 text-[0.75rem] font-medium text-[#CBD5E1] transition-colors hover:border-[#A0C9EE] hover:text-[#A0C9EE] cursor-pointer"
+                style="border-radius: 2px;"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+                <span id="l1-copy-label">Copiar</span>
+              </button>
+              <span id="l1-copy-status" class="sr-only" aria-live="polite"></span>
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1 border-b border-[#1C2536] py-4">
+            <dt class="text-xs font-medium uppercase tracking-[0.12em] text-[#94A3B8]">Oficinas</dt>
+            <dd class="text-[0.9375rem] leading-relaxed text-[#CBD5E1]">
+              {CONTACT.addressLine1}<br />
+              {CONTACT.addressLine2}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="l1-map-frame mt-5 overflow-hidden border border-[#1C2536] bg-[#0D111A]">
+          <iframe
+            src={CONTACT.mapsEmbedUrl}
+            title="Ubicación de Integranet en Isla Santa Catalina 198, Ensenada, Baja California"
+            width="100%"
+            height="195"
+            style="border:0; display:block;"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right: Understated Minimal Form -->
+      <div class="lg:col-span-7">
+        <div class="border border-[#1C2536] bg-[#0D111A] p-6 sm:p-7 lg:p-8">
+          <div class="mb-7 flex flex-col justify-between gap-2 border-b border-[#1C2536] pb-5 sm:flex-row sm:items-end">
+            <div>
+              <p class="l1-eyebrow mb-2 text-[#A0C9EE]">Diagnóstico sin costo</p>
+              <h3 class="text-xl font-bold text-[#F1F5F9] sm:text-2xl">Solicitar cotización o sesión técnica</h3>
+            </div>
+            <p class="text-xs text-[#94A3B8]">Respuesta en horario hábil</p>
+          </div>
+
+          <form id="l1-contact-form" novalidate class="space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="l1-name" class="l1-label">Nombre completo *</label>
+                <input
+                  id="l1-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Tu nombre"
+                  class="l1-input"
+                />
+              </div>
+              <div>
+                <label for="l1-company" class="l1-label">Empresa u organización</label>
+                <input
+                  id="l1-company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Nombre de tu empresa"
+                  class="l1-input"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="l1-email" class="l1-label">Correo electrónico *</label>
+                <input
+                  id="l1-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="nombre@empresa.com"
+                  class="l1-input"
+                />
+              </div>
+              <div>
+                <label for="l1-phone" class="l1-label">Teléfono / WhatsApp</label>
+                <input
+                  id="l1-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="646 000 00 00"
+                  class="l1-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="l1-service" class="l1-label">Área de interés</label>
+              <select id="l1-service" name="service" class="l1-input">
+                <option value="Conectividad, Redes y Fibra Óptica">Infraestructura — Conectividad, Redes y Fibra Óptica</option>
+                <option value="Seguridad Electrónica y Automatización">Infraestructura — Seguridad Electrónica y Automatización</option>
+                <option value="Servidores, Nube y Soporte TI">Infraestructura — Servidores, Nube y Soporte TI</option>
+                <option value="Integración con Agentes de IA">Desarrollo — Integración con Agentes de IA</option>
+                <option value="Software a la Medida">Desarrollo — Software a la Medida</option>
+                <option value="Proyecto Integral">Solución integral (Infraestructura + Software / IA)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="l1-message" class="l1-label">Cuéntanos sobre tu proyecto *</label>
+              <textarea
+                id="l1-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Describe brevemente el alcance, ubicación o reto operativo que deseas resolver."
+                class="l1-input resize-y"
+              ></textarea>
+            </div>
+
+            <div id="l1-form-error" role="alert" class="hidden border border-[#7F1D1D] bg-[#1F1215] px-4 py-3 text-xs text-[#FCA5A5]"></div>
+
+            <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" class="l1-btn-primary w-full sm:w-auto">
+                Enviar solicitud
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <p class="text-[0.75rem] text-[#94A3B8]">
+                También atendemos directo por{' '}
+                <a
+                  href={CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#A0C9EE] underline underline-offset-2 hover:text-[#F1F5F9]"
+                >
+                  WhatsApp
+                </a>.
+              </p>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="l1-form-success" class="hidden py-8" aria-live="polite">
+            <p class="l1-eyebrow mb-3 text-[#A0C9EE]">Solicitud registrada</p>
+            <h4 class="l1-display text-2xl font-bold text-[#F1F5F9]">Gracias por escribir a Integranet.</h4>
+            <p class="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-[#CBD5E1]" id="l1-success-summary">
+              Hemos preparado tu solicitud. Un especialista de nuestro equipo en Ensenada se pondrá en contacto contigo.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a
+                id="l1-success-wa"
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l1-btn-primary"
+              >
+                Enviar también por WhatsApp
+              </a>
+              <button
+                type="button"
+                id="l1-form-reset"
+                class="inline-flex items-center justify-center border border-[#334563] px-4 py-3 text-sm font-medium text-[#F1F5F9] transition-colors hover:border-[#A0C9EE] hover:text-[#A0C9EE] cursor-pointer"
+                style="border-radius: 2px;"
+              >
+                Nueva consulta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-[#1C2536] bg-[#0D111A] pb-24 pt-10 md:pb-12">
+  <div class="l1-container">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+      <div class="space-y-3">
+        <img
+          src={COMPANY.logoWhite}
+          alt="Integranet"
+          width="107"
+          height="68"
+          loading="eager"
+          decoding="async"
+          class="h-8 w-auto object-contain"
+        />
+        <p class="text-[0.8125rem] font-medium text-[#CBD5E1]">{COMPANY.legalName}</p>
+        <p class="text-xs text-[#94A3B8]">
+          {COMPANY.city} · Desde {COMPANY.foundedYear}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-8 gap-y-3 text-[0.8125rem] text-[#CBD5E1]">
+        <a href="#infraestructura" class="transition-colors hover:text-[#A0C9EE]">Infraestructura</a>
+        <a href="#desarrollo" class="transition-colors hover:text-[#A0C9EE]">Desarrollo e IA</a>
+        <a href="#clientes" class="transition-colors hover:text-[#A0C9EE]">Clientes</a>
+        <a href="#respaldo" class="transition-colors hover:text-[#A0C9EE]">Respaldo</a>
+        <a
+          href={CONTACT.facebookHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[#A0C9EE]"
+        >
+          Facebook · {CONTACT.facebookLabel}
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col justify-between gap-3 border-t border-[#1C2536] pt-5 text-xs text-[#94A3B8] sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} Integranet · {COMPANY.legalName}. Todos los derechos reservados.</p>
+      <p>Infraestructura certificada · Software a la medida · Agentes de IA</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Copy-email control
+  const copyBtn = document.getElementById('l1-copy-email');
+  const copyLabel = document.getElementById('l1-copy-label');
+  const copyStatus = document.getElementById('l1-copy-status');
+
+  if (copyBtn && copyLabel && copyStatus) {
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      copyLabel.textContent = copied ? 'Copiado' : 'Seleccionar';
+      copyStatus.textContent = copied
+        ? `Correo ${email} copiado al portapapeles`
+        : `Correo disponible: ${email}`;
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = 'Copiar';
+        copyStatus.textContent = '';
+      }, 2200);
+    });
+  }
+
+  // Client-side form handling with validation & WhatsApp handoff
+  const form = document.getElementById('l1-contact-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('l1-form-error');
+  const successBox = document.getElementById('l1-form-success');
+  const successSummary = document.getElementById('l1-success-summary');
+  const successWa = document.getElementById('l1-success-wa') as HTMLAnchorElement | null;
+  const resetBtn = document.getElementById('l1-form-reset');
+
+  if (form && errorBox && successBox && successSummary && successWa && resetBtn) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const company = String(data.get('company') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const service = String(data.get('service') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      if (!name || !email || !message) {
+        errorBox.textContent = 'Por favor completa tu nombre, correo electrónico y una breve descripción de tu proyecto.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Ingresa un correo electrónico válido para poder responderte.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const waText = [
+        `Hola, soy ${name}${company ? ` (${company})` : ''}.`,
+        `Interés: ${service}`,
+        `Correo: ${email}${phone ? ` | Tel: ${phone}` : ''}`,
+        `Mensaje: ${message}`,
+      ].join('\n');
+
+      successWa.href = `https://wa.me/526461934105?text=${encodeURIComponent(waText)}`;
+      successSummary.textContent = `Gracias, ${name}. Registramos tu interés en "${service}" y puedes darle seguimiento inmediato por WhatsApp o esperar respuesta al correo ${email}.`;
+
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      errorBox.classList.add('hidden');
+      successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+</script>

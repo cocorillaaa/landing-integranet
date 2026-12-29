@@ -1,0 +1,280 @@
+/* Landing 10 — Contrast Blocks Studio
+ * Flat solid architectural planes ONLY — zero gradients, zero neon, zero blur glass.
+ * Palette: #FFFFFF · #E8F0F8 · #003463 · #0D111A · #4E6981
+ * Typography: Barlow Condensed (700/800) + Barlow (400/500/600)
+ */
+
+.landing-10 {
+  --cb-white: #FFFFFF;
+  --cb-ice: #E8F0F8;
+  --cb-navy: #003463;
+  --cb-obsidian: #0D111A;
+  --cb-rule: #4E6981;
+
+  font-family: 'Barlow', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--cb-white);
+  color: var(--cb-obsidian);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.landing-10 *,
+.landing-10 *::before,
+.landing-10 *::after {
+  box-sizing: border-box;
+}
+
+/* Display typography */
+.landing-10 .cb-display {
+  font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+}
+
+.landing-10 .cb-display-sub {
+  font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Strictly avoid text-wrap: balance on SplitText targets */
+.landing-10 [data-blur-hero],
+.landing-10 [data-blur-reveal] {
+  text-wrap: wrap;
+}
+
+/* Solid accent word color inside GSAP SplitText headlines (no gradients) */
+.landing-10 .blur-accent {
+  color: var(--cb-navy);
+}
+
+/* Inverse solid poster slab for emphasis word on corporate navy band */
+.landing-10 .cb-navy-band .blur-accent {
+  color: var(--cb-white);
+  text-decoration: underline;
+  text-decoration-color: var(--cb-white);
+  text-decoration-thickness: 5px;
+  text-underline-offset: 0.14em;
+}
+
+/* Hard-offset solid architectural print frame (zero blur, zero glow) */
+.landing-10 .cb-poster-frame {
+  border: 2px solid var(--cb-obsidian);
+  background-color: var(--cb-obsidian);
+}
+
+@media (min-width: 768px) {
+  .landing-10 .cb-poster-frame {
+    box-shadow: 10px 10px 0 0 var(--cb-navy);
+  }
+}
+
+/* Buttons — strictly rectangular 0px corners, flat solid fills */
+.landing-10 .cb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--cb-navy);
+  color: var(--cb-white);
+  border: 2px solid var(--cb-navy);
+  border-radius: 0;
+  font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  line-height: 1;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.landing-10 .cb-btn-primary:hover {
+  background-color: var(--cb-obsidian);
+  border-color: var(--cb-obsidian);
+}
+
+.landing-10 .cb-btn-primary:focus-visible {
+  outline: 2px solid var(--cb-obsidian);
+  outline-offset: 3px;
+}
+
+.landing-10 .cb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--cb-obsidian);
+  border: 2px solid var(--cb-obsidian);
+  border-radius: 0;
+  font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  line-height: 1;
+  transition: background-color 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.landing-10 .cb-btn-outline:hover {
+  background-color: var(--cb-obsidian);
+  color: var(--cb-white);
+}
+
+.landing-10 .cb-btn-outline:focus-visible {
+  outline: 2px solid var(--cb-navy);
+  outline-offset: 3px;
+}
+
+/* White-to-black inversion for white PNG marks on light solid blocks */
+.landing-10 .cb-logo-dark {
+  filter: brightness(0);
+}
+
+/* Gentle luminance lift so Hikvision grey lettering stays crisp on #0D111A */
+.landing-10 .cb-partner-hikvision {
+  filter: brightness(1.28) contrast(1.1);
+}
+
+/* Direct division switcher tabs */
+.landing-10 .cb-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0;
+  background-color: var(--cb-white);
+  color: var(--cb-obsidian);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.landing-10 .cb-tab-btn:hover {
+  background-color: var(--cb-ice);
+}
+
+.landing-10 .cb-tab-btn[aria-selected='true'] {
+  background-color: var(--cb-navy);
+  color: var(--cb-white);
+}
+
+.landing-10 .cb-tab-btn:focus-visible {
+  outline: 2px solid var(--cb-obsidian);
+  outline-offset: -4px;
+}
+
+.landing-10 .cb-tab-sub {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cb-rule);
+}
+
+.landing-10 .cb-tab-btn[aria-selected='true'] .cb-tab-sub {
+  color: var(--cb-ice);
+}
+
+@keyframes cb-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-10 .cb-panel-active {
+  animation: cb-panel-in 260ms ease-out both;
+}
+
+/* Client marquee speed override & spacing */
+.landing-10 .ig-marquee-track {
+  animation-duration: 48s;
+  align-items: center;
+}
+
+/* FAQ accordion CSS grid reveal (zero jump, smooth GPU transition) */
+.landing-10 .cb-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease;
+}
+
+.landing-10 .cb-faq-answer > div {
+  overflow: hidden;
+}
+
+.landing-10 .cb-faq-item[data-open='true'] .cb-faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.landing-10 .cb-faq-icon-v {
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.landing-10 .cb-faq-item[data-open='true'] .cb-faq-icon-v {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+/* Form controls — crisp rectangular solid geometry */
+.landing-10 .cb-input {
+  width: 100%;
+  background-color: var(--cb-white);
+  border: 1.5px solid var(--cb-rule);
+  border-radius: 0;
+  padding: 0.72rem 0.9rem;
+  font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cb-obsidian);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.landing-10 .cb-input::placeholder {
+  color: #64748B;
+}
+
+.landing-10 .cb-input:focus {
+  outline: none;
+  border-color: var(--cb-navy);
+  background-color: #F8FBFE;
+}
+
+/* Giant closing typographic footer wordmark */
+.landing-10 .cb-wordmark {
+  font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(4rem, 16vw, 13rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  color: var(--cb-white);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .landing-10 .cb-panel-active {
+    animation: none;
+  }
+  .landing-10 .cb-faq-answer,
+  .landing-10 .cb-faq-icon-v {
+    transition: none;
+  }
+}

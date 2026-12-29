@@ -1,0 +1,187 @@
+---
+import {
+  CERTIFICATIONS,
+  INFRA_GALLERY,
+  OFFICE_GALLERY,
+  PARTNERS,
+} from '../../data/integranet';
+
+// Select 3 distinct field shots from INFRA_GALLERY
+const fieldShots = [
+  { ...INFRA_GALLERY[0], objectPos: 'object-center' }, // Fusión de Fibra Óptica
+  { ...INFRA_GALLERY[2], objectPos: 'object-center' }, // Peinado y Etiquetado Panduit
+  { ...INFRA_GALLERY[5], objectPos: 'object-[50%_58%]' }, // Cuadrilla Certificada en Campo
+];
+
+// Explicit position tuning for office/team gallery
+const officePositions = [
+  'object-center',
+  'object-[50%_20%]',
+  'object-center',
+];
+// Exact optical sizing classes per partner logo to compensate for transparent PNG ink bounds
+const partnerSizeMap: Record<string, string> = {
+  Hikvision: 'h-[120px] w-auto max-w-none shrink-0',
+  Cisco: 'h-[84px] w-auto max-w-none shrink-0 translate-y-[12px]',
+  Panduit: 'w-[140px] h-auto shrink-0',
+  AWS: 'h-[44px] w-auto shrink-0',
+  UniFi: 'h-[88px] w-auto max-w-none shrink-0',
+  Fortinet: 'w-[148px] h-auto shrink-0',
+  'Dell Technologies': 'w-[116px] h-auto shrink-0',
+  Lenovo: 'w-[116px] h-auto shrink-0',
+};
+---
+
+<section id="presencia" class="w-full surface-white rule-b-strong">
+  <!-- Section Header -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 rule-b-strong">
+    <div class="lg:col-span-7 px-5 py-10 sm:px-8 lg:px-12 lg:py-12 lg:border-r lg:border-[#CBD5E1]">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#003463]">
+        Trayectoria y Evidencia Real
+      </p>
+      <h2
+        data-blur-reveal
+        class="mt-3 font-display font-black text-[#0D111A] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.02] tracking-[-0.03em] max-w-[16ch]"
+      >
+        Presencia real en <span class="blur-accent">Ensenada y campo.</span>
+      </h2>
+    </div>
+    <div class="lg:col-span-5 flex flex-col justify-end px-5 pb-8 sm:px-8 lg:px-12 lg:py-12 bg-[#F1F5F9] lg:bg-white">
+      <p data-reveal class="text-[15px] sm:text-[16px] leading-[1.6] text-[#334155] max-w-[44ch]">
+        Más de 15 años ejecutando proyectos en sitios reales de Baja California. Infraestructura documentada, equipo propio en nómina y respaldo directo de fabricantes líderes.
+      </p>
+    </div>
+  </div>
+
+  <!-- Row 1: Oficinas & Equipo (5 / 4 / 3 Swiss proportion) -->
+  <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#CBD5E1] rule-b-strong">
+    {OFFICE_GALLERY.map((photo, idx) => {
+      const colClass =
+        idx === 0 ? 'md:col-span-5' : idx === 1 ? 'md:col-span-4' : 'md:col-span-3';
+      return (
+        <figure class:list={['flex flex-col bg-white', colClass]}>
+          <div
+            class="relative aspect-[16/10] md:aspect-[4/3] lg:h-[260px] lg:aspect-auto w-full overflow-hidden bg-[#0D111A]"
+            data-clip-reveal
+          >
+            <img
+              src={photo.src}
+              alt={photo.title}
+              loading="eager"
+              decoding="async"
+              class:list={['h-full w-full object-cover', officePositions[idx]]}
+            />
+          </div>
+          <figcaption class="flex flex-1 flex-col justify-between px-5 py-4 rule-t-light bg-white">
+            <p class="text-[13px] font-semibold text-[#0D111A]">
+              {photo.title}
+            </p>
+            <p class:list={['mt-1 text-[12px] leading-[1.45]', photo.isPlaceholder ? 'text-[#003463] font-medium' : 'text-[#475569]']}>
+              {photo.caption}
+            </p>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+
+  <!-- Row 2: 3 Field Photography Shots -->
+  <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#CBD5E1] rule-b-strong">
+    {fieldShots.map((shot) => (
+      <figure class="flex flex-col bg-white">
+        <div
+          class="relative aspect-[4/3] lg:h-[235px] lg:aspect-auto w-full overflow-hidden bg-[#0D111A]"
+          data-clip-reveal
+        >
+          <img
+            src={shot.src}
+            alt={shot.title}
+            loading="eager"
+            decoding="async"
+            class:list={['h-full w-full object-cover', shot.objectPos]}
+          />
+        </div>
+        <figcaption class="flex items-center justify-between gap-3 px-5 py-3.5 rule-t-light bg-[#F1F5F9]">
+          <span class="text-[13px] font-semibold text-[#0D111A]">{shot.title}</span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#003463] shrink-0">
+            {shot.tag}
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <!-- Row 3: Compact Partners (8) + Certifications (8) Split Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left 7 cols: 8 Official Partners (Dark tiles for Hikvision / Fortinet / Lenovo; White tiles with brightness(0) for monochrome white logos) -->
+    <div class="lg:col-span-7 flex flex-col border-b border-[#0D111A] lg:border-b-0 lg:border-r lg:border-[#0D111A]">
+      <div class="flex items-baseline justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12 rule-b-light">
+        <h3 class="font-display font-extrabold text-[1.15rem] sm:text-[1.25rem] uppercase tracking-[-0.01em] text-[#0D111A]">
+          Alianzas y Partners Oficiales
+        </h3>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#475569]">
+          08 marcas líderes
+        </span>
+      </div>
+
+      <div class="grid flex-1 grid-cols-2 sm:grid-cols-4 bg-[#CBD5E1] gap-[1px]">
+        {PARTNERS.map((partner) => {
+          const isDarkTile = !partner.isMonochromeWhite;
+          return (
+            <div
+              class:list={[
+                'flex flex-col items-center justify-between gap-2 px-4 py-6 text-center',
+                isDarkTile ? 'bg-[#0D111A] text-white' : 'bg-white text-[#0D111A]',
+              ]}
+            >
+              <div class="flex h-16 w-full items-center justify-center overflow-hidden">
+                <img
+                  src={partner.src}
+                  alt={partner.name}
+                  loading="eager"
+                  decoding="async"
+                  class:list={[
+                    'object-contain',
+                    partnerSizeMap[partner.name] || 'max-h-10 max-w-[120px] w-auto',
+                    partner.isMonochromeWhite ? 'logo-black' : '',
+                  ]}
+                />
+              </div>
+              <p
+                class:list={[
+                  'text-[11px] leading-[1.35] font-medium',
+                  isDarkTile ? 'text-[#CBD5E1]' : 'text-[#475569]',
+                ]}
+              >
+                {partner.role}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Right 5 cols: Certifications & Institutional Backing -->
+    <div class="lg:col-span-5 flex flex-col bg-white">
+      <div class="flex items-baseline justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10 rule-b-light">
+        <h3 class="font-display font-extrabold text-[1.15rem] sm:text-[1.25rem] uppercase tracking-[-0.01em] text-[#0D111A]">
+          Certificaciones y Registros
+        </h3>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#003463]">
+          Vigente
+        </span>
+      </div>
+
+      <ul class="flex-1 divide-y divide-[#CBD5E1]">
+        {CERTIFICATIONS.map((cert, idx) => (
+          <li class="flex items-start gap-4 px-5 py-3 sm:px-8 lg:px-10 text-[13.5px] leading-[1.42] text-[#0D111A]">
+            <span class="font-display tabular font-bold text-[12px] text-[#003463] pt-0.5 shrink-0">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <span>{cert}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

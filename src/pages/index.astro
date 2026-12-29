@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
+import { COMPANY, CONTACT, LANDING_VARIANTS } from '../data/integranet';
+---
+
+<BaseLayout
+  title="Integranet — 10 Propuestas Editoriales de Renovación Web"
+  description="Comparador ejecutivo con 10 propuestas de diseño editorial distintas para la renovación web de Integranet (Grupo JFTI Soluciones)."
+  fontsHref="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+  bodyClass="bg-[#F8F9FA] text-[#0D111A] min-h-screen"
+>
+  <main class="mx-auto max-w-7xl px-6 py-10 pb-24 lg:px-10">
+    <!-- Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[#CBD5E1] pb-6">
+      <div class="flex items-center gap-4">
+        <img
+          src={COMPANY.logoWhite}
+          alt="Integranet"
+          class="h-10 w-auto"
+          style="filter: brightness(0);"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="hidden h-7 w-px bg-[#CBD5E1] sm:block"></span>
+        <div class="hidden sm:block">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#003463]">
+            {COMPANY.legalName}
+          </p>
+          <p class="text-xs text-[#64748B]">Renovación Landing Page · 10 Propuestas Editoriales</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs text-[#475569]">
+        <span>Astro 5 · Tailwind v4 · GSAP 3.15 SplitText</span>
+        <a
+          href={CONTACT.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-[#003463] px-3 py-1.5 font-medium text-[#003463] transition-colors hover:bg-[#003463] hover:text-white"
+        >
+          WhatsApp {CONTACT.whatsappDisplay}
+        </a>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="py-12 lg:py-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#4E6981]">
+        Selección de dirección visual · Edición limpia sin estética IA
+      </p>
+      <h1
+        data-blur-hero
+        class="mt-3 max-w-4xl font-['Schibsted_Grotesk'] text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0D111A] sm:text-5xl lg:text-6xl"
+      >
+        Diez propuestas para <span class="blur-accent text-[#003463]">Integranet.</span>
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#475569]">
+        Todas las landings fueron rehechas desde cero con tipografías editoriales reales, cero colores neón, menos ruido visual y 9 animaciones distintas de títulos con GSAP 3.15 SplitText para que cada propuesta tenga su propio carácter.
+      </p>
+    </section>
+
+    <!-- Ruled List / Grid of 10 Demos -->
+    <section class="grid gap-px border border-[#CBD5E1] bg-[#CBD5E1] md:grid-cols-2">
+      {LANDING_VARIANTS.map((v) => (
+        <a
+          href={v.slug}
+          class="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#F1F5F9] lg:p-8"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#003463]">
+                Landing {String(v.num).padStart(2, '0')}
+              </span>
+              <div class="flex items-center gap-1" aria-label="Paleta">
+                {v.swatches.map((hex) => (
+                  <span
+                    class="h-3.5 w-6 border border-black/15"
+                    style={`background-color: ${hex}`}
+                    title={hex}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <h2 class="mt-4 font-['Schibsted_Grotesk'] text-2xl font-bold tracking-[-0.02em] text-[#0D111A] group-hover:text-[#003463]">
+              {v.name}
+            </h2>
+            <p class="mt-1 text-xs font-medium text-[#4E6981]">{v.subtitle}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#475569]">{v.description}</p>
+            <p class="mt-3 text-xs font-medium text-[#003463]">
+              Título animado: <span class="text-[#334155] font-normal">{v.motionLabel}</span>
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-sm font-semibold text-[#003463]">
+            <span>Ver propuesta</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+      ))}
+    </section>
+
+    <!-- Pending note -->
+    <footer class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#CBD5E1] pt-6 text-xs text-[#64748B]">
+      <span>
+        Pendientes por confirmar (catálogo de Desarrollo, fotos interiores reales, logos SVG y aviso de privacidad) documentados en <strong class="text-[#0D111A]">PENDIENTES.md</strong>.
+      </span>
+      <span>© {new Date().getFullYear()} {COMPANY.legalName}</span>
+    </footer>
+  </main>
+
+  <DemoSwitcher current={0} />
+</BaseLayout>
+
+<script>
+  import { initMotion } from '../scripts/motion';
+  initMotion(document, { headlineEffect: 'masked-lines-rise' });
+</script>

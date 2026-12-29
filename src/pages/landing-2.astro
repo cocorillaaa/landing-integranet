@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
+import FloatingContact from '../components/shared/FloatingContact.astro';
+import Header from '../components/landing-2/Header.astro';
+import Hero from '../components/landing-2/Hero.astro';
+import ClientMarquee from '../components/landing-2/ClientMarquee.astro';
+import InfrastructureSection from '../components/landing-2/InfrastructureSection.astro';
+import DevelopmentSection from '../components/landing-2/DevelopmentSection.astro';
+import PresenceSection from '../components/landing-2/PresenceSection.astro';
+import FaqAndContact from '../components/landing-2/FaqAndContact.astro';
+import Footer from '../components/landing-2/Footer.astro';
+import '../styles/landing-2.css';
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap';
+---
+
+<BaseLayout
+  title="Integranet — Infraestructura TI Certificada y Desarrollo con IA | Editorial Warm Paper"
+  description="Grupo JFTI Soluciones S.A. de C.V. — Redes certificadas Fluke, fibra óptica, CCTV Hikvision, nube AWS, software a la medida e integración con agentes de IA en Ensenada, Baja California."
+  fontsHref={fontsHref}
+  bodyClass="landing-2"
+>
+  <Header />
+  <main>
+    <Hero />
+    <ClientMarquee />
+    <InfrastructureSection />
+    <DevelopmentSection />
+    <PresenceSection />
+    <FaqAndContact />
+  </main>
+  <Footer />
+
+  <DemoSwitcher current={2} />
+  <FloatingContact />
+</BaseLayout>
+
+<script>
+  import { initMotion } from '../scripts/motion';
+  const root = document.querySelector('.landing-2') ?? document;
+  initMotion(root, { headlineEffect: 'blur-pixzelle' });
+</script>

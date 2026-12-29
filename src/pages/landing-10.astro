@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
 import FloatingContact from '../components/shared/FloatingContact.astro';
 import DivisionSwitcher from '../components/landing-10/DivisionSwitcher.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
 import ContactHub from '../components/landing-10/ContactHub.astro';
 import '../styles/landing-10.css';
 import {
@@ -245,7 +246,7 @@ const partnerLogoClass: Record<string, string> = {
     <section aria-label="Clientes de Integranet" class="bg-[#0D111A] text-[#FFFFFF] py-7 md:py-8 border-b-2 border-[#0D111A] overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-5 sm:px-8 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
         <p class="cb-display-sub text-lg sm:text-xl tracking-[0.08em] text-[#FFFFFF]">
-          21 organizaciones confían en Integranet
+          35 organizaciones confían en Integranet
         </p>
         <p class="text-xs font-medium uppercase tracking-[0.12em] text-[#E8F0F8]/75">
           Manufactura · Logística · Energía · Salud · Gobierno · Vitivinícola
@@ -274,6 +275,8 @@ const partnerLogoClass: Record<string, string> = {
 
     <!-- 4. SWITCHER DIRECTO: Infraestructura ⇄ Desarrollo & IA — Solid #FFFFFF -->
     <DivisionSwitcher />
+
+    <MethodologyStrip theme="dark" />
 
     <!-- 5. BANDA DE IMPACTO / CERTIFICACIONES + 8 PARTNERS — Solid #003463 -->
     <section id="certificaciones" class="cb-navy-band bg-[#003463] text-[#FFFFFF] py-12 md:py-16 border-b-2 border-[#0D111A]">

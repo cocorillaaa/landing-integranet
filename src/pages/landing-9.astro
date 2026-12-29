@@ -7,6 +7,7 @@ import PartnerShowcase from '../components/landing-9/PartnerShowcase.astro';
 import ContactSection from '../components/landing-9/ContactSection.astro';
 import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
 import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
 import '../styles/landing-9.css';
 import {
   COMPANY,
@@ -135,7 +136,7 @@ const currentYear = new Date().getFullYear();
 
     <!-- 3. Client Marquee (21 real white client logos) -->
     <section class="l9-marquee-band" aria-label="Clientes de Integranet">
-      <p class="l9-marquee-label">21 organizaciones e instituciones que confían en nuestra ingeniería</p>
+      <p class="l9-marquee-label">35 organizaciones e instituciones que confían en nuestra ingeniería</p>
       <div class="l9-marquee-viewport ig-marquee-wrapper">
         <div class="ig-marquee-track">
           {marqueeClients.map((client, idx) => (
@@ -206,6 +207,8 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
     </section>
+
+    <MethodologyStrip theme="dark" />
 
     <!-- 5. Desarrollo & Agentes de IA -->
     <section class="l9-dev" id="desarrollo" aria-labelledby="l9-dev-heading">

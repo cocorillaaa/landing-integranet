@@ -78,7 +78,7 @@ export const COMPANY = {
     'Cuando sabes trabajar, ¡se nota!',
   ],
   aboutShort:
-    'Desde agosto de 2010 en Ensenada, Baja California, diseñamos, implementamos y certificamos infraestructura tecnológica y software empresarial con agentes de IA para empresas públicas y privadas en la región.',
+    'Desde agosto de 2010 en Ensenada, Baja California, resolvemos la problemática tecnológica de tu empresa: diagnosticamos, diseñamos la solución, implementamos y brindamos seguimiento y consultoría permanente en infraestructura, software ERP/POS y agentes de IA.',
   vision:
     'Aspiramos a ser la empresa insignia en tecnología en la frontera norte, ofreciendo servicios de manera binacional y soluciones integrales de última generación en infraestructura y software.',
   mission:
@@ -103,9 +103,36 @@ export const CONTACT = {
 
 export const STATS = [
   { value: '15+', label: 'Años operando', detail: 'Desde 2010 en B.C.' },
-  { value: '21+', label: 'Empresas y gobierno', detail: 'Industria, salud y retail' },
-  { value: '24/7', label: 'Respaldo técnico', detail: 'Soporte en sitio y remoto' },
+  { value: '35+', label: 'Empresas y comercios', detail: 'Industria, retail, gobierno y PyMEs' },
+  { value: '24/7', label: 'Seguimiento continuo', detail: 'Consultoría y soporte permanente' },
   { value: '100%', label: 'Redes certificadas', detail: 'Pruebas Fluke y garantía' },
+];
+
+export const METHODOLOGY_STAGES = [
+  {
+    step: '01',
+    title: 'Resolvemos la problemática',
+    summary:
+      'Diagnóstico técnico y operativo para detectar cuellos de botella, riesgos de continuidad y oportunidades de automatización reales.',
+  },
+  {
+    step: '02',
+    title: 'Diseñamos la solución',
+    summary:
+      'Arquitectura a la medida integrando infraestructura certificada, ERP/POS o agentes de IA alineados a tus objetivos de negocio.',
+  },
+  {
+    step: '03',
+    title: 'Implementamos con rigor',
+    summary:
+      'Ejecución en sitio o nube con personal certificado (Fluke, REPSE, DC3), pruebas de desempeño y capacitación directa a tu equipo.',
+  },
+  {
+    step: '04',
+    title: 'Seguimiento y consultoría permanente',
+    summary:
+      'Acompañamiento continuo, monitoreo preventivo, soporte proactivo y asesoría estratégica para que la tecnología evolucione contigo.',
+  },
 ];
 
 export const INFRASTRUCTURE_AREAS: InfraArea[] = [
@@ -349,6 +376,38 @@ export const CLIENTS: ClientLogo[] = [
   { name: 'EM Manufacturing', sector: 'Manufactura', src: withBase('/assets/clients/em-manufacturing.png'), isMonochromeWhite: true },
   { name: 'Thor Urbana', sector: 'Desarrollo', src: withBase('/assets/clients/thor-urbana.png'), isMonochromeWhite: true },
   { name: 'Nissan Ensenada', sector: 'Automotriz', src: withBase('/assets/clients/nissan-ensenada.png'), isMonochromeWhite: true },
+  // 14 clientes reales de PVIntegra (compartidos por Diego)
+  { name: 'Comex', sector: 'Retail · PVIntegra', src: withBase('/assets/clients/comex.png'), isMonochromeWhite: true },
+  { name: 'El Mejor Pan de Tecate', sector: 'Alimentos · PVIntegra', src: withBase('/assets/clients/el-mejor-pan-tecate.png'), isMonochromeWhite: true },
+  { name: 'Café la Churrería', sector: 'Alimentos · PVIntegra', src: withBase('/assets/clients/cafe-la-churreria.png'), isMonochromeWhite: true },
+  { name: 'Steel Materiales', sector: 'Construcción · PVIntegra', src: withBase('/assets/clients/steel-materiales.png'), isMonochromeWhite: true },
+  { name: "D'Volada Café & Smoothies", sector: 'Alimentos · PVIntegra', src: withBase('/assets/clients/dvolada.png'), isMonochromeWhite: true },
+  { name: 'AD Baños Portátiles', sector: 'Servicios · PVIntegra', src: withBase('/assets/clients/ad-banos-portatiles.png'), isMonochromeWhite: true },
+  { name: 'Phone Center', sector: 'Retail · PVIntegra', src: withBase('/assets/clients/phone-center.png'), isMonochromeWhite: true },
+  { name: 'Pacífico Padel Club', sector: 'Entretenimiento · PVIntegra', src: withBase('/assets/clients/pacifico-padel-club.png'), isMonochromeWhite: true },
+  { name: 'Bimba', sector: 'Comercio · PVIntegra', src: withBase('/assets/clients/bimba.png'), isMonochromeWhite: true },
+  { name: 'Camalu Produce', sector: 'Agroindustria · PVIntegra', src: withBase('/assets/clients/camalu-produce.png'), isMonochromeWhite: true },
+  { name: 'El Trailero Taquería', sector: 'Alimentos · PVIntegra', src: withBase('/assets/clients/el-trailero-taqueria.png'), isMonochromeWhite: true },
+  { name: 'Distribuidora JC', sector: 'Distribución · PVIntegra', src: withBase('/assets/clients/distribuidora-jc.png'), isMonochromeWhite: true },
+  { name: 'Depósito Baja', sector: 'Bebidas · PVIntegra', src: withBase('/assets/clients/deposito-baja.png'), isMonochromeWhite: true },
+  { name: "Mariela's Cake Shop", sector: 'Repostería · PVIntegra', src: withBase('/assets/clients/marielas-cake-shop.png'), isMonochromeWhite: true },
+];
+
+export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; darkTile?: boolean }[] = [
+  { name: 'Comex', sector: 'Retail', src: withBase('/assets/clients-pv/comex.png') },
+  { name: 'El Mejor Pan de Tecate', sector: 'Panadería', src: withBase('/assets/clients-pv/el-mejor-pan-tecate.png') },
+  { name: 'Café la Churrería', sector: 'Alimentos', src: withBase('/assets/clients-pv/cafe-la-churreria.png') },
+  { name: 'Steel Materiales', sector: 'Construcción', src: withBase('/assets/clients-pv/steel-materiales.png') },
+  { name: "D'Volada Café & Smoothies", sector: 'Bebidas', src: withBase('/assets/clients-pv/dvolada.png'), darkTile: true },
+  { name: 'AD Baños Portátiles', sector: 'Servicios', src: withBase('/assets/clients-pv/ad-banos-portatiles.png') },
+  { name: 'Phone Center', sector: 'Tecnología', src: withBase('/assets/clients-pv/phone-center.png'), darkTile: true },
+  { name: 'Pacífico Padel Club', sector: 'Deportes', src: withBase('/assets/clients-pv/pacifico-padel-club.png') },
+  { name: 'Bimba', sector: 'Comercio', src: withBase('/assets/clients-pv/bimba.png') },
+  { name: 'Camalu Produce', sector: 'Agroindustria', src: withBase('/assets/clients-pv/camalu-produce.png') },
+  { name: 'El Trailero Taquería', sector: 'Restaurantes', src: withBase('/assets/clients-pv/el-trailero-taqueria.png') },
+  { name: 'Distribuidora JC', sector: 'Distribución', src: withBase('/assets/clients-pv/distribuidora-jc.png') },
+  { name: 'Depósito Baja', sector: 'Bebidas', src: withBase('/assets/clients-pv/deposito-baja.png') },
+  { name: "Mariela's Cake Shop", sector: 'Repostería', src: withBase('/assets/clients-pv/marielas-cake-shop.png') },
 ];
 
 export const PARTNERS: PartnerLogo[] = [

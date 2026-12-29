@@ -1,0 +1,95 @@
+---
+import { METHODOLOGY_STAGES } from '../../data/integranet';
+
+interface Props {
+  theme?: 'dark' | 'light' | 'slate' | 'navy';
+}
+
+const { theme = 'dark' } = Astro.props;
+
+const palette = {
+  dark: {
+    section: 'bg-[#0D111A] border-y border-white/10 text-[#F8FAFC]',
+    eyebrow: 'text-[#A0C9EE]',
+    heading: 'text-[#F8FAFC]',
+    lead: 'text-[#CBD5E1]',
+    grid: 'border-white/15 divide-white/15',
+    num: 'text-[#A0C9EE]',
+    title: 'text-[#F8FAFC]',
+    body: 'text-[#CBD5E1]',
+  },
+  navy: {
+    section: 'bg-[#00274B] border-y border-white/15 text-white',
+    eyebrow: 'text-[#A0C9EE]',
+    heading: 'text-white',
+    lead: 'text-[#E2E8F0]',
+    grid: 'border-white/20 divide-white/20',
+    num: 'text-[#A0C9EE]',
+    title: 'text-white',
+    body: 'text-[#E2E8F0]',
+  },
+  slate: {
+    section: 'bg-[#141D2B] border-y border-[#4E6981]/40 text-[#F8FAFC]',
+    eyebrow: 'text-[#A0C9EE]',
+    heading: 'text-[#F8FAFC]',
+    lead: 'text-[#DCE6F2]',
+    grid: 'border-[#4E6981]/40 divide-[#4E6981]/40',
+    num: 'text-[#A0C9EE]',
+    title: 'text-[#F8FAFC]',
+    body: 'text-[#DCE6F2]',
+  },
+  light: {
+    section: 'bg-[#F6F8FA] border-y border-[#CBD5E1] text-[#0D111A]',
+    eyebrow: 'text-[#003463]',
+    heading: 'text-[#0D111A]',
+    lead: 'text-[#334155]',
+    grid: 'border-[#CBD5E1] divide-[#CBD5E1]',
+    num: 'text-[#003463]',
+    title: 'text-[#0D111A]',
+    body: 'text-[#475569]',
+  },
+}[theme];
+---
+
+<section class:list={['py-12 sm:py-14', palette.section]} aria-label="Cómo trabajamos con cada cliente">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end mb-8">
+      <div class="lg:col-span-7">
+        <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.eyebrow]}>
+          Acompañamiento integral · De principio a fin
+        </p>
+        <h3 class:list={['mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
+          No solo entregamos tecnología: resolvemos, implementamos y te acompañamos de forma permanente.
+        </h3>
+      </div>
+      <p class:list={['text-sm leading-relaxed lg:col-span-5 lg:text-right lg:ml-auto lg:max-w-[44ch]', palette.lead]}>
+        Cada proyecto de infraestructura, software ERP/POS o agentes de IA sigue un ciclo claro con seguimiento y consultoría continua.
+      </p>
+    </div>
+
+    <div
+      data-stagger
+      class:list={[
+        'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b divide-y sm:divide-y-0 lg:divide-x',
+        palette.grid,
+      ]}
+    >
+      {METHODOLOGY_STAGES.map((stage) => (
+        <article class="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0">
+          <div class="flex items-baseline justify-between gap-3">
+            <span class:list={['text-xs font-bold uppercase tracking-[0.14em]', palette.num]}>
+              {stage.step}
+            </span>
+            <span class:list={['text-xs opacity-50', palette.num]} aria-hidden="true">→</span>
+          </div>
+          <h4 class:list={['mt-3 text-base font-bold leading-snug', palette.title]}>
+            {stage.title}
+          </h4>
+          <p class:list={['mt-2 text-[13.5px] leading-relaxed', palette.body]}>
+            {stage.summary}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

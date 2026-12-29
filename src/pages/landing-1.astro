@@ -8,6 +8,7 @@ import InfraTabs from '../components/landing-1/InfraTabs.astro';
 import ContactSection from '../components/landing-1/ContactSection.astro';
 import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
 import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
 import '../styles/landing-1.css';
 import {
   COMPANY,
@@ -23,7 +24,7 @@ const fontsHref =
 
 const heroStats = [
   { value: '15+', label: 'Años operando desde 2010' },
-  { value: '21+', label: 'Empresas y gobierno' },
+  { value: '35+', label: 'Empresas y gobierno' },
   { value: '24/7', label: 'Soporte en sitio y remoto' },
   { value: 'Fluke', label: 'Certificación en cada red' },
 ];
@@ -128,7 +129,7 @@ const [exteriorPhoto, teamPhoto, interiorPhoto] = OFFICE_GALLERY;
         <div class="l1-container mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <p class="l1-eyebrow">Confianza comprobada en Baja California</p>
           <p class="text-xs text-[#94A3B8]">
-            21 organizaciones · Manufactura, energía, salud, gobierno y vitivinícola
+            35 organizaciones · Manufactura, energía, salud, gobierno y vitivinícola
           </p>
         </div>
 
@@ -168,6 +169,8 @@ const [exteriorPhoto, teamPhoto, interiorPhoto] = OFFICE_GALLERY;
 
       <!-- 4. Infraestructura (3 Interactive Areas) + 8 Partners -->
       <InfraTabs />
+
+      <MethodologyStrip theme="dark" />
 
       <!-- 5. Desarrollo & Agentes de IA — Quiet 3-Column Typographic Layout -->
       <section id="desarrollo" class="border-y border-[#1C2536] bg-[#131926] py-16 lg:py-[72px]">

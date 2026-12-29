@@ -1,5 +1,5 @@
 ---
-import { TRUCKCONTROL_ERP, PV_INTEGRA } from '../../data/integranet';
+import { TRUCKCONTROL_ERP, PV_INTEGRA, PV_INTEGRA_CLIENTS } from '../../data/integranet';
 
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
@@ -180,6 +180,10 @@ const palette = {
             </span>
           ))}
         </div>
+
+        <p class:list={['text-[12px] leading-relaxed', palette.subtle]}>
+          Flotas y empresas de autotransporte de carga con operación binacional · logos de clientes de transporte en integración próxima.
+        </p>
       </div>
     </div>
   </div>
@@ -252,6 +256,42 @@ const palette = {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+
+    <!-- 14 Real PVIntegra Clients (Color Logos) -->
+    <div class:list={['mt-8 border-t pt-6', palette.rule]}>
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+        <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+          Negocios y empresas que operan con PVIntegra
+        </p>
+        <span class:list={['text-[11px] font-semibold', palette.subtle]}>
+          {PV_INTEGRA_CLIENTS.length} clientes verificados
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
+        {PV_INTEGRA_CLIENTS.map((client) => (
+          <div
+            title={`${client.name} — ${client.sector}`}
+            class:list={[
+              'flex h-[76px] items-center justify-center border p-2.5 transition-transform duration-200 hover:-translate-y-0.5',
+              client.darkTile
+                ? client.name === "D'Volada Café & Smoothies"
+                  ? 'border-[#14532D] bg-[#0B5D2E]'
+                  : 'border-[#1E293B] bg-[#000000]'
+                : 'border-[#E2E8F0] bg-white',
+            ]}
+          >
+            <img
+              src={client.src}
+              alt={`${client.name} — Cliente PVIntegra`}
+              loading="eager"
+              decoding="async"
+              class="max-h-full max-w-full object-contain"
+            />
+          </div>
+        ))}
       </div>
     </div>
   </div>

@@ -1,5 +1,7 @@
 ---
 import { DEVELOPMENT_PILLARS, INDUSTRIES } from '../../data/integranet';
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 ---
 
 <section
@@ -101,6 +103,25 @@ import { DEVELOPMENT_PILLARS, INDUSTRIES } from '../../data/integranet';
           </article>
         );
       })}
+    </div>
+
+    <!-- Interactive ERP & Cloud POS Showcase -->
+    <div class="mt-10">
+      <SoftwareShowcase theme="light" idPrefix="l2-sw" />
+    </div>
+
+    <!-- Promo Video Slot -->
+    <div class="mt-10 border-t border-[#E2E8F0] pt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="l2-eyebrow mb-2">Presentación ejecutiva</p>
+        <h3 class="text-xl font-bold text-[#111827]">Video promocional 2026</h3>
+        <p class="mt-2 text-sm text-[#374151] leading-relaxed">
+          Conoce en minutos cómo unimos infraestructura certificada, TruckControl ERP, PVIntegra y agentes de IA.
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <PromoVideoSlot theme="light" />
+      </div>
     </div>
 
     <!-- Compact industries strip -->

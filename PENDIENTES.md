@@ -1,32 +1,37 @@
 # Pendientes por Confirmar y Recopilar — Renovación Web Integranet
 
-Este documento lista todos los elementos que actualmente usan información preliminar o placeholders editables en las **10 propuestas editoriales** (`landing-1` a `landing-10`), para que puedas solicitarlos al equipo/dirección una vez que validen el estilo ganador.
+Este documento lista lo que ya quedó integrado y lo que sigue pendiente por recopilar/confirmar para la versión final en producción (`integranetsoluciones.com`).
 
-## 1. Área de Desarrollo de Software & Agentes IA
-- [ ] **Listado oficial de servicios y productos propios** (actualmente mostrados como 3 tarjetas editables `Solución Propia 01`, `02` y `03` en `src/data/integranet.ts` → `DEVELOPMENT_PILLARS`).
-- [ ] Confirmar si se desean migrar o descartar los productos de la landing anterior (`Agrosys`, `Construsys`, `Hotesys`, `CONTPAQI`, `Integrarest`, `Truck Control`, `Winesoft`, `Factura Electrónica`).
-- [ ] **Casos de éxito y métricas reales** de proyectos de Desarrollo e Integración con Agentes de IA (ej. ahorro de horas, volumen de tickets/mensajes atendidos, ERPs integrados).
-- [ ] Stack tecnológico oficial que el equipo de Desarrollo quiera destacar públicamente.
+## ✅ Ya integrado en las 11 propuestas (`/` y `/landing-1` a `/landing-11`)
+- [x] Catálogo real de Desarrollo: **TruckControl ERP** (con Diagrama General oficial ampliable), **PVIntegra** (arquitectura cloud multi-sucursal) y **Desarrollos a la Medida e IA**.
+- [x] **Landing 11 — Corporativo 2026 · Tech & IA**: incorpora la trama geométrica oscura real y el arte azul wireframe del PDF 2026, IA desde el hero y video promocional en el primer pantallazo.
+- [x] **SEO completo y metadatos**: `description`, `keywords`, `canonical`, Open Graph (con imagen `1200×630`), Twitter Cards, geo tags de Ensenada, `Schema.org JSON-LD`, `public/robots.txt` y `public/sitemap.xml`.
+- [x] Espacio/reproductor listo para el **video promocional** (`src/components/shared/PromoVideoSlot.astro`, controlado desde `PROMO_VIDEO.src` en `src/data/integranet.ts`).
+
+---
+
+## 1. Video Promocional y Material de Software
+- [ ] **Archivo final del video promocional con IA** (`.mp4` / `.webm` optimizado): colocar en `public/assets/video/` y asignar su ruta en `PROMO_VIDEO.src` dentro de `src/data/integranet.ts`.
+- [ ] Compartir los 2 PDFs completos de TruckControl (`TruckControl2024b.pdf` y `Truck Control 2022 V4.pdf`) si se desea ampliar el detalle o incluir capturas de pantalla adicionales de los módulos.
+- [ ] Definir el enfoque concreto de **Agentes de IA** (casos de uso reales, demos o métricas) que acuerde el equipo de Desarrollo.
 
 ## 2. Área de Infraestructura
-- [ ] Confirmar los **nombres oficiales exactos de las 3 sub-áreas** de Infraestructura (actualmente organizadas como: *1. Conectividad, Redes y Fibra Óptica*, *2. Seguridad Electrónica, Energía y Automatización*, *3. Servidores, Nube y Soporte TI Especializado*).
+- [ ] Confirmar los **nombres oficiales exactos de las 3 sub-áreas** de Infraestructura.
 - [ ] Confirmar si falta algún servicio adicional o certificación reciente no incluida en el PDF 2026.
 
 ## 3. Clientes y Partners
-- [ ] Confirmar que los **21 clientes extraídos del PDF 2026** están todos autorizados para aparecer en la nueva landing pública.
-- [ ] Solicitar **logos nuevos de clientes** que quieran agregar y, de ser posible, versiones vectoriales (**SVG**) en alta resolución.
+- [ ] Confirmar que los **21 clientes extraídos del PDF 2026** están autorizados para aparecer en la web pública.
+- [ ] Solicitar **logos nuevos** y versiones vectoriales (**SVG**) en alta resolución.
 - [ ] Confirmar si existen **testimonios actuales** (en la landing anterior aparecían Hotel Punta Morro y Maglen Resort).
-- [ ] Confirmar si hay nuevos partners tecnológicos además de: Hikvision, Cisco, Panduit, AWS, UniFi, Fortinet, Dell Technologies y Lenovo.
 
 ## 4. Fotografía y Activos Visuales
-- [ ] **Fotografías reales de interiores de oficina** (recepción, áreas de ingeniería, sala de juntas, espacio de Desarrollo) para reemplazar el placeholder editorial `public/assets/placeholders/office-interior-collab.jpg`.
+- [ ] **Fotografías reales de interiores de oficina** (recepción, áreas de ingeniería, sala de juntas, área de Desarrollo) para reemplazar `public/assets/placeholders/office-interior-collab.jpg`.
 - [ ] Fotografía actualizada de la **fachada exterior** en alta resolución (la actual del PDF es `640×385`).
-- [ ] Fotografía del **equipo de Desarrollo** o sesión fotográfica corporativa actualizada (actualmente se usa la foto del 15 aniversario del PDF).
-- [ ] Fotografías adicionales en alta resolución de proyectos de fibra óptica, racks, CCTV o automatización (las actuales del PDF tienen resolución media `400×300` a `640×480`).
+- [ ] Fotografías adicionales en alta resolución de proyectos de fibra óptica, racks, CCTV y automatización.
 
-## 5. Contacto, Legal y Despliegue
-- [ ] Confirmar **horarios oficiales de atención** de oficina y soporte.
-- [ ] Confirmar enlaces oficiales de **redes sociales adicionales** (LinkedIn, Instagram, YouTube; actualmente solo se incluyó Facebook `SolucionesIntegranet` del PDF).
-- [ ] Redactar/proporcionar **Aviso de Privacidad** y Términos de Uso (en el sitio anterior devolvía error 404).
-- [ ] Confirmar el **correo receptor definitivo** del formulario de contacto y si se integrará envío real (SMTP, Resend, Formspree, webhook interno o CRM).
-- [ ] Definir dominio final, hosting y analítica (Google Analytics / Tag Manager / Search Console).
+## 5. Contacto, Legal y SEO de Producción
+- [ ] **Confirmar Código Postal oficial**: el Perfil Corporativo 2026 indica C.P. **`22887`** y el PDF de PVIntegra 2025 indica C.P. **`22880`** (`Isla Santa Catalina #198, Fracc. Nueva Ensenada`).
+- [ ] Confirmar **horarios oficiales de atención** y enlaces de redes sociales adicionales (LinkedIn, Instagram, YouTube).
+- [ ] Redactar/publicar **Aviso de Privacidad** y Términos de Uso (en el sitio anterior devolvía 404).
+- [ ] Confirmar el **correo receptor definitivo** del formulario de contacto y la integración de envío real (SMTP / Resend / Formspree / CRM).
+- [ ] Al migrar al dominio final `https://integranetsoluciones.com`, actualizar `site` en `astro.config.mjs`, `public/robots.txt`, `public/sitemap.xml` y dar de alta el sitemap en Google Search Console.

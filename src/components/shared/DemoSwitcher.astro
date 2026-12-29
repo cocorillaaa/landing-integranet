@@ -18,6 +18,7 @@ const items = [
   { num: 8, label: 'L8', sub: 'Asymmetric Split Folio', href: withBase('/landing-8') },
   { num: 9, label: 'L9', sub: 'Monochrome Navy Luxury', href: withBase('/landing-9') },
   { num: 10, label: 'L10', sub: 'Contrast Blocks Studio', href: withBase('/landing-10') },
+  { num: 11, label: 'L11', sub: 'Corporativo 2026 · Tech & IA', href: withBase('/landing-11') },
 ];
 const activeLabel = current === 0 ? 'Índice' : `L${current}`;
 ---
@@ -31,7 +32,7 @@ const activeLabel = current === 0 ? 'Índice' : `L${current}`;
     style="border-radius: 6px;"
   >
     <div class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
-      Propuestas Integranet (10)
+      Propuestas Integranet (11)
     </div>
     {items.map((item) => {
       const isActive = current === item.num;

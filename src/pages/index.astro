@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
-import { COMPANY, CONTACT, LANDING_VARIANTS } from '../data/integranet';
+import { COMPANY, LANDING_VARIANTS } from '../data/integranet';
 ---
 
 <BaseLayout
@@ -27,7 +27,7 @@ import { COMPANY, CONTACT, LANDING_VARIANTS } from '../data/integranet';
           <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#003463]">
             {COMPANY.legalName}
           </p>
-          <p class="text-xs text-[#64748B]">Renovación Landing Page · 10 Propuestas Editoriales</p>
+          <p class="text-xs text-[#64748B]">Renovación Landing Page · 11 Propuestas Editoriales</p>
         </div>
       </div>
     </header>
@@ -41,29 +41,34 @@ import { COMPANY, CONTACT, LANDING_VARIANTS } from '../data/integranet';
         data-blur-hero
         class="mt-3 max-w-4xl font-['Schibsted_Grotesk'] text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0D111A] sm:text-5xl lg:text-6xl"
       >
-        Diez propuestas para <span class="blur-accent text-[#003463]">Integranet.</span>
+        Once propuestas para <span class="blur-accent text-[#003463]">Integranet.</span>
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#475569]">
-        Alterne entre las diferentes propuestas y elija cuál le convence más.
+        Alterne entre las 11 propuestas y elija cuál le convence más. Todas incluyen ya <strong>TruckControl ERP</strong> (Diagrama General interactivo), <strong>PVIntegra</strong>, <strong>Desarrollos a la Medida e IA</strong>, SEO completo y espacio para el video promocional.
       </p>
     </section>
 
-    <!-- Ruled List / Grid of 10 Demos -->
+    <!-- Ruled List / Grid of 11 Demos -->
     <section class="grid gap-px border border-[#CBD5E1] bg-[#CBD5E1] md:grid-cols-2">
       {LANDING_VARIANTS.map((v) => (
         <a
           href={v.slug}
-          class="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#F1F5F9] lg:p-8"
+          class:list={[
+            'group flex flex-col justify-between p-6 transition-colors lg:p-8',
+            v.num === 11
+              ? 'bg-[#0D111A] text-white hover:bg-[#131C2B] md:col-span-2'
+              : 'bg-white hover:bg-[#F1F5F9]',
+          ]}
         >
           <div>
             <div class="flex items-center justify-between gap-4">
-              <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#003463]">
-                Landing {String(v.num).padStart(2, '0')}
+              <span class:list={['text-xs font-bold uppercase tracking-[0.14em]', v.num === 11 ? 'text-[#A0C9EE]' : 'text-[#003463]']}>
+                Landing {String(v.num).padStart(2, '0')}{v.num === 11 ? ' · Nueva · Fondos PDF 2026 + IA' : ''}
               </span>
               <div class="flex items-center gap-1" aria-label="Paleta">
                 {v.swatches.map((hex) => (
                   <span
-                    class="h-3.5 w-6 border border-black/15"
+                    class:list={['h-3.5 w-6 border', v.num === 11 ? 'border-white/25' : 'border-black/15']}
                     style={`background-color: ${hex}`}
                     title={hex}
                   />
@@ -71,17 +76,35 @@ import { COMPANY, CONTACT, LANDING_VARIANTS } from '../data/integranet';
               </div>
             </div>
 
-            <h2 class="mt-4 font-['Schibsted_Grotesk'] text-2xl font-bold tracking-[-0.02em] text-[#0D111A] group-hover:text-[#003463]">
+            <h2
+              class:list={[
+                "mt-4 font-['Schibsted_Grotesk'] text-2xl font-bold tracking-[-0.02em]",
+                v.num === 11
+                  ? 'text-white group-hover:text-[#A0C9EE]'
+                  : 'text-[#0D111A] group-hover:text-[#003463]',
+              ]}
+            >
               {v.name}
             </h2>
-            <p class="mt-1 text-xs font-medium text-[#4E6981]">{v.subtitle}</p>
-            <p class="mt-3 text-sm leading-relaxed text-[#475569]">{v.description}</p>
-            <p class="mt-3 text-xs font-medium text-[#003463]">
-              Título animado: <span class="text-[#334155] font-normal">{v.motionLabel}</span>
+            <p class:list={['mt-1 text-xs font-medium', v.num === 11 ? 'text-[#A0C9EE]' : 'text-[#4E6981]']}>
+              {v.subtitle}
+            </p>
+            <p class:list={['mt-3 text-sm leading-relaxed', v.num === 11 ? 'text-[#CBD5E1]' : 'text-[#475569]']}>
+              {v.description}
+            </p>
+            <p class:list={['mt-3 text-xs font-medium', v.num === 11 ? 'text-[#A0C9EE]' : 'text-[#003463]']}>
+              Título animado: <span class:list={['font-normal', v.num === 11 ? 'text-[#E2E8F0]' : 'text-[#334155]']}>{v.motionLabel}</span>
             </p>
           </div>
 
-          <div class="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-sm font-semibold text-[#003463]">
+          <div
+            class:list={[
+              'mt-6 flex items-center justify-between border-t pt-4 text-sm font-semibold',
+              v.num === 11
+                ? 'border-white/15 text-[#A0C9EE]'
+                : 'border-[#E2E8F0] text-[#003463]',
+            ]}
+          >
             <span>Ver propuesta</span>
             <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </div>

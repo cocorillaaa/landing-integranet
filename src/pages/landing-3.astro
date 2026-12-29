@@ -6,6 +6,8 @@ import FloatingContact from '../components/shared/FloatingContact.astro';
 import Header from '../components/landing-3/Header.astro';
 import ClientMarquee from '../components/landing-3/ClientMarquee.astro';
 import ContactSection from '../components/landing-3/ContactSection.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
 import '../styles/landing-3.css';
 import {
   COMPANY,
@@ -230,7 +232,7 @@ const getPartnerSlug = (name: string) =>
                   {pillar.index}
                 </span>
                 <span class="l3-eyebrow text-[#4E6981]">
-                  {pillar.isEditablePlaceholder ? 'Espacio editable' : pillar.id === 'agentes-ia' ? 'Alta demanda' : 'A la medida'}
+                  {pillar.badge}
                 </span>
               </div>
 
@@ -266,6 +268,23 @@ const getPartnerSlug = (name: string) =>
               )}
             </article>
           ))}
+        </div>
+
+        <div class="mt-12">
+          <SoftwareShowcase theme="light" idPrefix="l3-sw" />
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E7EE] pt-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="l3-eyebrow text-[#4E6981] mb-2">Presentación ejecutiva</p>
+            <h3 class="l3-serif text-[1.85rem] leading-tight text-[#0B1320]">Video promocional 2026</h3>
+            <p class="mt-2 text-sm text-[#334155] leading-relaxed">
+              Espacio preparado para reproducir el video corporativo de Integranet al integrarse el archivo final.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <PromoVideoSlot theme="light" />
+          </div>
         </div>
       </div>
     </section>

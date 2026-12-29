@@ -5,6 +5,8 @@ import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
 import FloatingContact from '../components/shared/FloatingContact.astro';
 import Header from '../components/landing-8/Header.astro';
 import ContactForm from '../components/landing-8/ContactForm.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
 import {
   COMPANY,
   CONTACT,
@@ -287,7 +289,7 @@ const darkTilePartners = new Set(['Hikvision', 'Fortinet', 'Lenovo']);
               </h2>
 
               <p class="mt-4 text-[14.5px] leading-[1.65] text-[#475569]">
-                Software empresarial y agentes de inteligencia artificial integrados a sus ERPs, APIs, WhatsApp y bases de datos actuales. El bloque de soluciones propias está reservado para personalización directa del catálogo interno.
+                Plataformas propias probadas (TruckControl ERP y PVIntegra), software empresarial a la medida e integración de agentes de IA conectados a sus sistemas y datos actuales.
               </p>
 
               <nav class="mt-6 hidden lg:flex flex-col" aria-label="Pilares de Desarrollo e IA">
@@ -298,13 +300,7 @@ const darkTilePartners = new Set(['Hikvision', 'Fortinet', 'Lenovo']);
                     class:list={['l8-folio-index-link', idx === 0 && 'is-active']}
                   >
                     <span class="l8-folio-index-num">{pillar.index}</span>
-                    <span>
-                      {pillar.id === 'agentes-ia'
-                        ? 'Agentes de IA'
-                        : pillar.id === 'software-medida'
-                        ? 'Software a la Medida'
-                        : 'Soluciones Propias'}
-                    </span>
+                    <span>{pillar.title}</span>
                   </a>
                 ))}
               </nav>
@@ -380,6 +376,25 @@ const darkTilePartners = new Set(['Hikvision', 'Fortinet', 'Lenovo']);
                   )}
                 </article>
               ))}
+            </div>
+          </div>
+
+          <div class="mt-14">
+            <SoftwareShowcase theme="light" idPrefix="l8-sw" />
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-6 border-t border-[#CBD5E1] pt-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#4E6981] mb-2">
+                Presentación Corporativa
+              </p>
+              <h3 class="text-2xl font-bold text-[#0F172A]">Video promocional 2026</h3>
+              <p class="mt-2 text-sm text-[#475569] leading-relaxed">
+                Espacio reservado para integrar el video corporativo de Integranet al recibirse el archivo final.
+              </p>
+            </div>
+            <div class="lg:col-span-7">
+              <PromoVideoSlot theme="light" />
             </div>
           </div>
         </div>

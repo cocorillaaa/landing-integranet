@@ -1,5 +1,7 @@
 ---
 import { DEVELOPMENT_PILLARS } from '../../data/integranet';
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 ---
 
 <section id="desarrollo" class="scroll-mt-[72px] border-y border-[#003463]/18 bg-white py-16 lg:py-20">
@@ -77,6 +79,23 @@ import { DEVELOPMENT_PILLARS } from '../../data/integranet';
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="mt-10">
+      <SoftwareShowcase theme="light" idPrefix="l7-sw" />
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 border-t border-[#003463]/20 pt-8 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="bp-label text-[#003463] mb-2">Presentación Corporativa</p>
+        <h3 class="bp-display text-2xl font-bold text-[#0D111A]">Video promocional 2026</h3>
+        <p class="mt-2 text-sm text-[#4E6981] leading-relaxed">
+          Espacio técnico listo para incrustar el archivo MP4 corporativo.
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <PromoVideoSlot theme="light" />
+      </div>
     </div>
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

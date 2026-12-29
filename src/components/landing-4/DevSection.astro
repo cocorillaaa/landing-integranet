@@ -1,5 +1,7 @@
 ---
 import { DEVELOPMENT_PILLARS } from '../../data/integranet';
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 ---
 
 <section id="desarrollo" class="w-full surface-blue rule-b-strong">
@@ -85,6 +87,25 @@ import { DEVELOPMENT_PILLARS } from '../../data/integranet';
         </div>
       </article>
     ))}
+  </div>
+
+  <!-- Interactive Software Diagrams (TruckControl ERP & PVIntegra) -->
+  <div class="px-5 py-8 sm:px-8 lg:px-12 rule-t-dark bg-[#00274B]">
+    <SoftwareShowcase theme="navy" idPrefix="l4-sw" />
+  </div>
+
+  <!-- Promo Video Slot -->
+  <div class="px-5 py-8 sm:px-8 lg:px-12 rule-t-dark bg-[#003463]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">Material Corporativo</p>
+        <h3 class="mt-2 font-display font-extrabold text-white text-2xl">Video promocional 2026</h3>
+        <p class="mt-2 text-sm text-[#E2E8F0]">Espacio listo para adjuntar el video promocional en formato MP4.</p>
+      </div>
+      <div class="lg:col-span-7">
+        <PromoVideoSlot theme="navy" />
+      </div>
+    </div>
   </div>
 
   <!-- Bottom Action Bar -->

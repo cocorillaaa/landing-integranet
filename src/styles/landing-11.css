@@ -1,0 +1,375 @@
+/* Landing 11 — Corporativo 2026 · Tech & IA
+ * Scoped strictly under .landing-11
+ * Visual DNA adapted from Integranet Perfil Corporativo 2026 PDF
+ * Zero neon glows · Zero gradient text · Zero glassmorphism
+ */
+
+.landing-11 {
+  --l11-canvas: #0d111a;
+  --l11-canvas-deep: #090d14;
+  --l11-surface: #131c2b;
+  --l11-surface-alt: #172235;
+  --l11-steel: #4e6981;
+  --l11-steel-deep: #374f64;
+  --l11-ice: #a0c9ee;
+  --l11-ice-hover: #b8d8f4;
+  --l11-corp: #003463;
+  --l11-ink: #e2e8f0;
+  --l11-ink-strong: #f8fafc;
+  --l11-ink-soft: #cbd5e1;
+  --l11-muted: #94a3b8;
+  --l11-rule: rgba(160, 201, 238, 0.16);
+  --l11-rule-strong: rgba(160, 201, 238, 0.34);
+
+  --l11-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --l11-font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --l11-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  background-color: var(--l11-canvas);
+  color: var(--l11-ink);
+  font-family: var(--l11-font-body);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.landing-11 .l11-display {
+  font-family: var(--l11-font-display);
+  text-wrap: wrap;
+}
+
+.landing-11 .l11-mono {
+  font-family: var(--l11-font-mono);
+}
+
+/* Solid accent inside SplitText headlines — never gradient text */
+.landing-11 .blur-accent {
+  color: var(--l11-ice);
+}
+
+/* Subtle embossed geometric triangle background from the 2026 PDF */
+.landing-11 .l11-triangles-band {
+  position: relative;
+  background-color: var(--l11-canvas);
+}
+
+.landing-11 .l11-triangles-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--l11-bg-triangles);
+  background-size: cover;
+  background-position: right top;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-11 .l11-triangles-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 17, 26, 0.88) 0%,
+    rgba(13, 17, 26, 0.68) 45%,
+    rgba(13, 17, 26, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-11 .l11-triangles-band > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slightly denser texture option for Software / Marquee bands */
+.landing-11 .l11-triangles-subtle::before {
+  opacity: 0.26;
+  background-position: center top;
+}
+
+.landing-11 .l11-triangles-subtle::after {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 17, 26, 0.9) 0%,
+    rgba(13, 17, 26, 0.72) 55%,
+    rgba(13, 17, 26, 0.82) 100%
+  );
+}
+
+/* Hero real blue wireframe cover artwork from the PDF with disciplined dark scrim */
+.landing-11 .l11-hero {
+  position: relative;
+  background-color: var(--l11-canvas-deep);
+  isolation: isolate;
+}
+
+.landing-11 .l11-hero-art {
+  position: absolute;
+  inset: 0;
+  background-image: var(--l11-hero-art);
+  background-size: cover;
+  background-position: 72% 45%;
+  background-repeat: no-repeat;
+  opacity: 0.56;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.landing-11 .l11-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 17, 26, 0.95) 0%,
+      rgba(13, 17, 26, 0.84) 44%,
+      rgba(13, 17, 26, 0.62) 76%,
+      rgba(13, 17, 26, 0.82) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 17, 26, 0.55) 0%,
+      rgba(13, 17, 26, 0.15) 45%,
+      rgba(13, 17, 26, 0.98) 100%
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle embossed triangle undertone on hero lower-left */
+.landing-11 .l11-hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image: var(--l11-bg-triangles);
+  background-size: 920px auto;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -3;
+}
+
+/* Architectural hairline cards */
+.landing-11 .l11-card {
+  background-color: var(--l11-surface);
+  border: 1px solid var(--l11-rule);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.landing-11 .l11-card:hover {
+  border-color: var(--l11-rule-strong);
+  background-color: var(--l11-surface-alt);
+}
+
+/* Eyebrow chevron mark echoing PDF ">>>>" */
+.landing-11 .l11-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--l11-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--l11-ice);
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .landing-11 .l11-eyebrow {
+    gap: 0.625rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+.landing-11 .l11-chevrons {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.18em;
+  color: var(--l11-ice);
+  font-weight: 600;
+  user-select: none;
+}
+
+/* Header nav link underline */
+.landing-11 .l11-nav-link {
+  position: relative;
+  color: var(--l11-ink-soft);
+  transition: color 160ms ease;
+}
+
+.landing-11 .l11-nav-link:hover {
+  color: var(--l11-ink-strong);
+}
+
+/* Buttons — crisp 2px architectural radius, solid flat tones */
+.landing-11 .l11-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--l11-ice);
+  color: #0d111a;
+  font-family: var(--l11-font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--l11-ice);
+  border-radius: 2px;
+  padding: 0.78rem 1.35rem;
+  transition: background-color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+
+.landing-11 .l11-btn-primary:hover {
+  background-color: var(--l11-ice-hover);
+  border-color: var(--l11-ice-hover);
+}
+
+.landing-11 .l11-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(13, 17, 26, 0.55);
+  color: var(--l11-ink-strong);
+  font-family: var(--l11-font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid rgba(226, 232, 240, 0.3);
+  border-radius: 2px;
+  padding: 0.78rem 1.35rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+  white-space: nowrap;
+}
+
+.landing-11 .l11-btn-secondary:hover {
+  border-color: var(--l11-ice);
+  background-color: rgba(78, 105, 129, 0.25);
+}
+
+/* Marquee edge mask */
+.landing-11 .l11-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* Partner tiles — uniform dark housing so Hikvision, Fortinet & red-bg Lenovo align cleanly */
+.landing-11 .l11-partner-tile {
+  background-color: #0d111a;
+  border: 1px solid rgba(160, 201, 238, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 108px;
+  padding: 1.15rem 1rem 0.9rem;
+  transition: border-color 160ms ease;
+}
+
+.landing-11 .l11-partner-tile:hover {
+  border-color: rgba(160, 201, 238, 0.42);
+}
+
+/* Optical sizing calibrated to each PNG's natural aspect ratio & transparent padding */
+.landing-11 .l11-partner-img-hikvision {
+  height: 54px;
+  max-width: 120px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.62);
+  filter: brightness(1.26) contrast(1.06);
+}
+.landing-11 .l11-partner-img-cisco {
+  height: 48px;
+  max-width: 100px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.24);
+}
+.landing-11 .l11-partner-img-panduit {
+  height: 27px;
+  max-width: 140px;
+  width: auto;
+  object-fit: contain;
+}
+.landing-11 .l11-partner-img-aws {
+  height: 36px;
+  max-width: 118px;
+  width: auto;
+  object-fit: contain;
+}
+.landing-11 .l11-partner-img-unifi {
+  height: 38px;
+  max-width: 80px;
+  width: auto;
+  object-fit: contain;
+}
+.landing-11 .l11-partner-img-fortinet {
+  height: 26px;
+  max-width: 146px;
+  width: auto;
+  object-fit: contain;
+}
+.landing-11 .l11-partner-img-dell {
+  height: 28px;
+  max-width: 142px;
+  width: auto;
+  object-fit: contain;
+}
+.landing-11 .l11-partner-img-lenovo {
+  height: 28px;
+  max-width: 112px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Steel panel honoring Page 9 of the 2026 PDF */
+.landing-11 .l11-steel-panel {
+  position: relative;
+  background-color: var(--l11-steel);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+/* Form controls */
+.landing-11 .l11-input {
+  width: 100%;
+  background-color: #0d111a;
+  border: 1px solid rgba(160, 201, 238, 0.22);
+  border-radius: 2px;
+  color: #f8fafc;
+  font-family: var(--l11-font-body);
+  font-size: 0.9rem;
+  padding: 0.72rem 0.9rem;
+  transition: border-color 150ms ease;
+}
+
+.landing-11 .l11-input::placeholder {
+  color: #64748b;
+}
+
+.landing-11 .l11-input:focus {
+  outline: none;
+  border-color: var(--l11-ice);
+}
+
+.landing-11 .l11-input.is-error {
+  border-color: #f87171;
+}
+
+/* Align SoftwareShowcase inside L11 typography seamlessly */
+.landing-11 .ig-sw-root {
+  border-color: rgba(160, 201, 238, 0.2);
+  background-color: #111927;
+}
+
+/* Protect SplitText masked words descenders without clipping accents */
+.landing-11 [data-blur-hero],
+.landing-11 [data-blur-reveal] {
+  text-wrap: wrap;
+}

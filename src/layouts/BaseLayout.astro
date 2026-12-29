@@ -1,30 +1,160 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../utils/url';
+import { COMPANY, CONTACT } from '../data/integranet';
 
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
   fontsHref?: string;
   bodyClass?: string;
+  ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = 'Integranet (Grupo JFTI Soluciones) — Infraestructura TI certificada, redes, fibra óptica, seguridad electrónica, software a la medida e integración con agentes de IA en Ensenada, Baja California.',
+  description = 'Integranet (Grupo JFTI Soluciones S.A. de C.V.) en Ensenada, Baja California: infraestructura TI certificada (fibra óptica, Fluke, CCTV Hikvision, servidores AWS), TruckControl ERP para autotransporte, PVIntegra punto de venta en la nube, software a la medida y agentes de IA.',
+  keywords = 'Integranet, Grupo JFTI Soluciones, Ensenada, Baja California, infraestructura TI, cableado estructurado Fluke, fibra óptica, CCTV Hikvision, control de acceso, servidores AWS, TruckControl ERP, software autotransporte, Carta Porte, e-Manifest, C-TPAT, PVIntegra, punto de venta nube PyMEs, desarrollo de software a la medida, agentes de IA',
   fontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
   bodyClass = '',
+  ogImage = withBase('/assets/og-integranet.jpg'),
+  noindex = false,
 } = Astro.props;
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://cocorillaaa.github.io';
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
+  name: `${COMPANY.brand} — ${COMPANY.legalName}`,
+  alternateName: COMPANY.brand,
+  legalName: COMPANY.legalName,
+  description,
+  url: `${siteOrigin}${withBase('/')}`,
+  logo: `${siteOrigin}${withBase('/assets/brand/integranet-logo-white.png')}`,
+  image: absoluteOgImage,
+  foundingDate: String(COMPANY.foundedYear),
+  telephone: '+52-646-206-0313',
+  email: CONTACT.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CONTACT.addressLine1,
+    addressLocality: 'Ensenada',
+    addressRegion: 'Baja California',
+    postalCode: '22887',
+    addressCountry: 'MX',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 31.857074537625103,
+    longitude: -116.61025668451465,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Ensenada' },
+    { '@type': 'City', name: 'Tijuana' },
+    { '@type': 'City', name: 'Tecate' },
+    { '@type': 'City', name: 'Mexicali' },
+    { '@type': 'State', name: 'Baja California' },
+  ],
+  sameAs: [CONTACT.facebookHref],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios y Soluciones Integranet',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Infraestructura TI, Redes y Fibra Óptica Certificada',
+          description: 'Cableado estructurado Panduit, fusión y certificación Fluke Networks, WiFi empresarial y telefonía IP.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Seguridad Electrónica, Energía y Automatización IT/OT',
+          description: 'CCTV empresarial Hikvision VASP Partner, controles de acceso, arcos detectores y respaldo eléctrico.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'TruckControl ERP — Software para Autotransporte de Carga',
+          description: 'ERP con 17 módulos: tráfico, GPS, taller, refacciones, Carta Porte, e-Manifest, C-TPAT, apps móviles e integración con CONTPAQi y QuickBooks.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'PVIntegra — Punto de Venta y Digitalización en la Nube',
+          description: 'Plataforma multi-sucursal para PyMEs con pedidos en línea, entregas geolocalizadas, autofacturación y control en tiempo real.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Desarrollos a la Medida e Integración con Agentes de IA',
+          description: 'Software empresarial web/móvil/APIs y agentes de inteligencia artificial conectados a ERPs, CRMs y WhatsApp.',
+        },
+      },
+    ],
+  },
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={COMPANY.legalName} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="theme-color" content="#0D111A" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Integranet — Grupo JFTI Soluciones" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Integranet — Infraestructura TI, Software ERP y Agentes de IA en Ensenada, B.C." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Geo tags (Ensenada, Baja California) -->
+    <meta name="geo.region" content="MX-BCN" />
+    <meta name="geo.placename" content="Ensenada, Baja California" />
+    <meta name="geo.position" content="31.8570745;-116.6102567" />
+    <meta name="ICBM" content="31.8570745, -116.6102567" />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fontsHref} />

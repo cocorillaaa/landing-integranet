@@ -1,0 +1,335 @@
+---
+import { TRUCKCONTROL_ERP, PV_INTEGRA } from '../../data/integranet';
+
+interface Props {
+  theme?: 'dark' | 'light' | 'slate' | 'navy';
+  idPrefix?: string;
+}
+
+const { theme = 'dark', idPrefix = 'ig-sw' } = Astro.props;
+
+const palette = {
+  dark: {
+    wrap: 'border-[#1E293B] bg-[#111722] text-[#F1F5F9]',
+    tabBar: 'border-[#1E293B] bg-[#0D111A]',
+    tabActive: 'bg-[#1B2D45] text-[#FFFFFF] border-b-2 border-[#A0C9EE]',
+    tabIdle: 'text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-white/5',
+    heading: 'text-[#F8FAFC]',
+    muted: 'text-[#CBD5E1]',
+    subtle: 'text-[#94A3B8]',
+    rule: 'border-[#1E293B]',
+    chip: 'border-[#4E6981]/60 bg-[#0D111A] text-[#A0C9EE]',
+    node: 'border-[#2B3B52] bg-[#0D111A] text-[#F1F5F9]',
+    btn: 'border-[#A0C9EE]/60 text-[#A0C9EE] hover:bg-[#A0C9EE] hover:text-[#0D111A]',
+    diagramBg: 'bg-white border-[#334155]',
+  },
+  navy: {
+    wrap: 'border-white/20 bg-[#0B1628] text-white',
+    tabBar: 'border-white/20 bg-[#07101E]',
+    tabActive: 'bg-[#003463] text-white border-b-2 border-[#A0C9EE]',
+    tabIdle: 'text-[#CBD5E1]/75 hover:text-white hover:bg-white/5',
+    heading: 'text-white',
+    muted: 'text-[#E2E8F0]',
+    subtle: 'text-[#A0C9EE]/80',
+    rule: 'border-white/15',
+    chip: 'border-[#A0C9EE]/40 bg-[#003463]/70 text-[#E2E8F0]',
+    node: 'border-white/15 bg-[#003463]/45 text-white',
+    btn: 'border-[#A0C9EE]/70 text-[#A0C9EE] hover:bg-[#A0C9EE] hover:text-[#0B1320]',
+    diagramBg: 'bg-white border-white/20',
+  },
+  slate: {
+    wrap: 'border-[#4E6981]/50 bg-[#1B2638] text-[#F8FAFC]',
+    tabBar: 'border-[#4E6981]/50 bg-[#141D2B]',
+    tabActive: 'bg-[#24344D] text-white border-b-2 border-[#A0C9EE]',
+    tabIdle: 'text-[#9FB3C8] hover:text-white hover:bg-white/5',
+    heading: 'text-[#F8FAFC]',
+    muted: 'text-[#DCE6F2]',
+    subtle: 'text-[#9FB3C8]',
+    rule: 'border-[#4E6981]/40',
+    chip: 'border-[#4E6981] bg-[#141D2B] text-[#A0C9EE]',
+    node: 'border-[#4E6981]/60 bg-[#141D2B] text-[#F8FAFC]',
+    btn: 'border-white/70 text-white hover:bg-white hover:text-[#1B2638]',
+    diagramBg: 'bg-white border-[#4E6981]/60',
+  },
+  light: {
+    wrap: 'border-[#CBD5E1] bg-white text-[#0D111A]',
+    tabBar: 'border-[#CBD5E1] bg-[#F1F5F9]',
+    tabActive: 'bg-[#003463] text-white border-b-2 border-[#0D111A]',
+    tabIdle: 'text-[#475569] hover:text-[#003463] hover:bg-[#E2E8F0]/60',
+    heading: 'text-[#0D111A]',
+    muted: 'text-[#334155]',
+    subtle: 'text-[#4E6981]',
+    rule: 'border-[#E2E8F0]',
+    chip: 'border-[#003463]/25 bg-[#F1F5F9] text-[#003463]',
+    node: 'border-[#CBD5E1] bg-[#F8FAFC] text-[#0D111A]',
+    btn: 'border-[#003463] text-[#003463] hover:bg-[#003463] hover:text-white',
+    diagramBg: 'bg-white border-[#CBD5E1]',
+  },
+}[theme];
+---
+
+<div class:list={['ig-sw-root w-full border overflow-hidden', palette.wrap]} data-ig-sw={idPrefix}>
+  <!-- Switcher Tabs -->
+  <div
+    role="tablist"
+    aria-label="Plataformas propias de software Integranet"
+    class:list={['grid grid-cols-1 sm:grid-cols-2 border-b', palette.tabBar]}
+  >
+    <button
+      type="button"
+      role="tab"
+      aria-selected="true"
+      aria-controls={`${idPrefix}-panel-tc`}
+      id={`${idPrefix}-tab-tc`}
+      data-sw-tab="tc"
+      class:list={[
+        'ig-sw-tab flex flex-col items-start px-5 py-4 text-left transition-colors cursor-pointer',
+        palette.tabActive,
+      ]}
+      data-active-class={palette.tabActive}
+      data-idle-class={palette.tabIdle}
+    >
+      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
+        01 · ERP Autotransporte
+      </span>
+      <span class="mt-1 text-lg font-bold tracking-tight">TruckControl ERP — Diagrama General</span>
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${idPrefix}-panel-pv`}
+      id={`${idPrefix}-tab-pv`}
+      data-sw-tab="pv"
+      class:list={[
+        'ig-sw-tab flex flex-col items-start px-5 py-4 text-left transition-colors cursor-pointer',
+        palette.tabIdle,
+      ]}
+      data-active-class={palette.tabActive}
+      data-idle-class={palette.tabIdle}
+    >
+      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
+        02 · Punto de Venta Cloud
+      </span>
+      <span class="mt-1 text-lg font-bold tracking-tight">PVIntegra — Arquitectura en la Nube</span>
+    </button>
+  </div>
+
+  <!-- Panel 1: TruckControl ERP -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-tc`}
+    aria-labelledby={`${idPrefix}-tab-tc`}
+    data-sw-panel="tc"
+    class="p-5 sm:p-8"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Real Diagram Image + Zoom trigger -->
+      <div class="lg:col-span-7">
+        <button
+          type="button"
+          class:list={['group relative block w-full overflow-hidden border p-2 sm:p-3 cursor-zoom-in text-left', palette.diagramBg]}
+          data-sw-zoom={TRUCKCONTROL_ERP.diagramImage}
+          data-sw-zoom-alt={TRUCKCONTROL_ERP.diagramAlt}
+          aria-label="Ampliar Diagrama General de TruckControl ERP"
+        >
+          <img
+            src={TRUCKCONTROL_ERP.diagramImage}
+            alt={TRUCKCONTROL_ERP.diagramAlt}
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto object-contain block"
+          />
+          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#0D111A]/90 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors group-hover:bg-[#003463]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+            </svg>
+            Ampliar diagrama
+          </span>
+        </button>
+      </div>
+
+      <!-- Modules & Integrations -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div>
+          <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+            Diagrama oficial del ERP · 17 módulos
+          </p>
+          <h3 class:list={['mt-1.5 text-2xl font-bold tracking-tight', palette.heading]}>
+            {TRUCKCONTROL_ERP.title}
+          </h3>
+          <p class:list={['mt-2 text-sm leading-relaxed', palette.muted]}>
+            {TRUCKCONTROL_ERP.experience} Todo centralizado en un solo núcleo operativo con cumplimiento fiscal y fronterizo.
+          </p>
+        </div>
+
+        <ul class:list={['grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-1.5 border-t pt-4 text-[13px]', palette.rule, palette.muted]}>
+          {TRUCKCONTROL_ERP.modules.slice(0, 10).map((mod) => (
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#4E6981]" aria-hidden="true"></span>
+              <span>{mod}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class:list={['flex flex-wrap gap-1.5 border-t pt-4', palette.rule]}>
+          {TRUCKCONTROL_ERP.integrations.map((tag) => (
+            <span class:list={['border px-2.5 py-1 text-[11px] font-semibold', palette.chip]}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: PVIntegra Cloud Architecture -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-pv`}
+    aria-labelledby={`${idPrefix}-tab-pv`}
+    data-sw-panel="pv"
+    hidden
+    class="p-5 sm:p-8"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Structured Vector/Diagram of PVIntegra Cloud Platform -->
+      <div class="lg:col-span-7">
+        <div class:list={['border p-5 sm:p-6', palette.node]}>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-5 border-current/15">
+            <span class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+              Diagrama General · Plataforma en Nube
+            </span>
+            <span class:list={['text-[11px] font-semibold', palette.subtle]}>
+              Multi-sucursal en tiempo real
+            </span>
+          </div>
+
+          <!-- Center Hub -->
+          <div class="mb-5 border-2 border-[#003463] bg-[#003463] px-5 py-4 text-center text-white">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-[#A0C9EE]">Núcleo Centralizado</p>
+            <p class="mt-1 text-xl font-bold tracking-tight">PVIntegra Cloud</p>
+            <p class="mt-1 text-xs text-[#E2E8F0]">
+              Ventas · Inventarios · Cortes digitales · Mermas · KPIs · Facturación Electrónica
+            </p>
+          </div>
+
+          <!-- Connected Nodes Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {PV_INTEGRA.cloudNodes.map((node, i) => (
+              <div class:list={['border p-3.5', palette.wrap]}>
+                <p class:list={['text-[10px] font-semibold uppercase tracking-[0.12em]', palette.subtle]}>
+                  Nodo {String(i + 1).padStart(2, '0')}
+                </p>
+                <p class:list={['mt-1 text-sm font-bold', palette.heading]}>{node.label}</p>
+                <p class:list={['mt-1 text-xs leading-snug', palette.muted]}>{node.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Props -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div>
+          <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+            Digitalización para PyMEs
+          </p>
+          <h3 class:list={['mt-1.5 text-2xl font-bold tracking-tight', palette.heading]}>
+            {PV_INTEGRA.title}
+          </h3>
+          <p class:list={['mt-2 text-sm leading-relaxed', palette.muted]}>
+            {PV_INTEGRA.description}
+          </p>
+        </div>
+
+        <div class:list={['divide-y border-t', palette.rule]}>
+          {PV_INTEGRA.pillars.map((item) => (
+            <div class="py-3">
+              <p class:list={['text-sm font-bold', palette.heading]}>{item.title}</p>
+              <p class:list={['mt-0.5 text-[13px] leading-relaxed', palette.muted]}>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Zoom Modal (shared, one per component) -->
+<div
+  class="ig-sw-modal fixed inset-0 z-[100] hidden items-center justify-center bg-[#0D111A]/92 p-4 sm:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Diagrama General TruckControl ERP ampliado"
+  data-sw-modal={idPrefix}
+>
+  <button
+    type="button"
+    data-sw-close
+    aria-label="Cerrar vista ampliada"
+    class="absolute right-4 top-4 border border-white/30 bg-[#0D111A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-white hover:text-[#0D111A] cursor-pointer"
+  >
+    Cerrar ✕
+  </button>
+  <div class="max-h-[90vh] max-w-6xl w-full overflow-auto bg-white p-2 sm:p-4">
+    <img src="" alt="" data-sw-modal-img class="mx-auto max-h-[82vh] w-auto object-contain block" />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ig-sw]').forEach((root) => {
+    const idPrefix = root.dataset.igSw;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sw-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-sw-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.swTab;
+        tabs.forEach((t) => {
+          const isMatch = t.dataset.swTab === target;
+          t.setAttribute('aria-selected', String(isMatch));
+          const activeClasses = (t.dataset.activeClass || '').split(' ').filter(Boolean);
+          const idleClasses = (t.dataset.idleClass || '').split(' ').filter(Boolean);
+          t.classList.remove(...activeClasses, ...idleClasses);
+          t.classList.add(...(isMatch ? activeClasses : idleClasses));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.swPanel !== target;
+        });
+      });
+    });
+
+    // Zoom modal
+    const modal = document.querySelector<HTMLElement>(`[data-sw-modal="${idPrefix}"]`);
+    const modalImg = modal?.querySelector<HTMLImageElement>('[data-sw-modal-img]');
+    const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-sw-close]');
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sw-zoom]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!modal || !modalImg) return;
+        modalImg.src = trigger.dataset.swZoom || '';
+        modalImg.alt = trigger.dataset.swZoomAlt || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+    });
+  });
+</script>

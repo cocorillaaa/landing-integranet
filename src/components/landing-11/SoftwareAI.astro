@@ -1,0 +1,72 @@
+---
+import { DEVELOPMENT_PILLARS } from '../../data/integranet';
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+---
+
+<section
+  id="l11-software"
+  class="border-b border-[#A0C9EE]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>01 · Desarrollo, ERP y Agentes de IA</span>
+        </p>
+        <h2
+          data-blur-reveal
+          class="l11-display mt-3.5 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
+        >
+          Plataformas propias y <span class="blur-accent">agentes de IA</span> conectados a tu operación.
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-[14.5px] leading-relaxed text-[#94A3B8] lg:ml-auto lg:max-w-[38ch]">
+          Desde sistemas ERP de misión crítica hasta automatizaciones inteligentes integradas con tus bases de datos, WhatsApp y procesos actuales.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Real Pillars -->
+    <div
+      data-stagger
+      class="mt-8 grid grid-cols-1 gap-px border border-[#A0C9EE]/18 bg-[#A0C9EE]/15 md:grid-cols-3"
+    >
+      {DEVELOPMENT_PILLARS.map((pillar) => (
+        <article class="flex h-full flex-col bg-[#131C2B] p-6 sm:p-7 transition-colors hover:bg-[#172235]">
+          <div class="flex items-center justify-between gap-3 border-b border-[#A0C9EE]/15 pb-3.5">
+            <span class="l11-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
+              {pillar.badge}
+            </span>
+            <span class="l11-mono text-[12px] font-semibold text-[#64748B]">
+              {pillar.index}
+            </span>
+          </div>
+
+          <h3 class="l11-display mt-5 text-[21px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+            {pillar.title}
+          </h3>
+          <p class="mt-2.5 text-[14px] leading-[1.65] text-[#CBD5E1]">
+            {pillar.description}
+          </p>
+
+          <ul class="mt-5 flex-1 space-y-2.5 border-t border-[#A0C9EE]/12 pt-4 text-[13.5px] leading-snug text-[#CBD5E1]">
+            {pillar.highlights.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#A0C9EE]" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Interactive Software Showcase (TruckControl ERP zoom diagram + PVIntegra cloud architecture) -->
+    <div class="mt-8" data-reveal>
+      <SoftwareShowcase theme="dark" idPrefix="l11-sw" />
+    </div>
+  </div>
+</section>

@@ -1,5 +1,7 @@
 ---
 import { INFRASTRUCTURE_AREAS, DEVELOPMENT_PILLARS } from '../../data/integranet';
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 ---
 
 <section id="servicios" class="bg-[#FFFFFF] py-12 md:py-16 border-b-2 border-[#0D111A]">
@@ -238,14 +240,33 @@ import { INFRASTRUCTURE_AREAS, DEVELOPMENT_PILLARS } from '../../data/integranet
           {DEVELOPMENT_PILLARS.map((pillar) => (
             <div class="border-t-2 border-[#0D111A] pt-2.5">
               <p class="font-semibold text-[#0D111A] leading-snug">
-                {pillar.index}. {pillar.id === 'agentes-ia' ? 'Agentes de IA' : pillar.id === 'software-medida' ? 'Software a la Medida' : 'Soluciones Propias'}
+                {pillar.index}. {pillar.title}
               </p>
               <p class="mt-1 text-xs font-medium text-[#4E6981] leading-snug">
-                {pillar.isEditablePlaceholder ? 'Espacio editable pendiente' : pillar.id === 'agentes-ia' ? 'Automatización y APIs 24/7' : 'Web, móvil, DBA y cloud'}
+                {pillar.badge}
               </p>
             </div>
           ))}
         </div>
+      </div>
+    </div>
+
+    <!-- Interactive ERP & Cloud POS Showcase -->
+    <div class="mt-10">
+      <SoftwareShowcase theme="light" idPrefix="l10-sw" />
+    </div>
+
+    <!-- Promo Video Slot -->
+    <div class="mt-10 border-2 border-[#0D111A] bg-[#E8F0F8] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#4E6981] mb-2">Material Corporativo</p>
+        <h3 class="cb-display text-3xl text-[#0D111A]">Video promocional 2026</h3>
+        <p class="mt-2 text-sm font-medium text-[#1E293B] leading-relaxed">
+          Espacio listo para adjuntar el video promocional de Integranet en formato MP4.
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <PromoVideoSlot theme="light" />
       </div>
     </div>
   </div>

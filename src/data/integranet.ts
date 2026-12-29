@@ -171,49 +171,118 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
 
 export const DEVELOPMENT_PILLARS: DevPillar[] = [
   {
-    id: 'agentes-ia',
+    id: 'truckcontrol',
     index: '01',
-    badge: 'ALTA DEMANDA · IA',
-    title: 'Integración con Agentes de IA',
+    badge: 'ERP AUTOTRANSPORTE',
+    title: 'TruckControl ERP',
     description:
-      'Automatiza flujos operativos, atención a clientes y análisis de datos con agentes de inteligencia artificial conectados directamente a tus sistemas, ERPs, WhatsApp y bases de datos.',
+      'Más de 10 años innovando en el sector de autotransporte de carga. Plataforma ERP modular que centraliza operación, tráfico GPS, mantenimiento, finanzas y cumplimiento fronterizo.',
     highlights: [
-      'Agentes conversacionales 24/7 para ventas y soporte',
-      'Automatización de tareas repetitivas y back-office',
-      'Conexión segura con APIs, ERPs y bases de datos internas',
-      'Reporteo ejecutivo y extracción inteligente de documentos',
+      'Apps móviles para Chofer, Guardia, Tráfico y Gerencia',
+      'Tráfico, rutas GPS, taller, refacciones y costeo de unidades',
+      'Carta Porte y e-Manifest enlazados a CONTPAQi Comercial y QuickBooks',
+      'Business Intelligence, Big Data, C-TPAT, compras, nóminas y bancos',
     ],
   },
   {
-    id: 'software-medida',
+    id: 'pv-integra',
     index: '02',
-    badge: 'INGENIERÍA A MEDIDA',
-    title: 'Desarrollo de Software a la Medida',
+    badge: 'PUNTO DE VENTA CLOUD',
+    title: 'PVIntegra',
     description:
-      'Construimos plataformas web, aplicaciones móviles y sistemas internos diseñados exactamente para los procesos de tu empresa, con arquitectura escalable en la nube o en sitio.',
+      'Digitalización y modernización en la nube para PyMEs: pedidos en línea, pagos digitales, entregas a domicilio geolocalizadas y control multi-sucursal en tiempo real.',
     highlights: [
-      'Aplicaciones web y portales corporativos de alto rendimiento',
-      'APIs, microservicios e integración entre plataformas',
-      'Administración de bases de datos y Cloud Management (DBA)',
-      'Acompañamiento desde discovery hasta operación continua',
+      'Pedidos en línea, tienda móvil y pagos digitales integrados',
+      'App Repartidor con GPS y asignación automática al más cercano',
+      'Control multi-sucursal: ventas, inventarios, cortes y mermas',
+      'Autofacturación desde ticket, comanda digital y KPIs en vivo',
     ],
   },
   {
-    id: 'soluciones-propias',
+    id: 'software-ia',
     index: '03',
-    badge: 'CATÁLOGO EDITABLE',
-    title: 'Soluciones Propias y Servicios Existentes',
+    badge: 'MEDIDA + AGENTES IA',
+    title: 'Desarrollos a la Medida e IA',
     description:
-      'Espacio reservado para destacar las plataformas, módulos y productos propios de Integranet una vez validado el catálogo definitivo del área de Desarrollo.',
+      'Creamos software empresarial específico para tu operación e integramos agentes de inteligencia artificial conectados a tus ERPs, CRMs, WhatsApp y bases de datos.',
     highlights: [
-      'Solución Propia 01 — [Nombre y descripción por confirmar]',
-      'Solución Propia 02 — [Nombre y descripción por confirmar]',
-      'Solución Propia 03 — [Nombre y descripción por confirmar]',
+      'Agentes de IA 24/7 para atención, ventas y automatización interna',
+      'Aplicaciones web, portales corporativos, APIs y microservicios',
+      'Conexión segura con SQL, ERPs existentes y flujos de WhatsApp',
+      'Administración de bases de datos y Cloud Management (DBA)',
     ],
-    isEditablePlaceholder: true,
-    note: 'Contenido editable · pendiente de confirmación por el equipo de Desarrollo.',
   },
 ];
+
+export const TRUCKCONTROL_ERP = {
+  title: 'TruckControl ERP',
+  subtitle: 'Ecosistema integral para autotransporte de carga',
+  experience: 'Más de 10 años de experiencia automatizando flotas y logística binacional.',
+  diagramImage: withBase('/assets/software/truckcontrol-erp-diagram.jpg'),
+  diagramAlt:
+    'Diagrama General de TruckControl ERP mostrando los 17 módulos conectados alrededor del núcleo central',
+  integrations: ['CONTPAQi Comercial', 'QuickBooks', 'Carta Porte', 'e-Manifest', 'C-TPAT'],
+  modules: [
+    'Business Intelligence y Big Data',
+    'Apps (Chofer · Guardia · Tráfico · Gerencia)',
+    'Tráfico y Rutas GPS',
+    'Taller y Mantenimiento',
+    'Inventario de Refacciones',
+    'Costeo de Unidades',
+    'Renta de Cajas y Yarda',
+    'Compras y Almacén',
+    'Clientes y Cuentas por Cobrar',
+    'Bancos, Nóminas y Recursos Humanos',
+    'Plataforma Web Clientes',
+    'Facturación Electrónica',
+    'Certificación C-TPAT',
+    'Carta Porte y e-Manifest',
+    'Reportes Ejecutivos',
+  ],
+};
+
+export const PV_INTEGRA = {
+  title: 'PVIntegra',
+  subtitle: 'Esquema de digitalización y modernización en la nube para PyMEs',
+  description:
+    'Conecta todas tus sucursales en una sola plataforma cloud con entregas a domicilio geolocalizadas, autofacturación y control operativo en tiempo real — al nivel de grandes cadenas, pero accesible para PyMEs.',
+  pillars: [
+    {
+      title: 'Modernización del servicio',
+      text: 'Pedidos en línea, pagos digitales inmediatos y experiencia profesional que diferencia tu negocio.',
+    },
+    {
+      title: 'Entregas con geolocalización',
+      text: 'El cliente comparte ubicación exacta, el sistema asigna al repartidor más cercano y envía seguimiento.',
+    },
+    {
+      title: 'Control multi-sucursal en vivo',
+      text: 'Inventarios en línea, ventas por sucursal, cortes de caja digitales, mermas y KPIs desde cualquier lugar.',
+    },
+    {
+      title: 'Beneficio directo para PyMEs',
+      text: 'Bajo costo en nube sin infraestructura cara; más ingresos, menos logística manual y mayor recompra.',
+    },
+  ],
+  cloudNodes: [
+    { label: 'App Cliente', detail: 'GPS y seguimiento de pedido' },
+    { label: 'App Repartidor', detail: 'Asignación automática e inventario' },
+    { label: 'Web Cliente', detail: 'Auto Factura desde ticket' },
+    { label: 'Tienda Móvil', detail: 'Catálogo y pagos digitales' },
+    { label: 'Sucursales 1 · 2 · 3', detail: 'Cortes, ventas, merma y facturación' },
+    { label: 'Toma de Pedidos', detail: 'Comanda digital y factura electrónica' },
+  ],
+};
+
+export const PROMO_VIDEO = {
+  /** Adjuntar aquí la ruta pública del archivo final (ej. withBase('/assets/video/integranet-promo.mp4')) cuando esté listo. */
+  src: '',
+  poster: withBase('/assets/photos/hero-abstract-blue.jpg'),
+  title: 'Video promocional corporativo Integranet 2026',
+  statusLabel: 'En producción con IA · Espacio listo para adjuntar MP4',
+  caption:
+    'Espacio reservado para el video promocional de presentación que resume nuestras divisiones de Infraestructura, Software (TruckControl & PVIntegra) y Agentes de IA.',
+};
 
 export const ROLE_SOLUTIONS: RoleSolution[] = [
   {
@@ -558,5 +627,15 @@ export const LANDING_VARIANTS = [
     description:
       'Grandes planos de color sólidos (#FFFFFF, #003463, #0D111A, #E8F0F8) sin degradados, switcher directo de divisiones y cierre tipográfico.',
     swatches: ['#FFFFFF', '#E8F0F8', '#003463', '#0D111A'],
+  },
+  {
+    num: 11,
+    slug: withBase('/landing-11'),
+    name: 'Corporativo 2026 · Tech & IA',
+    subtitle: 'Fondos del PDF 2026 + IA al inicio · Plus Jakarta + IBM Plex',
+    motionLabel: 'Palabras enmascaradas en diagonal',
+    description:
+      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, video promocional e IA/ERP desde el primer pantallazo.',
+    swatches: ['#0D111A', '#1B2D45', '#4E6981', '#A0C9EE'],
   },
 ];

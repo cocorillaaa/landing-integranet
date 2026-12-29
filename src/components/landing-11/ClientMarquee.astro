@@ -1,0 +1,52 @@
+---
+import { CLIENTS } from '../../data/integranet';
+---
+
+<section
+  aria-label="Clientes que confían en Integranet"
+  class="l11-triangles-band l11-triangles-subtle border-b border-[#A0C9EE]/15 py-9 sm:py-11"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <p class="l11-eyebrow">
+        <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+        <span>Empresas e instituciones que respaldan nuestro trabajo</span>
+      </p>
+      <p class="l11-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+        {CLIENTS.length} clientes reales · Baja California
+      </p>
+    </div>
+  </div>
+
+  <!-- Infinite marquee (native white PNG logos on dark textured surface) -->
+  <div class="ig-marquee-wrapper l11-marquee-mask w-full overflow-hidden">
+    <div class="ig-marquee-track items-center gap-12 sm:gap-16 py-2">
+      {CLIENTS.map((client) => (
+        <div class="flex h-12 shrink-0 items-center justify-center px-1 opacity-80 transition-opacity duration-200 hover:opacity-100">
+          <img
+            src={client.src}
+            alt={`${client.name} (${client.sector})`}
+            title={`${client.name} — ${client.sector}`}
+            loading="eager"
+            decoding="async"
+            class="h-8 max-w-[138px] w-auto object-contain sm:h-9 sm:max-w-[152px]"
+          />
+        </div>
+      ))}
+      {CLIENTS.map((client) => (
+        <div
+          class="flex h-12 shrink-0 items-center justify-center px-1 opacity-80 transition-opacity duration-200 hover:opacity-100"
+          aria-hidden="true"
+        >
+          <img
+            src={client.src}
+            alt=""
+            loading="eager"
+            decoding="async"
+            class="h-8 max-w-[138px] w-auto object-contain sm:h-9 sm:max-w-[152px]"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

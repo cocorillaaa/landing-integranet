@@ -6,6 +6,8 @@ import FloatingContact from '../components/shared/FloatingContact.astro';
 import SiteHeader from '../components/landing-6/SiteHeader.astro';
 import ClientMarquee from '../components/landing-6/ClientMarquee.astro';
 import ContactSpread from '../components/landing-6/ContactSpread.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
 import {
   CERTIFICATIONS,
   COMPANY,
@@ -288,6 +290,23 @@ const currentYear = new Date().getFullYear();
               </article>
             );
           })}
+        </div>
+
+        <div class="mt-12">
+          <SoftwareShowcase theme="navy" idPrefix="l6-sw" />
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 border-t border-white/14 pt-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="l6-eyebrow mb-2 text-[#A0C9EE]">Material Audiovisual</p>
+            <h3 class="l6-serif text-[1.85rem] font-medium text-white">Video promocional 2026</h3>
+            <p class="mt-2 text-sm text-[#CBD5E1] leading-relaxed">
+              Espacio reservado para adjuntar el video promocional corporativo en formato MP4.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <PromoVideoSlot theme="navy" />
+          </div>
         </div>
 
         <div

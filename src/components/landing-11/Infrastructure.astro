@@ -1,0 +1,129 @@
+---
+import { INFRASTRUCTURE_AREAS, PARTNERS } from '../../data/integranet';
+
+const partnerSizeClass: Record<string, string> = {
+  Hikvision: 'l11-partner-img-hikvision',
+  Cisco: 'l11-partner-img-cisco',
+  Panduit: 'l11-partner-img-panduit',
+  AWS: 'l11-partner-img-aws',
+  UniFi: 'l11-partner-img-unifi',
+  Fortinet: 'l11-partner-img-fortinet',
+  'Dell Technologies': 'l11-partner-img-dell',
+  Lenovo: 'l11-partner-img-lenovo',
+};
+---
+
+<section
+  id="l11-infraestructura"
+  class="l11-triangles-band border-b border-[#A0C9EE]/15 py-14 sm:py-16 lg:py-[68px]"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>02 · Infraestructura Certificada</span>
+        </p>
+        <h2
+          data-blur-reveal
+          class="l11-display mt-3.5 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
+        >
+          Tres divisiones físicas y nube <span class="blur-accent">certificadas</span> de extremo a extremo.
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[38ch]">
+          No solo conectamos: validamos cada enlace con equipo Fluke Networks y entregamos respaldo oficial de fabricantes líderes.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Infrastructure Sub-Areas -->
+    <div data-stagger class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {INFRASTRUCTURE_AREAS.map((area) => (
+        <article class="l11-card flex h-full flex-col overflow-hidden">
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#A0C9EE]/15 bg-[#090D14]" data-clip-reveal>
+            <img
+              src={area.image}
+              alt={area.imageAlt}
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#0D111A]/85 px-4 py-2 border-t border-[#A0C9EE]/15">
+              <span class="l11-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
+                Área {area.index}
+              </span>
+              <span class="l11-mono text-[11px] text-[#E2E8F0]">
+                {area.metric.value} · <span class="text-[#94A3B8]">{area.metric.label}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="l11-display text-[20px] font-bold leading-snug tracking-[-0.015em] text-[#F8FAFC]">
+              {area.title}
+            </h3>
+            <p class="mt-2.5 text-[14px] leading-[1.6] text-[#CBD5E1]">
+              {area.tagline}
+            </p>
+
+            <ul class="mt-5 flex-1 space-y-2 border-t border-[#A0C9EE]/12 pt-4 text-[13.5px] leading-snug text-[#CBD5E1]">
+              {area.services.map((service) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#4E6981]" aria-hidden="true"></span>
+                  <span>{service}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#A0C9EE]/12 pt-4">
+              {area.partners.map((partner) => (
+                <span class="l11-mono border border-[#4E6981]/60 bg-[#0D111A] px-2 py-0.5 text-[10.5px] uppercase tracking-[0.06em] text-[#A0C9EE]">
+                  {partner}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- 8 Official Partners inside uniform dark #0D111A tiles -->
+    <div class="mt-10 border-t border-[#A0C9EE]/18 pt-8" data-reveal>
+      <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#A0C9EE]">
+            Alianzas y fabricantes oficiales
+          </p>
+          <p class="mt-1 text-[14px] text-[#CBD5E1]">
+            Respaldo directo de 8 marcas globales en infraestructura, ciberseguridad, nube y cómputo.
+          </p>
+        </div>
+        <span class="l11-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+          {PARTNERS.length} partners certificados
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {PARTNERS.map((partner) => (
+          <div class="l11-partner-tile">
+            <div class="flex h-14 w-full items-center justify-center">
+              <img
+                src={partner.src}
+                alt={`Partner oficial ${partner.name}`}
+                loading="eager"
+                decoding="async"
+                class={partnerSizeClass[partner.name] ?? 'max-h-9 max-w-[120px] w-auto object-contain'}
+              />
+            </div>
+            <p class="l11-mono mt-2.5 text-center text-[10px] uppercase tracking-[0.1em] text-[#94A3B8]">
+              {partner.role}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

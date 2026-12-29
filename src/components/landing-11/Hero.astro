@@ -1,0 +1,111 @@
+---
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
+import { PROMO_VIDEO } from '../../data/integranet';
+---
+
+<section id="l11-top" class="l11-hero border-b border-[#A0C9EE]/15">
+  <!-- Background layers sourced from real 2026 PDF assets -->
+  <div class="l11-hero-texture" aria-hidden="true"></div>
+  <div class="l11-hero-art" aria-hidden="true"></div>
+  <div class="l11-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Crisp top-right geometric triangle mosaic echoing the 2026 PDF cover -->
+  <svg
+    class="pointer-events-none absolute right-0 top-0 z-0 h-28 w-40 opacity-85 sm:h-40 sm:w-56 lg:h-48 lg:w-64"
+    viewBox="0 0 240 180"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <polygon points="240,0 160,0 240,80" fill="#A0C9EE" fill-opacity="0.22" />
+    <polygon points="160,0 120,40 200,40" fill="#4E6981" fill-opacity="0.45" />
+    <polygon points="240,80 180,80 240,140" fill="#4E6981" fill-opacity="0.32" />
+    <polygon points="180,80 140,120 200,120" fill="#A0C9EE" fill-opacity="0.16" />
+    <polygon points="120,40 80,0 160,0" fill="#003463" fill-opacity="0.52" />
+    <polyline points="80,0 120,40 160,0 240,80 180,80 240,140" stroke="#A0C9EE" stroke-opacity="0.28" stroke-width="1" />
+  </svg>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 pt-11 pb-10 sm:px-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
+    <div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Column (7 cols): AI + ERP + Certified Infrastructure lead -->
+      <div class="lg:col-span-7">
+        <p class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>Grupo JFTI Soluciones · Ensenada, B.C.</span>
+        </p>
+
+        <h1
+          data-blur-hero
+          class="l11-display mt-4 text-[clamp(2.2rem,4.7vw,3.9rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#F8FAFC]"
+        >
+          Infraestructura, ERP y <span class="blur-accent">agentes de IA</span> listos para operar tu empresa.
+        </h1>
+
+        <p
+          data-reveal
+          class="mt-5 max-w-[58ch] text-[15.5px] leading-[1.68] text-[#CBD5E1] sm:text-[16.5px]"
+        >
+          Unimos <strong class="font-semibold text-[#F8FAFC]">TruckControl ERP</strong>, <strong class="font-semibold text-[#F8FAFC]">PVIntegra Cloud</strong>, desarrollo a la medida e inteligencia artificial con redes, fibra óptica y seguridad electrónica certificada bajo una sola dirección técnica.
+        </p>
+
+        <div data-reveal class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="#l11-contacto" class="l11-btn-primary">
+            Agendar diagnóstico técnico
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#l11-software" class="l11-btn-secondary">
+            Explorar plataformas e IA
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): Promo Video 2026 directly in the first fold -->
+      <div class="lg:col-span-5" data-clip-reveal>
+        <div class="border border-[#A0C9EE]/25 bg-[#0D111A]/85 p-2.5 sm:p-3">
+          <PromoVideoSlot theme="dark" compact />
+          <div class="mt-3 flex items-start justify-between gap-4 border-t border-[#A0C9EE]/15 pt-2.5 px-1">
+            <div>
+              <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#A0C9EE]">
+                Presentación Corporativa 2026
+              </p>
+              <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">
+                {PROMO_VIDEO.title}
+              </p>
+            </div>
+            <span class="l11-mono shrink-0 border border-[#4E6981] bg-[#131C2B] px-2 py-0.5 text-[10px] uppercase tracking-[0.1em] text-[#E2E8F0]">
+              MP4 · 16:9
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Inline Credentials Strip (NO 4 cloned KPI boxes) -->
+    <div
+      data-reveal
+      class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#A0C9EE]/18 pt-5 text-[13px] text-[#CBD5E1] lg:mt-12"
+    >
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1.5 w-1.5 bg-[#A0C9EE]" aria-hidden="true"></span>
+        <strong class="font-semibold text-[#F8FAFC]">15+ años</strong> operando en B.C.
+      </span>
+      <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        <strong class="font-semibold text-[#F8FAFC]">21+ clientes</strong> industria, salud y gobierno
+      </span>
+      <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        Registro <strong class="font-semibold text-[#F8FAFC]">REPSE STPS</strong> &amp; DC3
+      </span>
+      <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        Certificación <strong class="font-semibold text-[#F8FAFC]">Fluke Networks</strong>
+      </span>
+    </div>
+  </div>
+</section>

@@ -5,6 +5,8 @@ import DemoSwitcher from '../components/shared/DemoSwitcher.astro';
 import FloatingContact from '../components/shared/FloatingContact.astro';
 import PartnerShowcase from '../components/landing-9/PartnerShowcase.astro';
 import ContactSection from '../components/landing-9/ContactSection.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
 import '../styles/landing-9.css';
 import {
   COMPANY,
@@ -232,6 +234,23 @@ const currentYear = new Date().getFullYear();
               {pillar.note && <p class="l9-dev-note">{pillar.note}</p>}
             </article>
           ))}
+        </div>
+
+        <div class="mt-14">
+          <SoftwareShowcase theme="dark" idPrefix="l9-sw" />
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 border-t border-white/10 pt-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="l9-eyebrow mb-2">Presentación ejecutiva</p>
+            <h3 class="l9-h3" style="font-size: 1.75rem; color: #FFFFFF;">Video promocional 2026</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: #CBD5E1;">
+              Espacio reservado para la pieza audiovisual institucional de Grupo JFTI Soluciones · Integranet.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <PromoVideoSlot theme="dark" />
+          </div>
         </div>
       </div>
     </section>

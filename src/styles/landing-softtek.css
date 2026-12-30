@@ -44,24 +44,21 @@
   scroll-margin-top: 96px;
 }
 
-/* Floating Dark Pill Header (Softtek signature pattern) */
+/* Floating Dark Pill Header — clean single-row balanced pill */
 .landing-softtek .st-header-pill {
   background-color: rgba(9, 13, 20, 0.88);
   border: 1px solid rgba(160, 201, 238, 0.18);
-  border-radius: 22px;
+  border-radius: 18px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
-  transition: padding 220ms ease, background-color 220ms ease, border-color 220ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .landing-softtek .st-header-pill.is-scrolled {
   background-color: rgba(9, 13, 20, 0.96);
   border-color: rgba(160, 201, 238, 0.28);
-}
-
-.landing-softtek .st-header-pill.is-scrolled .st-secondary-hide {
-  display: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
 }
 
 /* Subtle embossed PDF triangle texture for Blue corporate bands */

@@ -1,5 +1,6 @@
 ---
 import { DEVELOPMENT_PILLARS, AI_PILLARS } from '../../data/integranet';
+import { withBase } from '../../utils/url';
 import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
 ---
 
@@ -79,37 +80,56 @@ import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
 
       <div class="grid grid-cols-1 gap-px border border-[#A0C9EE]/20 bg-[#A0C9EE]/15 md:grid-cols-3">
         {AI_PILLARS.map((item) => (
-          <article class="flex h-full flex-col bg-[#131C2B] p-5 sm:p-6 transition-colors hover:bg-[#172235]">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex h-9 w-9 items-center justify-center border border-[#A0C9EE]/30 bg-[#003463]/55 text-[#A0C9EE]">
-                {item.icon === 'spark' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
-                  </svg>
-                )}
-                {item.icon === 'workflow' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <rect x="3" y="4" width="6" height="6" /><rect x="15" y="14" width="6" height="6" />
-                    <path d="M9 7h4a2 2 0 0 1 2 2v5" /><path d="M9 17h3" /><path d="M6 10v7" />
-                  </svg>
-                )}
-                {item.icon === 'agent' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <rect x="5" y="7" width="14" height="11" rx="1" />
-                    <path d="M12 7V3M9 3h6M9.5 12h.01M14.5 12h.01M9 15h6" />
-                  </svg>
-                )}
-              </div>
-              <span class="l11-mono text-[11px] font-semibold text-[#64748B]">{item.index}</span>
-            </div>
-            <h3 class="l11-display mt-4 text-[17.5px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+          <article class="flex h-full flex-col justify-center bg-[#131C2B] p-6 sm:p-7 transition-colors hover:bg-[#172235]">
+            <h3 class="l11-display text-[19px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
               {item.title}
             </h3>
-            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+            <p class="mt-2.5 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
               {item.description}
             </p>
           </article>
         ))}
+      </div>
+
+      <!-- Real AI Agent Implementation Showcase: PortThread AI -->
+      <div class="mt-6 border border-[#A0C9EE]/20 bg-[#131C2B] p-5 sm:p-6">
+        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="l11-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
+              Implementación real · PortThread AI
+            </p>
+            <h3 class="l11-display mt-1 text-[19px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+              Agente de IA operando sobre correo y órdenes de trabajo logísticas.
+            </h3>
+          </div>
+          <p class="text-[12.5px] text-[#94A3B8]">Clasificación de hilos, lectura de PDFs y datos verificados</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <figure class="overflow-hidden border border-[#A0C9EE]/18 bg-[#F8FAFC]">
+            <img
+              src={withBase('/assets/software/portthread-inbox.jpg')}
+              alt="PortThread AI: bandeja de correos clasificados automáticamente en órdenes de trabajo, spam y no relacionados"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-cover"
+            />
+            <figcaption class="border-t border-[#A0C9EE]/15 bg-[#0D111A] px-3.5 py-2 text-[12px] text-[#CBD5E1]">
+              Clasificación automática de correos entrantes y detección de adjuntos.
+            </figcaption>
+          </figure>
+          <figure class="overflow-hidden border border-[#A0C9EE]/18 bg-[#F8FAFC]">
+            <img
+              src={withBase('/assets/software/portthread-workorders.jpg')}
+              alt="PortThread AI: extracción de BL, pedimento, contenedor, naviera y ETA desde email y PDF con consolidación de Work Order"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-cover"
+            />
+            <figcaption class="border-t border-[#A0C9EE]/15 bg-[#0D111A] px-3.5 py-2 text-[12px] text-[#CBD5E1]">
+              Extracción de campos desde PDF y consolidación de orden verificada.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
 

@@ -198,37 +198,56 @@ const industryCards = [
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
         {AI_PILLARS.map((item) => (
-          <article class="st-cap-card flex h-full flex-col p-6">
-            <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A0C9EE]/35 bg-[#003463]/55 text-[#A0C9EE]">
-                {item.icon === 'spark' && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
-                  </svg>
-                )}
-                {item.icon === 'workflow' && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <rect x="3" y="4" width="6" height="6" /><rect x="15" y="14" width="6" height="6" />
-                    <path d="M9 7h4a2 2 0 0 1 2 2v5" /><path d="M9 17h3" /><path d="M6 10v7" />
-                  </svg>
-                )}
-                {item.icon === 'agent' && (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <rect x="5" y="7" width="14" height="11" rx="2" />
-                    <path d="M12 7V3M9 3h6M9.5 12h.01M14.5 12h.01M9 15h6" />
-                  </svg>
-                )}
-              </div>
-              <span class="text-[11px] font-bold tracking-[0.14em] text-[#64748B]">{item.index}</span>
-            </div>
-            <h4 class="st-display mt-5 text-[18px] font-bold leading-[1.22] text-white">
+          <article class="st-cap-card flex h-full flex-col justify-center p-6 sm:p-7">
+            <h4 class="st-display text-[19px] font-bold leading-[1.22] text-white">
               {item.title}
             </h4>
-            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+            <p class="mt-2.5 text-[14px] leading-[1.65] text-[#CBD5E1]">
               {item.description}
             </p>
           </article>
         ))}
+      </div>
+
+      <!-- Real AI Agent Implementation Showcase: PortThread AI -->
+      <div class="mt-8 rounded-[24px] border border-[#A0C9EE]/18 bg-[#0D1522] p-5 sm:p-7">
+        <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+              Implementación real · PortThread AI
+            </p>
+            <h4 class="st-display mt-1 text-[20px] font-bold text-white">
+              Agente de IA operando sobre correo y órdenes de trabajo logísticas.
+            </h4>
+          </div>
+          <p class="text-[12.5px] text-[#94A3B8]">Clasifica hilos, lee PDFs y propone datos verificados</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-[#F8FAFC]">
+            <img
+              src={withBase('/assets/software/portthread-inbox.jpg')}
+              alt="PortThread AI: bandeja de correos clasificados automáticamente en órdenes de trabajo, spam y no relacionados"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-cover"
+            />
+            <figcaption class="border-t border-[#E2E8F0] bg-[#090D14] px-4 py-2.5 text-[12px] text-[#CBD5E1]">
+              Clasificación automática de correos entrantes y detección de adjuntos.
+            </figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-[#F8FAFC]">
+            <img
+              src={withBase('/assets/software/portthread-workorders.jpg')}
+              alt="PortThread AI: extracción de BL, pedimento, contenedor, naviera y ETA desde email y PDF con consolidación de Work Order"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-cover"
+            />
+            <figcaption class="border-t border-[#E2E8F0] bg-[#090D14] px-4 py-2.5 text-[12px] text-[#CBD5E1]">
+              Extracción de campos desde PDF y consolidación de orden verificada.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
 

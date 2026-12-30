@@ -2,25 +2,16 @@
 import { withBase } from '../../utils/url';
 
 interface Props {
-  current: number; // 0 = hub, 1..10 = landings
+  current: number; // 0 = hub, 11 = L11, 12 = Softtek
 }
 
 const { current } = Astro.props;
 const items = [
-  { num: 0, label: 'Índice', sub: 'Comparador', href: withBase('/') },
-  { num: 1, label: 'L1', sub: 'Obsidian Monograph', href: withBase('/landing-1') },
-  { num: 2, label: 'L2', sub: 'Editorial Paper', href: withBase('/landing-2') },
-  { num: 3, label: 'L3', sub: 'Navy Editorial Serif', href: withBase('/landing-3') },
-  { num: 4, label: 'L4', sub: 'Swiss Typographic Grid', href: withBase('/landing-4') },
-  { num: 5, label: 'L5', sub: 'Slate & Steel Studio', href: withBase('/landing-5') },
-  { num: 6, label: 'L6', sub: 'Baja Industrial Magazine', href: withBase('/landing-6') },
-  { num: 7, label: 'L7', sub: 'Minimalist Blueprint', href: withBase('/landing-7') },
-  { num: 8, label: 'L8', sub: 'Asymmetric Split Folio', href: withBase('/landing-8') },
-  { num: 9, label: 'L9', sub: 'Monochrome Navy Luxury', href: withBase('/landing-9') },
-  { num: 10, label: 'L10', sub: 'Contrast Blocks Studio', href: withBase('/landing-10') },
+  { num: 0, label: 'Índice', sub: 'Comparador (2)', href: withBase('/') },
   { num: 11, label: 'L11', sub: 'Corporativo 2026 · Tech & IA', href: withBase('/landing-11') },
+  { num: 12, label: 'Softtek', sub: 'Estructura Softtek · PDF 2026', href: withBase('/landing-softtek') },
 ];
-const activeLabel = current === 0 ? 'Índice' : `L${current}`;
+const activeLabel = current === 0 ? 'Índice' : current === 11 ? 'L11' : 'Softtek';
 ---
 
 <div class="fixed bottom-4 left-4 z-50" id="ig-demo-switcher">
@@ -32,7 +23,7 @@ const activeLabel = current === 0 ? 'Índice' : `L${current}`;
     style="border-radius: 6px;"
   >
     <div class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
-      Propuestas Integranet (11)
+      Propuestas Finalistas (2)
     </div>
     {items.map((item) => {
       const isActive = current === item.num;

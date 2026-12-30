@@ -1,0 +1,241 @@
+---
+import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
+import { COMPANY, CONTACT, PARTNERS } from '../../data/integranet';
+import { withBase } from '../../utils/url';
+---
+
+<!-- Section 9: Promo Video Banner & Official Partners (Softtek Section 9) -->
+<section
+  id="st-video"
+  class="relative overflow-hidden bg-[#0F1D33] py-20 sm:py-24"
+>
+  <img
+    src={withBase('/assets/photos/hero-abstract-blue.jpg')}
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+    decoding="async"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090D14]/75 via-[#003463]/55 to-[#090D14]/88"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+        Presentación Corporativa 2026
+      </p>
+      <h2 class="st-display mt-2 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] text-white">
+        Infraestructura, ERP e IA en acción.
+      </h2>
+    </div>
+
+    <div class="mx-auto max-w-4xl">
+      <PromoVideoSlot theme="dark" />
+    </div>
+
+    <!-- 8 Official Technology Partners -->
+    <div class="mt-14">
+      <p class="mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+        Alianzas tecnológicas certificadas
+      </p>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {PARTNERS.map((partner) => {
+          const slug = partner.name.toLowerCase().includes('hikvision')
+            ? 'hikvision'
+            : partner.name.toLowerCase().includes('cisco')
+              ? 'cisco'
+              : partner.name.toLowerCase().includes('panduit')
+                ? 'panduit'
+                : partner.name.toLowerCase().includes('aws')
+                  ? 'aws'
+                  : partner.name.toLowerCase().includes('unifi')
+                    ? 'unifi'
+                    : partner.name.toLowerCase().includes('fortinet')
+                      ? 'fortinet'
+                      : partner.name.toLowerCase().includes('dell')
+                        ? 'dell'
+                        : 'lenovo';
+          return (
+            <div class="st-partner-tile" title={`${partner.name} — ${partner.role}`}>
+              <img
+                src={partner.src}
+                alt={partner.name}
+                loading="eager"
+                decoding="async"
+                class={`st-partner-img-${slug}`}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 10: Signature Light Pre-Footer Closing Statement (Softtek "Nos importas.") -->
+<section id="st-contacto" class="bg-[#ECEFF6] text-[#0D111A] pt-20 pb-24 sm:pt-24 sm:pb-28">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <!-- Left Statement -->
+    <div class="lg:col-span-5">
+      <h2 class="st-display text-[clamp(2.5rem,5vw,4.1rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#003463]">
+        Tu operación nos importa.
+      </h2>
+      <p class="mt-5 text-[16.5px] leading-[1.6] text-[#334155]">
+        ¿Suena simple, verdad? Y lo es. Tu continuidad tecnológica está en el centro de cada solución que diseñamos.
+      </p>
+
+      <div class="mt-8 space-y-2 border-t border-[#CBD5E1] pt-6 text-[14px] text-[#334155]">
+        <p><strong class="text-[#0D111A]">Tel:</strong> <a href={CONTACT.phoneHref} class="hover:text-[#003463]">{CONTACT.phoneDisplay}</a></p>
+        <p><strong class="text-[#0D111A]">WhatsApp:</strong> <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-[#003463]">{CONTACT.whatsappDisplay}</a></p>
+        <p><strong class="text-[#0D111A]">Correo:</strong> <a href={CONTACT.emailHref} class="hover:text-[#003463]">{CONTACT.email}</a></p>
+        <p><strong class="text-[#0D111A]">Dirección:</strong> {CONTACT.addressFull}</p>
+      </div>
+    </div>
+
+    <!-- Right Clean Diagnostic Form -->
+    <div class="rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+      <p class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#003463]">
+        Agenda un diagnóstico sin compromiso
+      </p>
+      <form id="st-contact-form" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" novalidate>
+        <div>
+          <label for="st-name" class="mb-1.5 block text-xs font-semibold text-[#334155]">Nombre completo *</label>
+          <input id="st-name" name="name" type="text" required placeholder="Ej. Laura Mendoza" class="st-input-light" />
+        </div>
+        <div>
+          <label for="st-company" class="mb-1.5 block text-xs font-semibold text-[#334155]">Empresa</label>
+          <input id="st-company" name="company" type="text" placeholder="Nombre de tu organización" class="st-input-light" />
+        </div>
+        <div>
+          <label for="st-email" class="mb-1.5 block text-xs font-semibold text-[#334155]">Correo laboral *</label>
+          <input id="st-email" name="email" type="email" required placeholder="nombre@empresa.com" class="st-input-light" />
+        </div>
+        <div>
+          <label for="st-area" class="mb-1.5 block text-xs font-semibold text-[#334155]">Área de interés</label>
+          <select id="st-area" name="area" class="st-input-light">
+            <option>TruckControl ERP</option>
+            <option>PVIntegra Cloud</option>
+            <option>Software y Agentes de IA</option>
+            <option>Infraestructura y Fibra</option>
+            <option>CCTV y Seguridad</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="st-message" class="mb-1.5 block text-xs font-semibold text-[#334155]">¿Qué reto quieres resolver? *</label>
+          <textarea id="st-message" name="message" rows="3" required placeholder="Cuéntanos brevemente tu proyecto, ciudad o número de sucursales..." class="st-input-light"></textarea>
+        </div>
+        <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="submit"
+            class="cursor-pointer rounded-lg bg-[#003463] px-6 py-3 st-display text-[14px] font-bold text-white transition-colors hover:bg-[#0D111A]"
+          >
+            Enviar solicitud →
+          </button>
+          <p id="st-form-status" role="status" class="text-xs font-medium text-[#003463]"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Section 11: Signature Rounded-Top Black/Obsidian Footer (Softtek Footer) -->
+<div class="bg-[#ECEFF6]">
+  <footer class="rounded-t-[32px] bg-[#090D14] text-[#CBD5E1] pt-14 pb-10">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-7">
+        <img src={COMPANY.logoWhite} alt="Integranet" class="h-9 w-auto" loading="eager" decoding="async" />
+        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#A0C9EE] hover:text-white">
+          Atención directa por WhatsApp →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 py-12 md:grid-cols-5 lg:grid-cols-[1fr_1fr_1fr_1.55fr_0.9fr]">
+        <div>
+          <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Divisiones</p>
+          <ul class="mt-4 space-y-2.5 text-[13px]">
+            <li><a href="#st-capacidades" class="hover:text-[#A0C9EE]">Infraestructura TI</a></li>
+            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">Desarrollo y Software</a></li>
+            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">Agentes de IA</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Plataformas</p>
+          <ul class="mt-4 space-y-2.5 text-[13px]">
+            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">TruckControl ERP</a></li>
+            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">PVIntegra Cloud</a></li>
+            <li><a href="#st-industrias" class="hover:text-[#A0C9EE]">Industrias</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Empresa</p>
+          <ul class="mt-4 space-y-2.5 text-[13px]">
+            <li><a href="#st-metodologia" class="hover:text-[#A0C9EE]">Metodología</a></li>
+            <li><a href="#st-resultados" class="hover:text-[#A0C9EE]">Resultados</a></li>
+            <li><a href="#st-video" class="hover:text-[#A0C9EE]">Video y Alianzas</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Contacto</p>
+          <ul class="mt-4 space-y-2.5 text-[13px]">
+            <li><a href={CONTACT.phoneHref} class="hover:text-[#A0C9EE]">{CONTACT.phoneDisplay}</a></li>
+            <li><a href={CONTACT.emailHref} class="hover:text-[#A0C9EE]">{CONTACT.email}</a></li>
+            <li>Ensenada, Baja California</li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Síguenos</p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <a
+              href={CONTACT.facebookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Integranet"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-[#003463] text-white transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z" />
+              </svg>
+            </a>
+            <a
+              href={CONTACT.emailHref}
+              aria-label="Correo de Integranet"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-[#003463] text-white transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-white/12 pt-6 text-[12px] text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
+        <p>© {COMPANY.legalName} 2026. Todos los derechos reservados.</p>
+        <p>Isla Santa Catalina 198, Nueva Ensenada, C.P. 22887</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const form = document.getElementById('st-contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('st-form-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    if (!name || !email || !message) {
+      if (status) status.textContent = 'Completa nombre, correo y mensaje.';
+      return;
+    }
+    if (status) {
+      status.textContent = 'Demo listo: al publicar conectaremos este envío a contacto@integranetsoluciones.com.';
+    }
+    form.reset();
+  });
+</script>

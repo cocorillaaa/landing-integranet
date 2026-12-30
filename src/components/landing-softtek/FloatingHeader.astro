@@ -1,0 +1,218 @@
+---
+import { COMPANY } from '../../data/integranet';
+
+const dropdowns = {
+  enfoque: {
+    label: 'ENFOQUE',
+    items: [
+      { title: 'Diagnóstico y Discovery', desc: 'Levantamiento técnico real en sitio o nube.', href: '#st-metodologia' },
+      { title: 'Arquitectura a Medida', desc: 'Diseño alineado a continuidad y costos.', href: '#st-metodologia' },
+      { title: 'Implementación Certificada', desc: 'Personal REPSE, DC3 y pruebas Fluke.', href: '#st-capacidades' },
+      { title: 'Consultoría Permanente', desc: 'Seguimiento, soporte y evolución continua.', href: '#st-metodologia' },
+    ],
+  },
+  industrias: {
+    label: 'INDUSTRIAS',
+    items: [
+      { title: 'Autotransporte y Logística', desc: 'Flotas binacionales con TruckControl ERP.', href: '#st-industrias' },
+      { title: 'Manufactura e Industria', desc: 'Redes IT/OT, energía y control de acceso.', href: '#st-industrias' },
+      { title: 'Retail y Restaurantes', desc: 'Digitalización multi-sucursal con PVIntegra.', href: '#st-industrias' },
+      { title: 'Gobierno, Salud y Educación', desc: 'Infraestructura auditable de alta disponibilidad.', href: '#st-industrias' },
+    ],
+  },
+  soluciones: {
+    label: 'SOLUCIONES',
+    items: [
+      { title: 'TruckControl ERP', desc: '17 módulos, Carta Porte, e-Manifest y C-TPAT.', href: '#st-soluciones' },
+      { title: 'PVIntegra Cloud', desc: 'POS en la nube con entregas geolocalizadas.', href: '#st-soluciones' },
+      { title: 'Agentes de IA y Software', desc: 'Automatización 24/7 conectada a tu ERP/CRM.', href: '#st-capacidades' },
+      { title: 'Infraestructura TI', desc: 'Fibra óptica, WiFi, CCTV Hikvision y AWS.', href: '#st-capacidades' },
+    ],
+  },
+};
+---
+
+<header class="fixed left-0 right-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+  <div
+    id="st-header-pill"
+    class="st-header-pill mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-7"
+  >
+    <div class="flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#st-hero" class="flex shrink-0 items-center gap-3" aria-label="Integranet inicio">
+        <img
+          src={COMPANY.logoWhite}
+          alt="Integranet"
+          class="h-8 w-auto sm:h-9"
+          loading="eager"
+          decoding="async"
+        />
+      </a>
+
+      <!-- Desktop 2-Tier Navigation -->
+      <div class="hidden flex-col items-end gap-1.5 lg:flex">
+        <!-- Top Utility Row -->
+        <nav aria-label="Navegación utilitaria" class="flex items-center gap-3 text-[11.5px] text-[#CBD5E1]">
+          <a href="#st-soluciones" class="transition-colors hover:text-[#A0C9EE]">Clientes y Plataformas</a>
+          <span class="st-secondary-hide text-white/25" aria-hidden="true">|</span>
+          <a href="#st-metodologia" class="st-secondary-hide transition-colors hover:text-[#A0C9EE]">Metodología</a>
+          <span class="st-secondary-hide text-white/25" aria-hidden="true">|</span>
+          <a href="#st-video" class="st-secondary-hide transition-colors hover:text-[#A0C9EE]">Video y Alianzas</a>
+          <span class="st-secondary-hide text-white/25" aria-hidden="true">|</span>
+          <a href="#st-resultados" class="st-secondary-hide transition-colors hover:text-[#A0C9EE]">Resultados</a>
+          <span class="text-white/25" aria-hidden="true">|</span>
+          <a href="#st-contacto" class="font-medium text-[#A0C9EE] transition-colors hover:text-white">Contáctanos</a>
+        </nav>
+
+        <!-- Main Uppercase Nav Row -->
+        <nav aria-label="Navegación principal" class="flex items-center gap-6 text-[12px] font-semibold uppercase tracking-[0.09em] text-white">
+          <a href="#st-soluciones" class="transition-colors hover:text-[#A0C9EE]">IA &amp; Agentes</a>
+          {Object.entries(dropdowns).map(([key, dd]) => (
+            <button
+              type="button"
+              data-st-dd-trigger={key}
+              aria-expanded="false"
+              class="inline-flex cursor-pointer items-center gap-1.5 uppercase transition-colors hover:text-[#A0C9EE]"
+            >
+              <span>{dd.label}</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="st-dd-chev transition-transform" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Mobile Hamburger Trigger -->
+      <button
+        type="button"
+        id="st-mobile-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="st-mobile-drawer"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#A0C9EE] lg:hidden"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Desktop Expandable 4-Column Dropdown inside same dark pill (Softtek pattern) -->
+    <div id="st-dd-panel" class="mt-4 hidden border-t border-white/12 pt-4">
+      {Object.entries(dropdowns).map(([key, dd]) => (
+        <div data-st-dd-content={key} class="hidden grid-cols-4 gap-5">
+          {dd.items.map((item) => (
+            <a
+              href={item.href}
+              data-st-dd-link
+              class="group block rounded-xl p-3 transition-colors hover:bg-white/6"
+            >
+              <p class="st-display text-[13.5px] font-bold text-white group-hover:text-[#A0C9EE]">
+                {item.title}
+              </p>
+              <p class="mt-1 text-[12px] leading-snug text-[#94A3B8]">{item.desc}</p>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav
+      id="st-mobile-drawer"
+      aria-label="Menú móvil"
+      class="mt-3 hidden flex-col gap-1 border-t border-white/12 pt-3 lg:hidden"
+    >
+      <a href="#st-soluciones" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">IA, TruckControl &amp; PVIntegra</a>
+      <a href="#st-capacidades" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">Capacidades</a>
+      <a href="#st-resultados" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">Resultados</a>
+      <a href="#st-industrias" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">Industrias</a>
+      <a href="#st-metodologia" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">Metodología</a>
+      <a href="#st-video" class="st-m-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/8">Video y Alianzas</a>
+      <a href="#st-contacto" class="st-m-link mt-1 rounded-lg bg-[#A0C9EE] px-3 py-2.5 text-center text-sm font-bold text-[#090D14]">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const pill = document.getElementById('st-header-pill');
+  const ddPanel = document.getElementById('st-dd-panel');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-st-dd-trigger]'));
+  const contents = Array.from(document.querySelectorAll<HTMLElement>('[data-st-dd-content]'));
+  const mobileToggle = document.getElementById('st-mobile-toggle');
+  const mobileDrawer = document.getElementById('st-mobile-drawer');
+
+  let openKey: string | null = null;
+
+  const closeDropdowns = () => {
+    openKey = null;
+    ddPanel?.classList.add('hidden');
+    triggers.forEach((tr) => {
+      tr.setAttribute('aria-expanded', 'false');
+      tr.querySelector('.st-dd-chev')?.classList.remove('rotate-180');
+    });
+    contents.forEach((c) => {
+      c.classList.add('hidden');
+      c.classList.remove('grid');
+    });
+  };
+
+  triggers.forEach((tr) => {
+    tr.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = tr.dataset.stDdTrigger || '';
+      if (openKey === key) {
+        closeDropdowns();
+        return;
+      }
+      openKey = key;
+      ddPanel?.classList.remove('hidden');
+      triggers.forEach((other) => {
+        const match = other.dataset.stDdTrigger === key;
+        other.setAttribute('aria-expanded', String(match));
+        other.querySelector('.st-dd-chev')?.classList.toggle('rotate-180', match);
+      });
+      contents.forEach((c) => {
+        const match = c.dataset.stDdContent === key;
+        c.classList.toggle('hidden', !match);
+        c.classList.toggle('grid', match);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-st-dd-link]').forEach((a) => {
+    a.addEventListener('click', closeDropdowns);
+  });
+
+  mobileToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = mobileDrawer?.classList.toggle('hidden') === false;
+    mobileDrawer?.classList.toggle('flex', open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.querySelectorAll('.st-m-link').forEach((a) => {
+    a.addEventListener('click', () => {
+      mobileDrawer?.classList.add('hidden');
+      mobileDrawer?.classList.remove('flex');
+      mobileToggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (pill && !pill.contains(e.target as Node)) closeDropdowns();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDropdowns();
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      pill?.classList.toggle('is-scrolled', window.scrollY > 48);
+    },
+    { passive: true }
+  );
+</script>

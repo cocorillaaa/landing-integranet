@@ -592,113 +592,23 @@ export const FAQS: FaqItem[] = [
 
 export const LANDING_VARIANTS = [
   {
-    num: 1,
-    slug: withBase('/landing-1'),
-    name: 'Obsidian Monograph',
-    subtitle: 'Oscuro Editorial Mate · Schibsted Grotesk',
-    motionLabel: 'Blur progresivo por palabra',
-    description:
-      'Evolución madura de la L1 favorita: fondo #0D111A mate sin neón, acentos sólidos azul hielo #A0C9EE, foto real certificada y lectura serena.',
-    swatches: ['#0D111A', '#131926', '#4E6981', '#A0C9EE'],
-  },
-  {
-    num: 2,
-    slug: withBase('/landing-2'),
-    name: 'Editorial Warm Paper',
-    subtitle: 'Claro Espacioso estilo Pixzelle · Plus Jakarta Sans',
-    motionLabel: 'Blur progresivo + acento con resorte',
-    description:
-      'Alternancia #FFFFFF / #F8F9FA con esquinas rectas, sombra arquitectónica sutil, tarjeta Reto→Solución y wordmark gigante en footer.',
-    swatches: ['#FFFFFF', '#F8F9FA', '#003463', '#4E6981'],
-  },
-  {
-    num: 3,
-    slug: withBase('/landing-3'),
-    name: 'Navy Editorial Serif',
-    subtitle: 'Consultoría Ejecutiva · Instrument Serif + DM Sans',
-    motionLabel: 'Líneas enmascaradas desde abajo',
-    description:
-      'Sobriedad corporativa alternando azul noche #0B1320 y papel marfil #F7F8FA con titulares editoriales en serif e itálica.',
-    swatches: ['#0B1320', '#F7F8FA', '#003463', '#94A3B8'],
-  },
-  {
-    num: 4,
-    slug: withBase('/landing-4'),
-    name: 'Swiss Typographic Grid',
-    subtitle: 'Retícula Arquitectónica 1px · Archivo + IBM Plex Sans',
-    motionLabel: 'Barrido horizontal por línea',
-    description:
-      'Esquinas 0px, índices grandes, líneas hairline visibles y matriz expansible de servicios con revelados clip-path.',
-    swatches: ['#FFFFFF', '#003463', '#0D111A', '#E2E8F0'],
-  },
-  {
-    num: 5,
-    slug: withBase('/landing-5'),
-    name: 'Slate & Steel Studio',
-    subtitle: 'Tonos Acero del PDF · Hanken Grotesk + Source Sans 3',
-    motionLabel: 'Palabras enmascaradas en diagonal',
-    description:
-      'Atmósfera media-oscura en azul acero (#1B2638 / #24344D / #4E6981) con explorador limpio de divisiones y galería sobria.',
-    swatches: ['#1B2638', '#24344D', '#4E6981', '#A0C9EE'],
-  },
-  {
-    num: 6,
-    slug: withBase('/landing-6'),
-    name: 'Baja Industrial Magazine',
-    subtitle: 'Narrativa Fotográfica · Newsreader + Public Sans',
-    motionLabel: 'Líneas con giro editorial',
-    description:
-      'Hero fotográfico full-bleed de obra real en Ensenada y pliegos editoriales alternos blanco/marino enfocados en credibilidad de campo.',
-    swatches: ['#0E1726', '#FFFFFF', '#213C71', '#A0C9EE'],
-  },
-  {
-    num: 7,
-    slug: withBase('/landing-7'),
-    name: 'Minimalist Blueprint',
-    subtitle: 'Plano Técnico Limpio · Red Hat Display + Text',
-    motionLabel: 'Trazado carácter por carácter',
-    description:
-      'Papel técnico #F5F7FA con cuadrícula sutil, tinta #003463, especificaciones claras y banda azul corporativo para el marquee de clientes.',
-    swatches: ['#F5F7FA', '#003463', '#1E293B', '#4E6981'],
-  },
-  {
-    num: 8,
-    slug: withBase('/landing-8'),
-    name: 'Asymmetric Split Folio',
-    subtitle: 'Columnas Sticky Editoriales · Epilogue + Inter',
-    motionLabel: 'Tinta progresiva ligada al scroll',
-    description:
-      'Composición contemporánea de columna fija izquierda y contenido fluido derecha, alternando #0D111A y #FFFFFF.',
-    swatches: ['#0D111A', '#FFFFFF', '#4E6981', '#003463'],
-  },
-  {
-    num: 9,
-    slug: withBase('/landing-9'),
-    name: 'Monochrome Navy Luxury',
-    subtitle: 'Holding Corporativo · Cormorant Garamond + Work Sans',
-    motionLabel: 'Asentamiento de espaciado serif',
-    description:
-      'Máxima sobriedad ejecutiva para Grupo JFTI Soluciones: tipografía serif escultórica, mucho aire y contacto directo.',
-    swatches: ['#0A0F1A', '#141B29', '#FFFFFF', '#B8D0E8'],
-  },
-  {
-    num: 10,
-    slug: withBase('/landing-10'),
-    name: 'Contrast Blocks Studio',
-    subtitle: 'Bloques Sólidos · Barlow Condensed + Barlow',
-    motionLabel: 'Impacto vertical de póster',
-    description:
-      'Grandes planos de color sólidos (#FFFFFF, #003463, #0D111A, #E8F0F8) sin degradados, switcher directo de divisiones y cierre tipográfico.',
-    swatches: ['#FFFFFF', '#E8F0F8', '#003463', '#0D111A'],
-  },
-  {
     num: 11,
     slug: withBase('/landing-11'),
     name: 'Corporativo 2026 · Tech & IA',
-    subtitle: 'Fondos del PDF 2026 + IA al inicio · Plus Jakarta + IBM Plex',
-    motionLabel: 'Palabras enmascaradas en diagonal',
+    subtitle: 'Fondos PDF 2026 + Canvas Interactivo Azul · Plus Jakarta + IBM Plex',
+    motionLabel: 'Palabras enmascaradas en diagonal + Canvas interactivo',
     description:
-      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, video promocional e IA/ERP desde el primer pantallazo.',
-    swatches: ['#0D111A', '#1B2D45', '#4E6981', '#A0C9EE'],
+      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, canvas interactivo de flujo en azul Integranet, video promocional e IA/ERP desde el primer pantallazo.',
+    swatches: ['#0D111A', '#131C2B', '#4E6981', '#A0C9EE'],
+  },
+  {
+    num: 12,
+    slug: withBase('/landing-softtek'),
+    name: 'Arquitectura Softtek · Corporativo 2026',
+    subtitle: 'Estructura Softtek + Identidad PDF 2026 · Plus Jakarta + Inter',
+    motionLabel: 'Líneas enmascaradas + Carruseles interactivos',
+    description:
+      'Estructura ejecutiva inspirada en Softtek (píldora flotante, hero carrusel, bandas de contraste, ecuación de metodología y footer redondeado) adaptada a la paleta y contenido real de Integranet.',
+    swatches: ['#0D111A', '#003463', '#4E6981', '#ECEFF6'],
   },
 ];

@@ -1,0 +1,313 @@
+---
+import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import { CLIENTS, COMPANY } from '../../data/integranet';
+import { withBase } from '../../utils/url';
+
+const capabilities = [
+  {
+    title: 'Conectividad y Fibra Fluke',
+    desc: 'Cableado estructurado Panduit, fusión y certificación óptica con garantía.',
+    icon: 'network',
+  },
+  {
+    title: 'Seguridad y Automatización IT/OT',
+    desc: 'CCTV Hikvision VASP, control de acceso, arcos detectores y energía.',
+    icon: 'shield',
+  },
+  {
+    title: 'Servidores, Nube AWS y Soporte',
+    desc: 'Arquitectura híbrida on-premise / cloud y acompañamiento técnico 24/7.',
+    icon: 'cloud',
+  },
+  {
+    title: 'TruckControl ERP y PVIntegra',
+    desc: 'Plataformas propias en producción para transporte y retail multi-sucursal.',
+    icon: 'layers',
+  },
+  {
+    title: 'Software a la Medida y Agentes IA',
+    desc: 'APIs, apps web y automatización inteligente conectada a tus datos.',
+    icon: 'cpu',
+  },
+];
+
+const kpis = [
+  { num: '15+', label: 'Años operando en Baja California', detail: `Fundada en ${COMPANY.foundedYear} en Ensenada con enfoque binacional` },
+  { num: '50+', label: 'Empresas y comercios atendidos', detail: 'Manufactura, autotransporte, retail, salud y gobierno' },
+  { num: '17', label: 'Módulos integrados en TruckControl ERP', detail: 'Enlazados a CONTPAQi Comercial, QuickBooks, Carta Porte y C-TPAT' },
+  { num: '100%', label: 'Redes certificadas en campo', detail: 'Cada enlace se entrega validado con equipo Fluke Networks' },
+  { num: '24/7', label: 'Seguimiento y consultoría permanente', detail: 'Soporte preventivo y correctivo con personal REPSE y DC3' },
+];
+
+const industryCards = [
+  {
+    title: 'Autotransporte y Logística',
+    sub: 'TruckControl ERP · Carta Porte & C-TPAT',
+    img: withBase('/assets/photos/infra-rack-team.jpg'),
+  },
+  {
+    title: 'Manufactura e Industria',
+    sub: 'Redes IT/OT certificadas Fluke',
+    img: withBase('/assets/photos/infra-fluke-panduit.jpg'),
+  },
+  {
+    title: 'Seguridad y Control Perimetral',
+    sub: 'Hikvision VASP & Hik-Central',
+    img: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
+  },
+  {
+    title: 'Fibra Óptica de Alta Densidad',
+    sub: 'Fusión y enlaces troncales',
+    img: withBase('/assets/photos/infra-fibra-fusion.jpg'),
+  },
+  {
+    title: 'Retail y Comercios PyME',
+    sub: 'PVIntegra Cloud multi-sucursal',
+    img: withBase('/assets/photos/office-exterior.jpg'),
+  },
+  {
+    title: 'Gobierno, Salud y Educación',
+    sub: 'Equipos certificados en sitio',
+    img: withBase('/assets/photos/team-aniversario.jpg'),
+  },
+];
+---
+
+<!-- Continuous Dark Slate-Navy Mega Band (Softtek Sections 4, 5, 6, 7) -->
+<div class="bg-[#131C2B] text-white">
+  <!-- Section 4: Platforms Showcase + 24 Featured Clients Marquee -->
+  <section id="st-soluciones" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <div class="mb-10 max-w-3xl">
+      <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+        Plataformas propias y casos reales
+      </p>
+      <h2
+        data-blur-reveal
+        class="st-display mt-3 text-[clamp(1.85rem,3.4vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white"
+      >
+        Hemos contribuido a impulsar la <span class="blur-accent">operación que realmente importa.</span>
+      </h2>
+    </div>
+
+    <SoftwareShowcase theme="dark" idPrefix="st-sw" />
+
+    <!-- Featured 24 Client Marquee inside same proof band -->
+    <div class="mt-14 border-t border-[#A0C9EE]/16 pt-9">
+      <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+          Marcas destacadas que confían en Integranet
+        </p>
+        <p class="text-[12.5px] text-[#94A3B8]">
+          {CLIENTS.length} marcas destacadas · Infraestructura, autotransporte y comercio
+        </p>
+      </div>
+      <div class="ig-marquee-wrapper st-marquee-mask w-full overflow-hidden">
+        <div class="ig-marquee-track items-center gap-12 py-2 sm:gap-16">
+          {CLIENTS.map((client) => (
+            <div class="flex h-11 shrink-0 items-center justify-center px-1 opacity-80 transition-opacity hover:opacity-100">
+              <img
+                src={client.src}
+                alt={client.name}
+                title={`${client.name} — ${client.sector}`}
+                loading="eager"
+                decoding="async"
+                class="max-h-9 w-auto max-w-[140px] object-contain"
+              />
+            </div>
+          ))}
+          {CLIENTS.map((client) => (
+            <div class="flex h-11 shrink-0 items-center justify-center px-1 opacity-80" aria-hidden="true">
+              <img
+                src={client.src}
+                alt=""
+                loading="eager"
+                decoding="async"
+                class="max-h-9 w-auto max-w-[140px] object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hairline Divider -->
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="h-px bg-[#A0C9EE]/16"></div>
+  </div>
+
+  <!-- Section 5: 5-Pillar Capabilities Icon Row (Softtek Section 5) -->
+  <section id="st-capacidades" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <h2
+      data-blur-reveal
+      class="st-display max-w-3xl text-[clamp(1.85rem,3.3vw,2.7rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white"
+    >
+      Impulsamos con experiencia, <span class="blur-accent">agilidad y confiabilidad.</span>
+    </h2>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+      {capabilities.map((cap) => (
+        <article class="flex flex-col gap-3.5 border-t border-[#A0C9EE]/20 pt-6 lg:border-t-0 lg:pt-0">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full border border-[#A0C9EE]/35 text-[#A0C9EE]">
+            {cap.icon === 'network' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="6" /><rect x="3" y="15" width="6" height="6" /><rect x="15" y="15" width="6" height="6" />
+                <path d="M12 9v3M6 15v-3h12v3" />
+              </svg>
+            )}
+            {cap.icon === 'shield' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            )}
+            {cap.icon === 'cloud' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 10z" />
+              </svg>
+            )}
+            {cap.icon === 'layers' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 12 12 17 22 12" />
+                <polyline points="2 17 12 22 22 17" />
+              </svg>
+            )}
+            {cap.icon === 'cpu' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="1" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              </svg>
+            )}
+          </div>
+          <h3 class="st-display text-[17px] font-bold leading-[1.25] text-white">{cap.title}</h3>
+          <p class="text-[13.5px] leading-[1.6] text-[#CBD5E1]">{cap.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Hairline Divider -->
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="h-px bg-[#A0C9EE]/16"></div>
+  </div>
+
+  <!-- Section 6: Results & KPIs Asymmetric Split (Softtek Section 6) -->
+  <section id="st-resultados" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2
+          data-blur-reveal
+          class="st-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white"
+        >
+          Impulsamos tu negocio <span class="blur-accent">con resultados reales,</span> no promesas vacías.
+        </h2>
+      </div>
+
+      <div class="divide-y divide-[#A0C9EE]/16 lg:col-span-7">
+        {kpis.map((item) => (
+          <div class="grid grid-cols-1 items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <p class="st-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-extrabold leading-none tracking-[-0.03em] text-[#A0C9EE] sm:col-span-4">
+              {item.num}
+            </p>
+            <div class="sm:col-span-8">
+              <p class="text-[15.5px] font-semibold text-white">{item.label}</p>
+              <p class="mt-0.5 text-[13.5px] text-[#94A3B8]">{item.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hairline Divider -->
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="h-px bg-[#A0C9EE]/16"></div>
+  </div>
+
+  <!-- Section 7: Why Us + Overlapping Industries Horizontal Carousel (Softtek Section 7) -->
+  <section id="st-industrias" class="st-industries-band pt-20 pb-16 sm:pt-24 lg:pb-0">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left (42%) -->
+      <div class="lg:col-span-5 lg:pb-24">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+          ¿Por qué Integranet?
+        </p>
+        <h2
+          data-blur-reveal
+          class="st-display mt-3 text-[clamp(1.9rem,3.3vw,2.65rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white"
+        >
+          Simple, Inteligente, Confiable.
+        </h2>
+        <p class="mt-4 max-w-[44ch] text-[15.5px] leading-[1.68] text-[#CBD5E1]">
+          Combinamos ingeniería en campo certificada con desarrollo de software y agentes de IA para eliminar la fricción operativa en cada industria de Baja California.
+        </p>
+
+        <div class="mt-7 flex items-center gap-3">
+          <button
+            type="button"
+            id="st-ind-prev"
+            aria-label="Tarjeta anterior"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="st-ind-next"
+            aria-label="Siguiente tarjeta"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right (58%): Overlapping Horizontal Photo Carousel -->
+      <div class="st-industries-overlap lg:col-span-7">
+        <div
+          id="st-ind-track"
+          class="st-ind-track flex gap-4 overflow-x-auto pb-2 pr-4"
+        >
+          {industryCards.map((card) => (
+            <article class="st-ind-card group relative h-[320px] w-[265px] shrink-0 overflow-hidden border border-[#A0C9EE]/20 bg-[#0D111A] sm:h-[340px] sm:w-[290px]">
+              <img
+                src={card.img}
+                alt={card.title}
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-[#090D14]/92 via-[#003463]/35 to-transparent"
+              ></div>
+              <div class="absolute inset-x-0 bottom-0 p-6">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A0C9EE]">
+                  {card.sub}
+                </p>
+                <h3 class="st-display mt-1.5 text-[21px] font-bold leading-[1.18] text-white">
+                  {card.title}
+                </h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const track = document.getElementById('st-ind-track');
+  document.getElementById('st-ind-prev')?.addEventListener('click', () => {
+    track?.scrollBy({ left: -306, behavior: 'smooth' });
+  });
+  document.getElementById('st-ind-next')?.addEventListener('click', () => {
+    track?.scrollBy({ left: 306, behavior: 'smooth' });
+  });
+</script>

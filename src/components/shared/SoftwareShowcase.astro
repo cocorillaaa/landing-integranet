@@ -1,5 +1,6 @@
 ---
 import { TRUCKCONTROL_ERP, TRUCKCONTROL_CLIENTS, PV_INTEGRA, PV_INTEGRA_CLIENTS } from '../../data/integranet';
+import PvIntegraDemoShowcase from './PvIntegraDemoShowcase.astro';
 
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
@@ -199,11 +200,11 @@ const palette = {
           Empresas de autotransporte y logística que operan con TruckControl ERP
         </p>
         <span class:list={['text-[11px] font-semibold', palette.subtle]}>
-          {TRUCKCONTROL_CLIENTS.length} empresas destacadas
+          {TRUCKCONTROL_CLIENTS.length} empresas
         </span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
         {TRUCKCONTROL_CLIENTS.map((client) => (
           <div
             title={`${client.name} — ${client.sector}`}
@@ -237,40 +238,9 @@ const palette = {
     class="p-5 sm:p-8"
   >
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Structured Vector/Diagram of PVIntegra Cloud Platform -->
+      <!-- Stylized Interactive PVIntegra Demo (PortPro pattern, zero raw screenshots) -->
       <div class="lg:col-span-7">
-        <div class:list={['border p-5 sm:p-6', palette.node]}>
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-5 border-current/15">
-            <span class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
-              Diagrama General · Plataforma en Nube
-            </span>
-            <span class:list={['text-[11px] font-semibold', palette.subtle]}>
-              Multi-sucursal en tiempo real
-            </span>
-          </div>
-
-          <!-- Center Hub -->
-          <div class="mb-5 border-2 border-[#003463] bg-[#003463] px-5 py-4 text-center text-white">
-            <p class="text-[11px] uppercase tracking-[0.16em] text-[#A0C9EE]">Núcleo Centralizado</p>
-            <p class="mt-1 text-xl font-bold tracking-tight">PVIntegra Cloud</p>
-            <p class="mt-1 text-xs text-[#E2E8F0]">
-              Ventas · Inventarios · Cortes digitales · Mermas · KPIs · Facturación Electrónica
-            </p>
-          </div>
-
-          <!-- Connected Nodes Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {PV_INTEGRA.cloudNodes.map((node, i) => (
-              <div class:list={['border p-3.5', palette.wrap]}>
-                <p class:list={['text-[10px] font-semibold uppercase tracking-[0.12em]', palette.subtle]}>
-                  Nodo {String(i + 1).padStart(2, '0')}
-                </p>
-                <p class:list={['mt-1 text-sm font-bold', palette.heading]}>{node.label}</p>
-                <p class:list={['mt-1 text-xs leading-snug', palette.muted]}>{node.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <PvIntegraDemoShowcase theme={theme === 'light' ? 'light' : 'dark'} idPrefix={`${idPrefix}-pv`} rounded={false} />
       </div>
 
       <!-- Value Props -->
@@ -305,11 +275,11 @@ const palette = {
           Negocios y empresas que operan con PVIntegra
         </p>
         <span class:list={['text-[11px] font-semibold', palette.subtle]}>
-          {PV_INTEGRA_CLIENTS.length} marcas destacadas
+          {PV_INTEGRA_CLIENTS.length} negocios
         </span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
         {PV_INTEGRA_CLIENTS.map((client) => (
           <div
             title={`${client.name} — ${client.sector}`}

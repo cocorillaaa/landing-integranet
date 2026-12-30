@@ -1,7 +1,7 @@
 ---
 import { DEVELOPMENT_PILLARS, AI_PILLARS } from '../../data/integranet';
-import { withBase } from '../../utils/url';
 import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
+import AgentDemoShowcase from '../shared/AgentDemoShowcase.astro';
 ---
 
 <section
@@ -91,46 +91,8 @@ import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
         ))}
       </div>
 
-      <!-- Real AI Agent Implementation Showcase: PortThread AI (dark-mode live UI, Datos demo) -->
-      <div class="mt-6 border border-[#A0C9EE]/20 bg-[#131C2B] p-5 sm:p-6">
-        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="l11-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
-              Implementación real · PortThread AI
-            </p>
-            <h3 class="l11-display mt-1 text-[19px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
-              Agente de IA para planeación y asignación logística en vivo.
-            </h3>
-          </div>
-          <p class="text-[12.5px] text-[#94A3B8]">Datos demo · Modo oscuro nativo</p>
-        </div>
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <figure class="overflow-hidden border border-[#A0C9EE]/22 bg-[#090D14]">
-            <img
-              src={withBase('/assets/software/portthread-dispatch-ui.jpg')}
-              alt="PortThread AI (Dispatch Plan): métricas operativas, asignación de operadores, utilidad proyectada y cola de cargas"
-              loading="eager"
-              decoding="async"
-              class="block h-auto w-full object-cover"
-            />
-            <figcaption class="border-t border-[#A0C9EE]/15 bg-[#0D111A] px-3.5 py-2 text-[12px] text-[#CBD5E1]">
-              Planeación operativa con utilidad bruta, millas en vacío y asignación en tiempo real.
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden border border-[#A0C9EE]/22 bg-[#090D14]">
-            <img
-              src={withBase('/assets/software/portthread-agent-reasoning.jpg')}
-              alt="PortThread AI: explicación de por qué el agente seleccionó al operador con restricciones obligatorias verificadas"
-              loading="eager"
-              decoding="async"
-              class="block h-auto w-full object-cover"
-            />
-            <figcaption class="border-t border-[#A0C9EE]/15 bg-[#0D111A] px-3.5 py-2 text-[12px] text-[#CBD5E1]">
-              Razonamiento auditable: factores evaluados y restricciones obligatorias validadas.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
+      <!-- PortPro-style AI Agent Demonstration (PortThread AI) -->
+      <AgentDemoShowcase variant="section" rounded={false} />
     </div>
 
     <!-- Interactive Software Showcase (TruckControl ERP zoom diagram + PVIntegra cloud architecture) -->

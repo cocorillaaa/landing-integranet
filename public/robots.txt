@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cocorillaaa.github.io/landing-integranet/sitemap.xml
+Sitemap: https://landing-page-integranet.pages.dev/sitemap.xml

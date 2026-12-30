@@ -23,7 +23,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://cocorillaaa.github.io';
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://landing-page-integranet.pages.dev';
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
 

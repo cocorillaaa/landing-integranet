@@ -3,9 +3,10 @@ import { METHODOLOGY_STAGES } from '../../data/integranet';
 
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
+  className?: string;
 }
 
-const { theme = 'dark' } = Astro.props;
+const { theme = 'dark', className = '' } = Astro.props;
 
 const palette = {
   dark: {
@@ -51,7 +52,7 @@ const palette = {
 }[theme];
 ---
 
-<section class:list={['py-12 sm:py-14', palette.section]} aria-label="Cómo trabajamos con cada cliente">
+<section class:list={['py-12 sm:py-14', palette.section, className]} aria-label="Cómo trabajamos con cada cliente">
   <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end mb-8">
       <div class="lg:col-span-7">

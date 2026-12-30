@@ -15,7 +15,7 @@ import FloatingContact from '../components/shared/FloatingContact.astro';
 const fontsHref =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
 
-const bgVars = `--l11-bg-triangles: url('${withBase('/assets/pdf/bg-triangles-dark.jpg')}'); --l11-hero-art: url('${withBase('/assets/photos/hero-abstract-blue.jpg')}');`;
+const bgVars = `--l11-bg-triangles: url('${withBase('/assets/pdf/facet-triangles.svg')}'); --l11-hero-art: url('${withBase('/assets/photos/hero-abstract-blue.jpg')}');`;
 ---
 
 <BaseLayout
@@ -30,7 +30,7 @@ const bgVars = `--l11-bg-triangles: url('${withBase('/assets/pdf/bg-triangles-da
       <Hero />
       <ClientMarquee />
       <SoftwareAI />
-      <MethodologyStrip theme="dark" />
+      <MethodologyStrip theme="dark" className="l11-triangles-band l11-triangles-soft" />
       <Infrastructure />
       <OfficesCerts />
       <ContactFooter />

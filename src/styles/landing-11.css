@@ -46,7 +46,7 @@
   color: var(--l11-ice);
 }
 
-/* Subtle embossed geometric triangle background from the 2026 PDF */
+/* Architectural folded-triangle tile texture adapted from the 2026 PDF */
 .landing-11 .l11-triangles-band {
   position: relative;
   background-color: var(--l11-canvas);
@@ -57,12 +57,18 @@
   position: absolute;
   inset: 0;
   background-image: var(--l11-bg-triangles);
-  background-size: cover;
+  background-size: 164px 164px;
   background-position: right top;
-  background-repeat: no-repeat;
-  opacity: 0.3;
+  background-repeat: repeat;
+  opacity: 0.78;
   pointer-events: none;
   z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .landing-11 .l11-triangles-band::before {
+    background-size: 196px 196px;
+  }
 }
 
 .landing-11 .l11-triangles-band::after {
@@ -71,9 +77,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(13, 17, 26, 0.88) 0%,
-    rgba(13, 17, 26, 0.68) 45%,
-    rgba(13, 17, 26, 0.92) 100%
+    rgba(13, 17, 26, 0.52) 0%,
+    rgba(13, 17, 26, 0.28) 48%,
+    rgba(13, 17, 26, 0.56) 100%
   );
   pointer-events: none;
   z-index: 0;
@@ -84,18 +90,33 @@
   z-index: 1;
 }
 
-/* Slightly denser texture option for Software / Marquee bands */
+/* Marquee / Contact variant: crisp visible tiles framed by gentle horizontal vignette */
 .landing-11 .l11-triangles-subtle::before {
-  opacity: 0.26;
+  opacity: 0.62;
   background-position: center top;
 }
 
 .landing-11 .l11-triangles-subtle::after {
   background: linear-gradient(
     90deg,
-    rgba(13, 17, 26, 0.9) 0%,
-    rgba(13, 17, 26, 0.72) 55%,
-    rgba(13, 17, 26, 0.82) 100%
+    rgba(13, 17, 26, 0.42) 0%,
+    rgba(13, 17, 26, 0.18) 50%,
+    rgba(13, 17, 26, 0.42) 100%
+  );
+}
+
+/* Methodology divider variant: restrained architectural relief behind editorial text */
+.landing-11 .l11-triangles-soft::before {
+  opacity: 0.5;
+  background-position: left top;
+}
+
+.landing-11 .l11-triangles-soft::after {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 17, 26, 0.62) 0%,
+    rgba(13, 17, 26, 0.4) 50%,
+    rgba(13, 17, 26, 0.62) 100%
   );
 }
 
@@ -139,15 +160,15 @@
   z-index: -1;
 }
 
-/* Subtle embossed triangle undertone on hero lower-left */
+/* Subtle folded-triangle undertone across hero behind wireframe art */
 .landing-11 .l11-hero-texture {
   position: absolute;
   inset: 0;
   background-image: var(--l11-bg-triangles);
-  background-size: 920px auto;
+  background-size: 196px 196px;
   background-position: left bottom;
-  background-repeat: no-repeat;
-  opacity: 0.14;
+  background-repeat: repeat;
+  opacity: 0.36;
   pointer-events: none;
   z-index: -3;
 }

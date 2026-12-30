@@ -145,8 +145,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
       'Telefonía IP y comunicaciones unificadas',
     ],
     partners: ['Panduit', 'Cisco', 'UniFi'],
-    image: withBase('/assets/photos/infra-fluke-panduit.jpg'),
-    imageAlt: 'Certificación de rack Panduit y pruebas de desempeño con equipo Fluke Networks',
+    image: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+    imageAlt: 'Rack Panduit con cableado estructurado Cat6 etiquetado y equipo Hikvision instalado por Integranet',
     metric: { value: 'Fluke', label: 'Certificación en cada nodo' },
   },
   {
@@ -164,8 +164,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
       'Automatización industrial y convergencia IT / OT',
     ],
     partners: ['Hikvision', 'Fortinet'],
-    image: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
-    imageAlt: 'Instalación de control de acceso y arco detector Hikvision por personal de Integranet',
+    image: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+    imageAlt: 'Centro de monitoreo CCTV industrial con pantallas de videovigilancia implementado por Integranet',
     metric: { value: 'VASP', label: 'Partner certificado Hikvision' },
   },
   {
@@ -538,34 +538,34 @@ export const OFFICE_GALLERY: OfficePhoto[] = [
 
 export const INFRA_GALLERY = [
   {
-    src: withBase('/assets/photos/infra-fibra-fusion.jpg'),
-    title: 'Fusión de Fibra Óptica',
+    src: withBase('/assets/photos/infra-fibra-charola-hd.jpg'),
+    title: 'Fusión y Empalme de Fibra Óptica',
     tag: 'Fibra Óptica',
   },
   {
-    src: withBase('/assets/photos/infra-fluke-loss.jpg'),
-    title: 'Medición Óptica SimpliFiber Pro',
+    src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
+    title: 'Certificación Fluke Networks Versiv 2',
     tag: 'Certificación',
   },
   {
-    src: withBase('/assets/photos/infra-cableado-azul.jpg'),
-    title: 'Peinado y Etiquetado Panduit',
+    src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
+    title: 'Peinado Cat6 con Velcro Panduit',
     tag: 'Cableado Estructurado',
   },
   {
-    src: withBase('/assets/photos/infra-cctv-domo.jpg'),
-    title: 'Videovigilancia Empresarial',
+    src: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+    title: 'Centro de Monitoreo CCTV Industrial',
     tag: 'CCTV',
   },
   {
-    src: withBase('/assets/photos/infra-nvr-switch.jpg'),
-    title: 'Rack NVR y Switching PoE',
-    tag: 'Seguridad',
+    src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+    title: 'Site Panduit y Grabación Hikvision',
+    tag: 'Seguridad y Red',
   },
   {
-    src: withBase('/assets/photos/infra-cuadrilla-campo.jpg'),
-    title: 'Cuadrilla Certificada en Campo',
-    tag: 'Operación',
+    src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
+    title: 'Enlaces Satelitales e Inalámbricos',
+    tag: 'Conectividad',
   },
 ];
 

@@ -10,8 +10,8 @@ const impactCases = [
     metric: '17 módulos conectados a CONTPAQi Comercial y QuickBooks',
     cta: 'Explorar TruckControl ERP',
     href: '#st-sw-anchor',
-    image: withBase('/assets/photos/infra-rack-team.jpg'),
-    alt: 'Equipo técnico de Integranet implementando servidores y sistemas empresariales',
+    image: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+    alt: 'Rack Panduit con cableado estructurado Cat6 etiquetado y equipo Hikvision instalado por Integranet',
   },
   {
     tag: 'Caso · Infraestructura Certificada',
@@ -19,8 +19,8 @@ const impactCases = [
     metric: 'Personal certificado REPSE STPS y DC3 en Baja California',
     cta: 'Ver capacidades TI',
     href: '#st-capacidades',
-    image: withBase('/assets/photos/infra-fluke-panduit.jpg'),
-    alt: 'Rack Panduit certificado con analizador Fluke Networks',
+    image: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
+    alt: 'Certificación Fluke Networks Versiv 2 aprobada en campo',
   },
   {
     tag: 'Caso · Seguridad Electrónica',
@@ -28,8 +28,8 @@ const impactCases = [
     metric: 'Hikvision VASP Partner & certificación Hik-Central',
     cta: 'Solicitar levantamiento',
     href: '#st-contacto',
-    image: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
-    alt: 'Instalación de control de acceso Hikvision por ingenieros de Integranet',
+    image: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+    alt: 'Centro de monitoreo CCTV industrial con pantallas de videovigilancia implementado por Integranet',
   },
 ];
 
@@ -80,12 +80,12 @@ const kpis = [
 ];
 
 const industryCards = [
-  { title: 'Autotransporte y Logística', sub: 'TruckControl ERP · C-TPAT', img: withBase('/assets/photos/infra-rack-team.jpg') },
-  { title: 'Manufactura e Industria', sub: 'Redes IT/OT Fluke', img: withBase('/assets/photos/infra-fluke-panduit.jpg') },
-  { title: 'Seguridad Perimetral', sub: 'Hikvision VASP & Central', img: withBase('/assets/photos/infra-acceso-hikvision.jpg') },
-  { title: 'Fibra Óptica Troncal', sub: 'Fusión y enlaces críticos', img: withBase('/assets/photos/infra-fibra-fusion.jpg') },
-  { title: 'Retail y Comercios PyME', sub: 'PVIntegra Cloud', img: withBase('/assets/photos/office-exterior.jpg') },
-  { title: 'Gobierno, Salud y Educación', sub: 'Soporte especializado', img: withBase('/assets/photos/team-aniversario.jpg') },
+  { title: 'Autotransporte y Logística', sub: 'TruckControl ERP · C-TPAT', img: withBase('/assets/photos/infra-enlaces-starlink.jpg'), pos: 'object-[78%_35%]' },
+  { title: 'Manufactura e Industria', sub: 'Redes IT/OT Fluke', img: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'), pos: 'object-center' },
+  { title: 'Seguridad Perimetral', sub: 'Hikvision VASP & Central', img: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'), pos: 'object-center' },
+  { title: 'Fibra Óptica Troncal', sub: 'Fusión y enlaces críticos', img: withBase('/assets/photos/infra-fibra-charola-hd.jpg'), pos: 'object-center' },
+  { title: 'Retail y Comercios PyME', sub: 'PVIntegra Cloud', img: withBase('/assets/photos/infra-panduit-opticom-hd.jpg'), pos: 'object-center' },
+  { title: 'Gobierno, Salud y Educación', sub: 'Soporte especializado', img: withBase('/assets/photos/team-aniversario.jpg'), pos: 'object-center' },
 ];
 ---
 
@@ -419,7 +419,7 @@ const industryCards = [
                 alt={card.title}
                 loading="eager"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class={`h-full w-full object-cover ${card.pos} transition-transform duration-500 group-hover:scale-105`}
               />
               <div
                 aria-hidden="true"

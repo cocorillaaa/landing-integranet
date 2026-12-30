@@ -13,6 +13,7 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 - [x] **Ciclo integral de acompañamiento (`MethodologyStrip.astro`)**: *Resolvemos la problemática → Diseñamos la solución → Implementamos con rigor → Seguimiento y consultoría permanente*.
 - [x] **Landing 11 — Corporativo 2026 · Tech & IA**: fondos geométricos oscuros y arte azul wireframe reales del PDF 2026, IA desde el hero y video promocional en el primer pantallazo.
 - [x] **SEO completo y metadatos**: `description`, `keywords`, `canonical`, Open Graph (`1200×630`), Twitter Cards, geo tags de Ensenada, `Schema.org JSON-LD`, `public/robots.txt` y `public/sitemap.xml`.
+- [x] **7 fotografías reales de campo en alta resolución** integradas desde la Galería de Evidencias (Reportics) en ambas propuestas finalistas: rack Panduit + Hikvision, charola de fusión de fibra óptica, certificación Fluke Networks Versiv 2, cableado estructurado Cat6, centro de monitoreo CCTV industrial, enlaces satelitales e inalámbricos y panel Panduit Opticom.
 - [x] Espacio/reproductor listo para el **video promocional** (`src/components/shared/PromoVideoSlot.astro`, controlado desde `PROMO_VIDEO.src` en `src/data/integranet.ts`).
 
 ---
@@ -32,9 +33,9 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 - [ ] Confirmar si falta algún servicio adicional o certificación reciente no incluida en el PDF 2026.
 
 ## 4. Fotografía y Activos Visuales
-- [ ] **Fotografías reales de interiores de oficina** (recepción, áreas de ingeniería, sala de juntas, área de Desarrollo) para reemplazar `public/assets/placeholders/office-interior-collab.jpg`.
+- [x] **Fotografías reales de campo en alta resolución** (fibra óptica, racks Panduit, certificación Fluke Networks Versiv 2, cableado Cat6, centro de monitoreo CCTV y enlaces inalámbricos) integradas desde la Galería de Evidencias (Reportics) en `Landing Piloto` y `Landing Softtek`.
+- [ ] **Fotografías reales de interiores de oficina de Integranet Ensenada** (recepción, áreas de ingeniería, sala de juntas, área de Desarrollo) para reemplazar `public/assets/placeholders/office-interior-collab.jpg` — la galería de Reportics solo contiene evidencias de campo en sitio de clientes, no fotos internas de las oficinas de Integranet.
 - [ ] Fotografía actualizada de la **fachada exterior** en alta resolución (la actual del PDF es `640×385`).
-- [ ] Fotografías adicionales en alta resolución de proyectos de fibra óptica, racks, CCTV y automatización.
 
 ## 5. Contacto, Legal y SEO de Producción
 - [ ] **Confirmar Código Postal oficial**: el Perfil Corporativo 2026 indica C.P. **`22887`** y el PDF de PVIntegra 2025 indica C.P. **`22880`** (`Isla Santa Catalina #198, Fracc. Nueva Ensenada`).

@@ -650,26 +650,3 @@ export const FAQS: FaqItem[] = [
       'Sí. Contamos con esquemas de soporte técnico especializado, mantenimiento preventivo de redes/equipos y consultoría TI para asegurar la continuidad operativa de tu negocio.',
   },
 ];
-
-export const LANDING_VARIANTS = [
-  {
-    num: 11,
-    slug: withBase('/landing-piloto'),
-    name: 'Landing Piloto · Corporativo 2026',
-    subtitle: 'Fondos PDF 2026 · Plus Jakarta + IBM Plex',
-    motionLabel: 'Palabras enmascaradas en diagonal + transiciones limpias',
-    description:
-      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, pilares limpios de Software e IA, video promocional y ERP desde el primer pantallazo.',
-    swatches: ['#0D111A', '#131C2B', '#4E6981', '#A0C9EE'],
-  },
-  {
-    num: 12,
-    slug: withBase('/landing-softtek'),
-    name: 'Arquitectura Softtek · Corporativo 2026',
-    subtitle: 'Estructura Softtek + Identidad PDF 2026 · Plus Jakarta + Inter',
-    motionLabel: 'Hero asimétrico + Casos en píldora + Ecuación SVG animada',
-    description:
-      'Rediseño ejecutivo de alto impacto inspirado en Softtek: píldora flotante, hero carrusel escultórico, casos reales en máscara píldora, KPIs animados, tarjetas de industrias con cintas 3D azules, ecuación SVG de doble anillo y footer redondeado.',
-    swatches: ['#0D111A', '#003463', '#4E6981', '#ECEFF6'],
-  },
-];

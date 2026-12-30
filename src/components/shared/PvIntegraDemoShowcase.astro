@@ -10,7 +10,7 @@ const { idPrefix = 'pv-demo', rounded = false } = Astro.props;
 const rBox = rounded ? 'rounded-2xl' : 'rounded-none';
 const rCard = rounded ? 'rounded-2xl' : 'rounded-none';
 const rInner = rounded ? 'rounded-xl' : 'rounded-none';
-const rPill = rounded ? 'rounded-full' : 'rounded-none';
+const rPill = rounded ? 'rounded-lg' : 'rounded-none';
 
 const branches = [
   { name: 'Matriz Centro', pct: '85.5%', w: 86 },
@@ -23,24 +23,24 @@ const branches = [
 <div
   data-pv-demo-root={idPrefix}
   class:list={[
-    'overflow-hidden border border-[#A0C9EE]/20 bg-[#070E1A] text-[#F8FAFC]',
+    'overflow-hidden border border-white/10 bg-[#0A101B] text-[#F8FAFC]',
     rBox,
   ]}
 >
   <!-- Top Bar + Interactive View Switcher -->
-  <div class="flex flex-col gap-2.5 border-b border-white/10 bg-[#090D14] px-4 py-3.5 sm:px-5">
+  <div class="flex flex-col gap-2.5 border-b border-white/10 bg-[#0D1422] px-4 py-3.5 sm:px-5">
     <div class="flex items-center justify-between gap-2">
-      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+      <span class="text-[12px] font-medium text-[#A0C9EE]">
         PVIntegra Cloud · Demo interactiva
       </span>
-      <span class="hidden text-[10.5px] text-[#64748B] sm:inline">Datos ilustrativos</span>
+      <span class="hidden text-[11px] text-[#8A9BB0] sm:inline">Datos ilustrativos</span>
     </div>
 
     <div role="tablist" aria-label="Vistas de demostración PVIntegra" class="flex flex-wrap gap-1.5">
       {[
-        { key: 'ventas', label: 'Resumen Financiero' },
-        { key: 'pos', label: 'Punto de Venta' },
-        { key: 'finanzas', label: 'Cobranza y Pagos' },
+        { key: 'ventas', label: 'Resumen financiero' },
+        { key: 'pos', label: 'Punto de venta' },
+        { key: 'finanzas', label: 'Cobranza y pagos' },
       ].map((tab, idx) => (
         <button
           type="button"
@@ -48,11 +48,11 @@ const branches = [
           aria-selected={idx === 0 ? 'true' : 'false'}
           data-pv-tab={tab.key}
           class:list={[
-            'cursor-pointer whitespace-nowrap border px-3 py-1 text-[11px] font-semibold transition-colors',
+            'cursor-pointer whitespace-nowrap border px-3 py-1.5 text-[11.5px] font-medium transition-[border-color,background-color,color] duration-200',
             rPill,
             idx === 0
-              ? 'border-[#3B82F6] bg-[#0B1D3A] text-white'
-              : 'border-white/12 bg-transparent text-[#94A3B8] hover:border-[#A0C9EE]/45 hover:text-white',
+              ? 'border-[#A0C9EE]/60 bg-[#162238] text-[#F8FAFC]'
+              : 'border-white/10 bg-transparent text-[#8A9BB0] hover:border-[#A0C9EE]/30 hover:text-[#CBD5E1]',
           ]}
         >
           {tab.label}
@@ -61,34 +61,34 @@ const branches = [
     </div>
   </div>
 
-  <!-- View 1: Resumen Financiero (Overlapping Floating Popover Stack) -->
+  <!-- View 1: Resumen financiero (Matte overlapping popover stack) -->
   <div data-pv-panel="ventas" class="px-4 py-6 sm:px-6 sm:py-8">
     <div class="relative mx-auto max-w-[540px] py-2 sm:py-4">
       <!-- Master Card fading smoothly at bottom -->
       <div
         class:list={[
-          'relative mx-auto w-full sm:w-[82%] overflow-hidden border border-[#2563EB]/65 bg-[#0F1B2E] p-5 pb-28 sm:pb-36 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.82)]',
+          'relative mx-auto w-full overflow-hidden border border-white/14 bg-[#111B2D] p-5 pb-28 sm:w-[82%] sm:pb-36',
           rCard,
         ]}
       >
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-[15.5px] font-bold tracking-[-0.015em] text-white">PVIntegra</p>
-            <p class="mt-0.5 text-[11px] text-[#94A3B8]">Consolidado Mensual · Multi-sucursal</p>
+            <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#F8FAFC]">PVIntegra</p>
+            <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Consolidado mensual · Multi-sucursal</p>
           </div>
-          <span class="text-[10.5px] font-semibold text-[#A0C9EE]">Dic 2026</span>
+          <span class="text-[11px] font-medium text-[#A0C9EE]">Dic 2026</span>
         </div>
 
-        <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#64748B]">Sucursales</p>
-        <div class="mt-2.5 space-y-2.5 opacity-80">
+        <p class="mt-4 text-[11px] font-medium text-[#8A9BB0]">Sucursales</p>
+        <div class="mt-2.5 space-y-2.5">
           {branches.map((b) => (
             <div>
               <div class="flex justify-between text-[11px] text-[#CBD5E1]">
                 <span>{b.name}</span>
-                <span class="tabular-nums text-[#94A3B8]">{b.pct}</span>
+                <span class="tabular-nums text-[#8A9BB0]">{b.pct}</span>
               </div>
-              <div class="mt-1 h-1.5 w-full bg-[#16243B]">
-                <div class="h-full bg-[#3B82F6]/70" style={`width: ${b.w}%`}></div>
+              <div class="mt-1 h-1.5 w-full bg-[#1B2A42]">
+                <div class="h-full bg-[#4E6981]" style={`width: ${b.w}%`}></div>
               </div>
             </div>
           ))}
@@ -96,58 +96,58 @@ const branches = [
 
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070E1A] via-[#070E1A]/85 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A101B] via-[#0A101B]/85 to-transparent"
         ></div>
       </div>
 
-      <!-- Top-right Overlapping Popover -->
+      <!-- Top-right overlapping popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:-right-1 sm:top-[76px] sm:mt-0 sm:w-[66%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:-right-1 sm:top-[76px] sm:mt-0 sm:w-[66%]',
           rInner,
         ]}
       >
         <div class="space-y-2 text-[12px]">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[#CBD5E1]">Ventas Tarjeta (51.8%)</span>
-            <span class="font-semibold tabular-nums text-white">$2,187,825</span>
+            <span class="text-[#CBD5E1]">Ventas tarjeta (51.8%)</span>
+            <span class="font-medium tabular-nums text-[#F8FAFC]">$2,187,825</span>
           </div>
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[#CBD5E1]">Ventas Efectivo (47.1%)</span>
-            <span class="font-semibold tabular-nums text-white">$1,988,875</span>
+            <span class="text-[#CBD5E1]">Ventas efectivo (47.1%)</span>
+            <span class="font-medium tabular-nums text-[#F8FAFC]">$1,988,875</span>
           </div>
         </div>
-        <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/12 pt-2.5 text-[12.5px]">
-          <span class="font-bold text-white">Total Ventas</span>
-          <span class="font-bold tabular-nums text-[#34D399]">+$4,226,494</span>
+        <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5 text-[12.5px]">
+          <span class="font-semibold text-[#F8FAFC]">Total ventas</span>
+          <span class="font-semibold tabular-nums text-[#74B99B]">+$4,226,494</span>
         </div>
       </div>
 
-      <!-- Bottom-left Overlapping Popover -->
+      <!-- Bottom-left overlapping popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
           rInner,
         ]}
       >
-        <p class="text-[12px] font-semibold text-white">Resumen y Utilidad</p>
+        <p class="text-[12px] font-semibold text-[#F8FAFC]">Resumen y utilidad</p>
         <div class="mt-2.5 space-y-1.5 text-[11.5px]">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[#94A3B8]">Tickets cerrados</span>
-            <span class="font-semibold tabular-nums text-[#E2E8F0]">21,080</span>
+            <span class="text-[#8A9BB0]">Tickets cerrados</span>
+            <span class="font-medium tabular-nums text-[#CBD5E1]">21,080</span>
           </div>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[#94A3B8]">Ticket promedio</span>
-            <span class="font-semibold tabular-nums text-[#E2E8F0]">$200.50</span>
+            <span class="text-[#8A9BB0]">Ticket promedio</span>
+            <span class="font-medium tabular-nums text-[#CBD5E1]">$200.50</span>
           </div>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[#94A3B8]">Utilidad Bruta</span>
-            <span class="font-semibold tabular-nums text-[#34D399]">+$551,741</span>
+            <span class="text-[#8A9BB0]">Utilidad bruta</span>
+            <span class="font-medium tabular-nums text-[#74B99B]">+$551,741</span>
           </div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-white/12 pt-2 text-[12px]">
-          <span class="font-semibold text-white">Margen Bruto</span>
-          <span class:list={['bg-[#10B981]/20 px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-[#34D399]', rPill]}>
+        <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-white/10 pt-2 text-[12px]">
+          <span class="font-medium text-[#F8FAFC]">Margen bruto</span>
+          <span class:list={['bg-[#74B99B]/15 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#74B99B]', rPill]}>
             13.9%
           </span>
         </div>
@@ -155,26 +155,26 @@ const branches = [
     </div>
   </div>
 
-  <!-- View 2: Punto de Venta (Overlapping Floating Popover Stack) -->
+  <!-- View 2: Punto de venta -->
   <div data-pv-panel="pos" hidden class="px-4 py-6 sm:px-6 sm:py-8">
     <div class="relative mx-auto max-w-[540px] py-2 sm:py-4">
       <div
         class:list={[
-          'relative mx-auto w-full sm:w-[82%] overflow-hidden border border-[#2563EB]/65 bg-[#0F1B2E] p-5 pb-28 sm:pb-36 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.82)]',
+          'relative mx-auto w-full overflow-hidden border border-white/14 bg-[#111B2D] p-5 pb-28 sm:w-[82%] sm:pb-36',
           rCard,
         ]}
       >
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-[15.5px] font-bold tracking-[-0.015em] text-white">POS Táctil</p>
-            <p class="mt-0.5 text-[11px] text-[#94A3B8]">Mostrador · Catálogo rápido</p>
+            <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#F8FAFC]">POS táctil</p>
+            <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Mostrador · Catálogo rápido</p>
           </div>
-          <span class="text-[10.5px] font-semibold text-[#A0C9EE]">Caja 01</span>
+          <span class="text-[11px] font-medium text-[#A0C9EE]">Caja 01</span>
         </div>
 
-        <div class="mt-4 grid grid-cols-2 gap-2 opacity-65">
+        <div class="mt-4 grid grid-cols-2 gap-2">
           {['Refacciones', 'Servicios', 'Aceites', 'Filtros'].map((cat) => (
-            <div class:list={['border border-white/10 bg-[#142238] px-3 py-3 text-[11.5px] font-semibold text-[#CBD5E1]', rInner]}>
+            <div class:list={['border border-white/8 bg-[#1B2A42] px-3 py-3 text-[11.5px] font-medium text-[#CBD5E1]', rInner]}>
               {cat}
             </div>
           ))}
@@ -182,42 +182,42 @@ const branches = [
 
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070E1A] via-[#070E1A]/85 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A101B] via-[#0A101B]/85 to-transparent"
         ></div>
       </div>
 
-      <!-- Top-right Overlapping Ticket Popover -->
+      <!-- Top-right overlapping ticket popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:-right-1 sm:top-[68px] sm:mt-0 sm:w-[66%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:-right-1 sm:top-[68px] sm:mt-0 sm:w-[66%]',
           rInner,
         ]}
       >
-        <p class="text-[12px] font-bold text-white">Orden #1048 · Mostrador</p>
+        <p class="text-[12px] font-semibold text-[#F8FAFC]">Orden #1048 · Mostrador</p>
         <div class="mt-2.5 space-y-1.5 text-[11.5px]">
-          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Aceite 5W-30</span><span class="tabular-nums text-white">$650</span></div>
-          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Filtro aceite</span><span class="tabular-nums text-white">$210</span></div>
-          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Afinación</span><span class="tabular-nums text-white">$390</span></div>
+          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Aceite 5W-30</span><span class="tabular-nums text-[#F8FAFC]">$650</span></div>
+          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Filtro aceite</span><span class="tabular-nums text-[#F8FAFC]">$210</span></div>
+          <div class="flex justify-between gap-2 text-[#CBD5E1]"><span>Afinación</span><span class="tabular-nums text-[#F8FAFC]">$390</span></div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between border-t border-white/12 pt-2 text-[12.5px]">
-          <span class="font-bold text-white">Total</span>
-          <span class="font-bold tabular-nums text-[#34D399]">+$1,450.00</span>
+        <div class="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2 text-[12.5px]">
+          <span class="font-semibold text-[#F8FAFC]">Total</span>
+          <span class="font-semibold tabular-nums text-[#74B99B]">+$1,450.00</span>
         </div>
       </div>
 
-      <!-- Bottom-left Overlapping Instant Close Popover -->
+      <!-- Bottom-left overlapping instant close popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
           rInner,
         ]}
       >
-        <p class="text-[12px] font-semibold text-white">Cierre instantáneo</p>
-        <ul class="mt-2.5 space-y-1.5 text-[11.5px] text-[#E2E8F0]">
+        <p class="text-[12px] font-semibold text-[#F8FAFC]">Cierre instantáneo</p>
+        <ul class="mt-2.5 space-y-1.5 text-[11.5px] text-[#CBD5E1]">
           {['Autofactura desde ticket', 'Inventario descontado', 'Corte digital en vivo'].map((line) => (
             <li class="flex items-center justify-between gap-2">
               <span>{line}</span>
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="2.4" class="shrink-0" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#74B99B" stroke-width="1.8" class="shrink-0" aria-hidden="true">
                 <path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </li>
@@ -227,64 +227,64 @@ const branches = [
     </div>
   </div>
 
-  <!-- View 3: Cobranza y Pagos (Overlapping Floating Popover Stack) -->
+  <!-- View 3: Cobranza y pagos -->
   <div data-pv-panel="finanzas" hidden class="px-4 py-6 sm:px-6 sm:py-8">
     <div class="relative mx-auto max-w-[540px] py-2 sm:py-4">
       <div
         class:list={[
-          'relative mx-auto w-full sm:w-[82%] overflow-hidden border border-[#2563EB]/65 bg-[#0F1B2E] p-5 pb-28 sm:pb-36 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.82)]',
+          'relative mx-auto w-full overflow-hidden border border-white/14 bg-[#111B2D] p-5 pb-28 sm:w-[82%] sm:pb-36',
           rCard,
         ]}
       >
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-[15.5px] font-bold tracking-[-0.015em] text-white">Cartera y Proveedores</p>
-            <p class="mt-0.5 text-[11px] text-[#94A3B8]">Dic 2026 · Tendencia 6 meses</p>
+            <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#F8FAFC]">Cartera y proveedores</p>
+            <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Dic 2026 · Tendencia 6 meses</p>
           </div>
         </div>
 
-        <svg viewBox="0 0 280 90" class="mt-5 h-[96px] w-full opacity-75" aria-label="Tendencia descendente de saldo pendiente">
-          <polygon points="10,24 62,16 116,32 170,46 222,62 270,68 270,86 10,86" fill="#3B82F6" fill-opacity="0.16" />
-          <polyline points="10,24 62,16 116,32 170,46 222,62 270,68" fill="none" stroke="#A0C9EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="270" cy="68" r="3.5" fill="#34D399" />
+        <svg viewBox="0 0 280 90" class="mt-5 h-[96px] w-full" aria-label="Tendencia descendente de saldo pendiente">
+          <polygon points="10,24 62,16 116,32 170,46 222,62 270,68 270,86 10,86" fill="#4E6981" fill-opacity="0.2" />
+          <polyline points="10,24 62,16 116,32 170,46 222,62 270,68" fill="none" stroke="#A0C9EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="270" cy="68" r="3" fill="#74B99B" />
         </svg>
 
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070E1A] via-[#070E1A]/85 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A101B] via-[#0A101B]/85 to-transparent"
         ></div>
       </div>
 
-      <!-- Top-right Overlapping AR Popover -->
+      <!-- Top-right overlapping AR popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:-right-1 sm:top-[68px] sm:mt-0 sm:w-[66%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:-right-1 sm:top-[68px] sm:mt-0 sm:w-[66%]',
           rInner,
         ]}
       >
-        <p class="text-[12px] font-bold text-white">Cuentas por Cobrar</p>
+        <p class="text-[12px] font-semibold text-[#F8FAFC]">Cuentas por cobrar</p>
         <div class="mt-2.5 space-y-1.5 text-[11.5px]">
-          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Al corriente</span><span class="font-semibold tabular-nums text-[#34D399]">+$15,377</span></div>
-          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Vencido 1–30 d</span><span class="font-semibold tabular-nums text-[#FCD34D]">$242,606</span></div>
-          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Crítico &gt;30 d</span><span class="font-semibold tabular-nums text-[#F87171]">-$17,100</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Al corriente</span><span class="font-medium tabular-nums text-[#74B99B]">+$15,377</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Vencido 1–30 d</span><span class="font-medium tabular-nums text-[#D6B472]">$242,606</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#CBD5E1]">Crítico &gt;30 d</span><span class="font-medium tabular-nums text-[#D98B82]">-$17,100</span></div>
         </div>
       </div>
 
-      <!-- Bottom-left Overlapping AP Popover -->
+      <!-- Bottom-left overlapping AP popover -->
       <div
         class:list={[
-          'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
+          'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
           rInner,
         ]}
       >
-        <p class="text-[12px] font-semibold text-white">Cuentas por Pagar</p>
+        <p class="text-[12px] font-semibold text-[#F8FAFC]">Cuentas por pagar</p>
         <div class="mt-2.5 space-y-1.5 text-[11.5px]">
-          <div class="flex justify-between gap-2"><span class="text-[#94A3B8]">Pagado en el mes</span><span class="font-semibold tabular-nums text-white">$4,741,203</span></div>
-          <div class="flex justify-between gap-2"><span class="text-[#94A3B8]">Facturas liquidadas</span><span class="font-semibold tabular-nums text-white">1,490</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#8A9BB0]">Pagado en el mes</span><span class="font-medium tabular-nums text-[#F8FAFC]">$4,741,203</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[#8A9BB0]">Facturas liquidadas</span><span class="font-medium tabular-nums text-[#F8FAFC]">1,490</span></div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-white/12 pt-2 text-[12px]">
-          <span class="font-semibold text-white">Tendencia</span>
-          <span class:list={['bg-[#10B981]/20 px-2 py-0.5 text-[10.5px] font-bold text-[#34D399]', rPill]}>
+        <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-white/10 pt-2 text-[12px]">
+          <span class="font-medium text-[#F8FAFC]">Tendencia</span>
+          <span class:list={['bg-[#74B99B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#74B99B]', rPill]}>
             ↓ 6 meses
           </span>
         </div>
@@ -297,19 +297,17 @@ const branches = [
   document.querySelectorAll<HTMLElement>('[data-pv-demo-root]').forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pv-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-pv-panel]'));
-    const isRounded = tabs[0]?.classList.contains('rounded-full');
 
     const activate = (key: string) => {
       tabs.forEach((btn) => {
         const active = btn.dataset.pvTab === key;
         btn.setAttribute('aria-selected', String(active));
-        btn.classList.toggle('border-[#3B82F6]', active);
-        btn.classList.toggle('bg-[#0B1D3A]', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border-white/12', !active);
+        btn.classList.toggle('border-[#A0C9EE]/60', active);
+        btn.classList.toggle('bg-[#162238]', active);
+        btn.classList.toggle('text-[#F8FAFC]', active);
+        btn.classList.toggle('border-white/10', !active);
         btn.classList.toggle('bg-transparent', !active);
-        btn.classList.toggle('text-[#94A3B8]', !active);
-        if (isRounded) btn.classList.add('rounded-full');
+        btn.classList.toggle('text-[#8A9BB0]', !active);
       });
       panels.forEach((panel) => {
         panel.hidden = panel.dataset.pvPanel !== key;

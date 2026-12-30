@@ -5,131 +5,122 @@ interface Props {
 }
 
 const { variant = 'section', rounded = true } = Astro.props;
-const rShell = rounded ? 'rounded-[24px]' : 'rounded-none';
+const rShell = rounded ? 'rounded-[20px]' : 'rounded-none';
 const rCard = rounded ? 'rounded-2xl' : 'rounded-none';
 const rInner = rounded ? 'rounded-xl' : 'rounded-none';
-const rPill = rounded ? 'rounded-full' : 'rounded-none';
-const rDot = rounded ? 'rounded-full' : 'rounded-none';
+const rPill = rounded ? 'rounded-lg' : 'rounded-none';
 
 const stages = [
-  { key: 'recepcion', label: 'Recepción' },
-  { key: 'despacho', label: 'Despacho' },
-  { key: 'validacion', label: 'Validación' },
-  { key: 'cierre', label: 'Cierre' },
+  { key: 'recepcion', num: '01', label: 'Recepción' },
+  { key: 'despacho', num: '02', label: 'Despacho' },
+  { key: 'validacion', num: '03', label: 'Validación' },
+  { key: 'cierre', num: '04', label: 'Cierre' },
 ];
 ---
 
 {variant === 'hero' ? (
   <div
-    class="relative mx-auto w-full max-w-[490px] py-4 sm:py-6"
-    aria-label="Demostración estilizada de despacho y margen operativo"
+    class="relative mx-auto w-full max-w-[492px] py-4 sm:py-6"
+    aria-label="Demostración de despacho y margen operativo"
   >
-    <!-- Tall Master Card with smooth bottom fade (PortPro Image 2 pattern) -->
+    <!-- Tall matte master card with smooth bottom fade -->
     <div
       class:list={[
-        'relative mx-auto w-full sm:w-[82%] overflow-hidden border border-[#2563EB]/65 bg-[#0F1B2E] p-5 pb-28 sm:pb-36 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.8)]',
+        'relative mx-auto w-full overflow-hidden border border-white/14 bg-[#111B2D] p-5 pb-28 sm:w-[84%] sm:pb-36',
         rCard,
       ]}
     >
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-[16px] font-bold tracking-[-0.015em] text-white">TRIP-NJ-10411</p>
-          <p class="mt-0.5 text-[11.5px] text-[#94A3B8]">
-            Operador M. Rivera
-            <span class:list={['ml-1.5 border border-white/15 bg-white/5 px-1.5 py-0.5 text-[10px] text-[#CBD5E1]', rPill]}>
-              40' HC
-            </span>
+          <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#F8FAFC]">TRIP-NJ-10411</p>
+          <p class="mt-0.5 text-[11.5px] text-[#8A9BB0]">
+            Operador M. Rivera · 40' HC
           </p>
         </div>
         <div class="text-right text-[11px]">
-          <p class="font-semibold text-[#34D399]">Asignada</p>
-          <p class="text-[#64748B]">Hoy · 14:30</p>
+          <p class="font-medium text-[#74B99B]">Asignada</p>
+          <p class="tabular-nums text-[#8A9BB0]">Hoy 14:30</p>
         </div>
       </div>
 
-      <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#64748B]">Ruta</p>
+      <p class="mt-5 text-[11px] font-medium text-[#8A9BB0]">Ruta programada</p>
 
-      <div class="mt-2.5 space-y-3 text-[11.5px]">
-        <div class="flex items-start gap-2.5">
-          <span class:list={['mt-1 h-2 w-2 shrink-0 bg-[#3B82F6]', rDot]} aria-hidden="true"></span>
+      <div class="mt-2.5 space-y-3 text-[12px]">
+        <div class="flex items-start gap-2.5 border-l border-[#A0C9EE]/30 pl-3">
           <div class="min-w-0 flex-1">
-            <span class="bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">Terminal</span>
-            <p class="mt-1 font-medium text-[#E2E8F0]">Port Liberty — Terminal</p>
-            <p class="text-[10.5px] text-[#64748B]">Enganche programado</p>
+            <p class="font-medium text-[#F8FAFC]">Port Liberty — Terminal</p>
+            <p class="text-[11px] text-[#8A9BB0]">Enganche · 14:30 h</p>
           </div>
         </div>
-        <div class="flex items-start gap-2.5">
-          <span class:list={['mt-1 h-2 w-2 shrink-0 bg-[#A0C9EE]', rDot]} aria-hidden="true"></span>
+        <div class="flex items-start gap-2.5 border-l border-white/15 pl-3">
           <div class="min-w-0 flex-1">
-            <span class="bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">Entrega</span>
-            <p class="mt-1 font-medium text-[#E2E8F0]">Vanguard DC — Entrega</p>
-            <p class="text-[10.5px] tabular-nums text-[#64748B]">4.9 mi en vacío</p>
+            <p class="font-medium text-[#CBD5E1]">Vanguard DC — Entrega</p>
+            <p class="text-[11px] tabular-nums text-[#8A9BB0]">4.9 mi en vacío</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-white/10 pl-3">
+          <div class="min-w-0 flex-1">
+            <p class="font-medium text-[#8A9BB0]">Chasis PTCH120103</p>
+            <p class="text-[11px] tabular-nums text-[#8A9BB0]">Ventana 14:30–16:00</p>
           </div>
         </div>
       </div>
 
-      <!-- Quiet bottom skeleton rows -->
-      <div class="mt-5 space-y-2 opacity-30" aria-hidden="true">
-        <div class="h-3 w-3/4 bg-[#334155]"></div>
-        <div class="h-3 w-1/2 bg-[#334155]"></div>
-      </div>
-
-      <!-- Bottom fade into hero background -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090D14] via-[#090D14]/82 to-transparent"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090D14] via-[#090D14]/85 to-transparent"
       ></div>
     </div>
 
-    <!-- Top-right Overlapping Financial Popover -->
+    <!-- Top-right matte financial popover -->
     <div
       class:list={[
-        'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:-right-2 sm:top-[78px] sm:mt-0 sm:w-[66%]',
+        'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:-right-2 sm:top-[74px] sm:mt-0 sm:w-[66%]',
         rInner,
       ]}
     >
-      <div class="space-y-2 text-[12.5px]">
+      <div class="space-y-2 text-[12px]">
         <div class="flex items-center justify-between gap-3">
           <span class="text-[#CBD5E1]">Flete base</span>
-          <span class="font-semibold tabular-nums text-white">$1,950.00</span>
+          <span class="font-medium tabular-nums text-[#F8FAFC]">$1,950.00</span>
         </div>
         <div class="flex items-center justify-between gap-3">
           <span class="text-[#CBD5E1]">Maniobras y extras</span>
-          <span class="font-semibold tabular-nums text-white">$600.00</span>
+          <span class="font-medium tabular-nums text-[#F8FAFC]">$600.00</span>
         </div>
       </div>
-      <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/12 pt-2.5 text-[13px]">
-        <span class="font-bold text-white">Total Ingresos</span>
-        <span class="font-bold tabular-nums text-[#34D399]">+$2,550.00</span>
+      <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5 text-[12.5px]">
+        <span class="font-semibold text-[#F8FAFC]">Total ingresos</span>
+        <span class="font-semibold tabular-nums text-[#74B99B]">+$2,550.00</span>
       </div>
     </div>
 
-    <!-- Bottom-left Overlapping Margin Popover -->
+    <!-- Bottom-left matte margin popover -->
     <div
       class:list={[
-        'relative z-20 mt-3 border-[1.5px] border-[#3B82F6]/85 bg-[#0C1628] p-4 shadow-[0_24px_48px_-10px_rgba(0,0,0,0.88)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
+        'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
         rInner,
       ]}
     >
-      <p class="text-[12px] font-semibold text-white">Resumen y Utilidad</p>
+      <p class="text-[12px] font-semibold text-[#F8FAFC]">Resumen y utilidad</p>
       <div class="mt-2.5 space-y-1.5 text-[11.5px]">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[#94A3B8]">Pago operador</span>
-          <span class="font-semibold tabular-nums text-[#F87171]">-$940.00</span>
+          <span class="text-[#8A9BB0]">Pago operador</span>
+          <span class="font-medium tabular-nums text-[#D98B82]">-$940.00</span>
         </div>
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[#94A3B8]">Millas en vacío</span>
-          <span class="font-semibold tabular-nums text-[#E2E8F0]">4.9 mi</span>
+          <span class="text-[#8A9BB0]">Millas en vacío</span>
+          <span class="font-medium tabular-nums text-[#CBD5E1]">4.9 mi</span>
         </div>
       </div>
-      <div class="mt-2.5 space-y-1.5 border-t border-white/12 pt-2.5 text-[12px]">
+      <div class="mt-2.5 space-y-1.5 border-t border-white/10 pt-2.5 text-[12px]">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-semibold text-white">Utilidad Neta</span>
-          <span class="font-bold tabular-nums text-[#34D399]">+$1,610.00</span>
+          <span class="font-medium text-[#F8FAFC]">Utilidad neta</span>
+          <span class="font-semibold tabular-nums text-[#74B99B]">+$1,610.00</span>
         </div>
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[#94A3B8]">Margen</span>
-          <span class:list={['bg-[#10B981]/20 px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-[#34D399]', rPill]}>
+          <span class="text-[#8A9BB0]">Margen</span>
+          <span class:list={['bg-[#74B99B]/15 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#74B99B]', rPill]}>
             63.1%
           </span>
         </div>
@@ -138,177 +129,207 @@ const stages = [
   </div>
 ) : (
   <div
-    data-agent-workflow
-    class:list={['mt-8 overflow-hidden border border-[#A0C9EE]/18 bg-[#070E1A] px-4 py-8 sm:px-7 sm:py-10', rShell]}
-    aria-label="Flujo automatizado de 4 etapas con agentes de IA"
+    data-agent-workflow-pin
+    class="mt-8"
   >
-    <!-- Centered Header (PortPro Image 1) -->
-    <div class="mx-auto max-w-2xl text-center">
-      <div class="flex items-center justify-center gap-4">
-        <span class="hidden h-px w-20 bg-gradient-to-r from-transparent to-[#A0C9EE]/45 sm:block" aria-hidden="true"></span>
-        <h4 class="text-[clamp(1.25rem,2.2vw,1.6rem)] font-bold tracking-[-0.02em] text-white">
-          Automatiza todo tu flujo operativo.
-        </h4>
-        <span class="hidden h-px w-20 bg-gradient-to-l from-transparent to-[#A0C9EE]/45 sm:block" aria-hidden="true"></span>
-      </div>
-      <p class="mt-1 text-[14.5px] font-semibold text-[#A0C9EE]">
-        De la recepción del correo al cierre en ERP.
-      </p>
-    </div>
-
-    <!-- 4-Stage Spotlight Workflow Strip -->
-    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Stage 0: Recepción -->
-      <div
-        data-wf-card="0"
-        data-wf-active="false"
-        role="button"
-        tabindex="0"
-        class="wf-card flex flex-col cursor-pointer select-none transition-all duration-300"
-      >
-        <div class:list={['wf-bubble mb-3.5 border border-white/12 bg-[#060A10] p-3.5 text-[11.5px] leading-[1.45] text-[#F1F5F9]', rInner]}>
-          Creé 18 órdenes automáticamente desde los correos y PDFs recibidos hace 15 segundos.
+    <div
+      data-agent-workflow
+      class:list={['border border-white/10 bg-[#0A101B] px-4 py-7 sm:px-7 sm:py-9', rShell]}
+      aria-label="Flujo automatizado de 4 etapas recorrido con scroll"
+    >
+      <!-- Header -->
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h4 class="text-[clamp(1.25rem,2.2vw,1.65rem)] font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+            Automatiza todo tu flujo operativo
+          </h4>
+          <p class="mt-1 text-[14px] text-[#A0C9EE]">
+            De la recepción del correo al cierre en ERP
+          </p>
         </div>
-        <div class:list={['wf-panel relative flex flex-1 flex-col justify-between overflow-hidden border border-[#A0C9EE]/18 bg-[#0C1526] p-3.5', rCard]}>
-          <div class:list={['border border-white/10 bg-[#101C31] p-3', rInner]}>
-            <p class="text-[11px] font-semibold text-white">Adjunto pedimento y packing list</p>
-            <p class="mt-1 text-[10px] text-[#64748B]">Correo entrante · 3 adjuntos</p>
-            <div class="mt-2.5 space-y-1.5 opacity-45" aria-hidden="true">
-              <div class="h-2 w-full bg-[#334155]"></div>
-              <div class="h-2 w-4/5 bg-[#334155]"></div>
+        <p class="hidden text-[12px] text-[#A8B9CC] lg:block">
+          Desplaza para recorrer el flujo
+        </p>
+      </div>
+
+      <!-- Horizontal Scroll-Scrubbed Viewport (desktop/tablet) / Vertical Stack (mobile) -->
+      <div
+        data-wf-viewport
+        class="relative mt-7 overflow-hidden py-2"
+      >
+        <!-- Left & right matte edge fade masks (desktop/tablet only) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-6 bg-gradient-to-r from-[#0A101B] to-transparent md:block lg:w-10"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-6 bg-gradient-to-l from-[#0A101B] to-transparent md:block lg:w-10"
+        ></div>
+
+        <!-- Track -->
+        <div
+          data-wf-track
+          class="grid grid-cols-1 gap-4 md:flex md:w-max md:flex-nowrap md:items-stretch md:gap-6 md:will-change-transform"
+        >
+        <!-- Stage 0: Recepción -->
+        <div
+          data-wf-card="0"
+          data-wf-active="true"
+          role="button"
+          tabindex="0"
+          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
+        >
+          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
+            <p class="text-[11.5px] font-medium text-[#A8B9CC]">01 · Recepción</p>
+            <p class="mt-1">18 órdenes creadas desde correos y PDFs entrantes en 15 segundos.</p>
+          </div>
+          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
+            <div class:list={['border border-white/14 bg-[#1D2D47] p-3.5', rInner]}>
+              <p class="truncate text-[12px] text-[#A8B9CC]">trafico@naviera-demo.mx</p>
+              <p class="mt-1 text-[13.5px] font-semibold text-white">Embarque MSCU4839201</p>
+              <span class:list={['mt-2 inline-block bg-[#86CEB0]/18 px-2.5 py-0.5 text-[11.5px] font-medium text-[#86CEB0]', rPill]}>
+                Extraído
+              </span>
+            </div>
+            <div class="mt-3 space-y-2">
+              {[
+                { name: 'pedimento-2481.pdf', size: '248 KB' },
+                { name: 'packing-list.pdf', size: '184 KB' },
+                { name: 'booking-40hc.pdf', size: '96 KB' },
+              ].map((file) => (
+                <div class:list={['flex items-center justify-between gap-2 border border-white/14 bg-[#1D2D47] px-3 py-2 text-[12px]', rPill]}>
+                  <span class="truncate text-[#E2E8F0]">{file.name}</span>
+                  <span class="shrink-0 tabular-nums text-[#A8B9CC]">{file.size}</span>
+                </div>
+              ))}
             </div>
           </div>
-          <div class="mt-3 space-y-1.5">
-            {['pedimento-2481.pdf', 'packing-list.pdf', 'booking-40hc.pdf'].map((file) => (
-              <div class:list={['flex items-center justify-between border border-white/8 bg-[#101A2C] px-2.5 py-1.5 text-[10px] text-[#CBD5E1]', rounded ? 'rounded-lg' : 'rounded-none']}>
-                <span class="truncate font-medium">{file}</span>
-                <span class="ml-2 shrink-0 text-[9px] font-bold uppercase text-[#A0C9EE]">PDF</span>
+        </div>
+
+        <!-- Stage 1: Despacho -->
+        <div
+          data-wf-card="1"
+          data-wf-active="false"
+          role="button"
+          tabindex="0"
+          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
+        >
+          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
+            <p class="text-[11.5px] font-medium text-[#A8B9CC]">02 · Despacho</p>
+            <p class="mt-1">Plan de despacho armado en minutos: -10% en vacío y +20% de ocupación.</p>
+          </div>
+          <div class:list={['wf-panel flex flex-1 flex-col justify-center gap-3 border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
+            {[
+              { id: 'TRIP-NJ-10411', driver: 'M. Rivera · 18TR', route: 'Port Liberty → Vanguard DC', empty: '4.9 mi vacío', profit: '+$1,610' },
+              { id: 'ERP-FTL-8820', driver: 'E. Vance · 42TR', route: 'Apex Hub → Apex Plant', empty: '6.2 mi vacío', profit: '+$1,240' },
+            ].map((trip) => (
+              <div class:list={['border border-white/14 bg-[#1D2D47] p-3.5', rInner]}>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[13.5px] font-semibold text-white">{trip.id}</span>
+                  <span class="text-[13px] font-semibold tabular-nums text-[#86CEB0]">{trip.profit}</span>
+                </div>
+                <p class="mt-1 text-[12px] text-[#A8B9CC]">{trip.driver}</p>
+                <p class="mt-1.5 text-[12.5px] text-[#E2E8F0]">{trip.route}</p>
+                <p class="mt-1 text-[11.5px] tabular-nums text-[#A8B9CC]">{trip.empty}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
 
-      <!-- Stage 1: Despacho (Default Active) -->
-      <div
-        data-wf-card="1"
-        data-wf-active="true"
-        role="button"
-        tabindex="0"
-        class="wf-card flex flex-col cursor-pointer select-none transition-all duration-300"
-      >
-        <div class:list={['wf-bubble mb-3.5 border border-white/12 bg-[#060A10] p-3.5 text-[11.5px] leading-[1.45] text-[#F1F5F9]', rInner]}>
-          Armé el plan de despacho óptimo en minutos. Millas en vacío bajaron 10% y la utilidad subió 20%.
+        <!-- Stage 2: Validación -->
+        <div
+          data-wf-card="2"
+          data-wf-active="false"
+          role="button"
+          tabindex="0"
+          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
+        >
+          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
+            <p class="text-[11.5px] font-medium text-[#A8B9CC]">03 · Validación</p>
+            <p class="mt-1">Operador disponible, chasis compatible y citas vigentes confirmados.</p>
+          </div>
+          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
+            <div class="space-y-2.5">
+              {[
+                { label: 'Operador en turno', val: '5h 49m' },
+                { label: "Chasis 40' HC", val: 'PTCH120103' },
+                { label: 'Ventana cita', val: '14:30–16:00' },
+                { label: 'Cumplimiento', val: 'C-TPAT' },
+              ].map((row) => (
+                <div class:list={['flex items-center justify-between gap-2 border border-white/14 bg-[#1D2D47] px-3 py-2.5 text-[12px]', rPill]}>
+                  <span class="flex min-w-0 items-center gap-2 text-[#E2E8F0]">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#86CEB0" stroke-width="1.9" class="shrink-0" aria-hidden="true">
+                      <path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="truncate">{row.label}</span>
+                  </span>
+                  <span class="shrink-0 font-medium tabular-nums text-white">{row.val}</span>
+                </div>
+              ))}
+            </div>
+            <p class="mt-3 text-[12px] text-[#A8B9CC]">4 de 4 controles verificados</p>
+          </div>
         </div>
-        <div class:list={['wf-panel relative flex flex-1 flex-col justify-center gap-3 overflow-hidden border border-[#A0C9EE]/18 bg-[#0C1526] p-3.5', rCard]}>
-          {[
-            { id: 'TRIP-NJ-10411', dot: 'bg-white' },
-            { id: 'ERP-FTL-8820', dot: 'bg-[#A0C9EE]' },
-          ].map((load) => (
-            <div class:list={['border border-[#3B82F6]/35 bg-[#101C31] p-3 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.75)]', rInner]}>
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class:list={['h-2 w-2 shrink-0', rDot, load.dot]} aria-hidden="true"></span>
-                  <span class="text-[11px] font-bold text-[#60A5FA]">{load.id}</span>
-                </div>
-                <div class="flex items-center gap-1" aria-hidden="true">
-                  <span class="h-3 w-2.5 bg-[#4ADE80]/85"></span>
-                  <span class="h-3 w-2.5 bg-[#F87171]/80"></span>
-                </div>
+
+        <!-- Stage 3: Cierre -->
+        <div
+          data-wf-card="3"
+          data-wf-active="false"
+          role="button"
+          tabindex="0"
+          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
+        >
+          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
+            <p class="text-[11.5px] font-medium text-[#A8B9CC]">04 · Cierre</p>
+            <p class="mt-1">Tarifas, maniobras y utilidad sincronizadas con el ERP, listas para facturar.</p>
+          </div>
+          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
+            <div>
+              <div class:list={['border border-white/14 bg-[#1D2D47] px-3.5 py-3', rInner]}>
+                <p class="text-[11.5px] text-[#A8B9CC]">Total facturable</p>
+                <p class="mt-0.5 text-[24px] font-semibold tabular-nums text-white">$2,550.00</p>
               </div>
-              <div class="mt-2.5 flex items-center gap-2.5">
-                <div class="flex flex-col items-center gap-1" aria-hidden="true">
-                  <span class:list={['h-1.5 w-1.5 bg-[#3B82F6]', rDot]}></span>
-                  <span class="h-4 w-px bg-[#4E6981]"></span>
-                  <span class:list={['h-1.5 w-1.5 bg-[#3B82F6]', rDot]}></span>
-                </div>
-                <div class="flex-1 space-y-2" aria-hidden="true">
-                  <div class="h-2 w-3/4 bg-[#334155]"></div>
-                  <div class="h-2 w-1/2 bg-[#263549]"></div>
-                </div>
+              <div class="mt-3 divide-y divide-white/12 text-[12.5px]">
+                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Flete base</span><span class="font-medium tabular-nums text-[#E2E8F0]">$1,950.00</span></div>
+                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Maniobras</span><span class="font-medium tabular-nums text-[#E2E8F0]">$350.00</span></div>
+                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Combustible</span><span class="font-medium tabular-nums text-[#E2E8F0]">$250.00</span></div>
               </div>
             </div>
+            <div class="mt-3 flex items-center justify-between border-t border-white/14 pt-2.5 text-[12px]">
+              <span class="text-[#A8B9CC]">Sincronizado con CONTPAQi</span>
+              <span class="font-semibold tabular-nums text-[#86CEB0]">63.1%</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Bottom Timeline Rail with Live Scroll-Scrubbed Progress Bar -->
+      <div class="mt-7">
+        <div class="h-[2px] w-full overflow-hidden bg-white/10">
+          <div
+            data-wf-progress
+            class="h-full w-full origin-left bg-[#A0C9EE]"
+            style="transform: scaleX(0.02);"
+          ></div>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {stages.map((s, idx) => (
+            <button
+              type="button"
+              data-wf-pill={idx}
+              data-wf-active={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'wf-pill flex cursor-pointer items-center justify-center gap-2 border px-3 py-2 text-[12px] font-medium transition-[border-color,background-color,color] duration-200',
+                rPill,
+              ]}
+            >
+              <span class="tabular-nums text-[11px] opacity-70">{s.num}</span>
+              <span>{s.label}</span>
+            </button>
           ))}
         </div>
-      </div>
-
-      <!-- Stage 2: Validación -->
-      <div
-        data-wf-card="2"
-        data-wf-active="false"
-        role="button"
-        tabindex="0"
-        class="wf-card flex flex-col cursor-pointer select-none transition-all duration-300"
-      >
-        <div class:list={['wf-bubble mb-3.5 border border-white/12 bg-[#060A10] p-3.5 text-[11.5px] leading-[1.45] text-[#F1F5F9]', rInner]}>
-          Confirmé operador disponible, chasis compatible y citas vigentes en cada viaje.
-        </div>
-        <div class:list={['wf-panel relative flex flex-1 flex-col justify-between overflow-hidden border border-[#A0C9EE]/18 bg-[#0C1526] p-3.5', rCard]}>
-          <div class:list={['border border-[#3B82F6]/35 bg-[#101C31] p-3', rInner]}>
-            <p class="text-[11px] font-semibold text-white">¿Restricciones cumplidas?</p>
-            <div class="mt-2.5 flex gap-2">
-              <span class:list={['border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-medium text-[#94A3B8]', rounded ? 'rounded-md' : 'rounded-none']}>No</span>
-              <span class:list={['border border-[#3B82F6]/70 bg-[#1D4ED8] px-3.5 py-1 text-[10px] font-semibold text-white', rounded ? 'rounded-md' : 'rounded-none']}>Sí</span>
-            </div>
-          </div>
-          <div class="mt-3 space-y-2">
-            {['TRIP-NJ-10411 · Verificada', 'ERP-FTL-8820 · Verificada'].map((msg) => (
-              <div class:list={['flex items-center gap-2 border border-[#10B981]/30 bg-[#064E3B]/25 px-2.5 py-2 text-[10px] font-medium text-[#E2E8F0]', rounded ? 'rounded-lg' : 'rounded-none']}>
-                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="2.4" class="shrink-0" aria-hidden="true">
-                  <path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span class="truncate">{msg}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- Stage 3: Cierre -->
-      <div
-        data-wf-card="3"
-        data-wf-active="false"
-        role="button"
-        tabindex="0"
-        class="wf-card flex flex-col cursor-pointer select-none transition-all duration-300"
-      >
-        <div class:list={['wf-bubble mb-3.5 border border-white/12 bg-[#060A10] p-3.5 text-[11.5px] leading-[1.45] text-[#F1F5F9]', rInner]}>
-          Sincronicé tarifas, maniobras y utilidad con el ERP y dejé la orden lista para facturar.
-        </div>
-        <div class:list={['wf-panel relative flex flex-1 flex-col justify-between overflow-hidden border border-[#A0C9EE]/18 bg-[#0C1526] p-3.5', rCard]}>
-          <div class:list={['border border-[#10B981]/25 bg-[#101C31] p-3', rInner]}>
-            <p class="text-[9.5px] uppercase tracking-[0.1em] text-[#94A3B8]">Total facturable</p>
-            <p class="mt-0.5 text-[20px] font-bold tabular-nums text-[#34D399]">$2,550.00</p>
-          </div>
-          <div class="mt-3 divide-y divide-white/8 text-[10.5px]">
-            <div class="flex justify-between py-1.5 text-[#CBD5E1]"><span>Flete base</span><span class="tabular-nums text-white">$1,950</span></div>
-            <div class="flex justify-between py-1.5 text-[#CBD5E1]"><span>Maniobras</span><span class="tabular-nums text-white">$350</span></div>
-            <div class="flex justify-between py-1.5 text-[#CBD5E1]"><span>Combustible</span><span class="tabular-nums text-white">$250</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Horizontal Timeline Rail with Interactive Stage Pills -->
-    <div class="relative mt-8 pt-1">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#A0C9EE]/55 to-transparent"
-      ></div>
-      <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-        {stages.map((s, idx) => (
-          <button
-            type="button"
-            data-wf-pill={idx}
-            data-wf-active={idx === 1 ? 'true' : 'false'}
-            class:list={[
-              'wf-pill cursor-pointer border px-4 py-1.5 text-[11.5px] font-semibold transition-all duration-300',
-              rPill,
-            ]}
-          >
-            {s.label}
-          </button>
-        ))}
       </div>
     </div>
   </div>
@@ -316,104 +337,169 @@ const stages = [
 
 <style>
   .wf-card[data-wf-active='false'] {
-    opacity: 0.36;
+    opacity: 0.64;
   }
   .wf-card[data-wf-active='false']:hover {
-    opacity: 0.72;
+    opacity: 0.88;
   }
   .wf-card[data-wf-active='true'] {
     opacity: 1;
   }
-  .wf-card[data-wf-active='true'] .wf-panel {
-    border-color: rgba(59, 130, 246, 0.8);
-    box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.85);
+  @media (min-width: 768px) {
+    .wf-card[data-wf-active='false'] {
+      transform: scale(0.95);
+    }
+    .wf-card[data-wf-active='true'] {
+      transform: scale(1);
+    }
   }
   .wf-card[data-wf-active='true'] .wf-bubble {
-    border-color: rgba(160, 201, 238, 0.32);
-    background-color: #05080f;
+    border-color: rgba(160, 201, 238, 0.4);
+    background-color: #1b2b44;
+    color: #ffffff;
+  }
+  .wf-card[data-wf-active='true'] .wf-panel {
+    border-color: rgba(160, 201, 238, 0.45);
+    background-color: #162338;
   }
   .wf-pill[data-wf-active='true'] {
-    border-color: #a0c9ee;
-    background-color: #0b1424;
+    border-color: rgba(160, 201, 238, 0.55);
+    background-color: #1b2b44;
     color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 52, 99, 0.55);
   }
   .wf-pill[data-wf-active='false'] {
     border-color: rgba(255, 255, 255, 0.14);
-    background-color: #070e1a;
-    color: #64748b;
+    background-color: transparent;
+    color: #a8b9cc;
   }
   .wf-pill[data-wf-active='false']:hover {
-    border-color: rgba(160, 201, 238, 0.4);
-    color: #cbd5e1;
+    border-color: rgba(160, 201, 238, 0.34);
+    color: #e2e8f0;
   }
 </style>
 
 <script>
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-  document.querySelectorAll<HTMLElement>('[data-agent-workflow]').forEach((root) => {
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll<HTMLElement>('[data-agent-workflow-pin]').forEach((pinWrap) => {
+    const root = pinWrap.querySelector<HTMLElement>('[data-agent-workflow]');
+    const viewport = pinWrap.querySelector<HTMLElement>('[data-wf-viewport]');
+    const track = pinWrap.querySelector<HTMLElement>('[data-wf-track]');
+    if (!root || !viewport || !track) return;
+
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-wf-card]'));
     const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-wf-pill]'));
+    const progressBar = root.querySelector<HTMLElement>('[data-wf-progress]');
     if (!cards.length) return;
 
-    let current = 1; // Default: Despacho
-    let timer: ReturnType<typeof setInterval> | null = null;
-    let paused = false;
-    let visible = false;
+    let current = 0;
 
     const setActive = (idx: number) => {
-      current = idx % cards.length;
+      const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+      if (clamped === current && cards[clamped].getAttribute('data-wf-active') === 'true') return;
+      current = clamped;
       cards.forEach((c, i) => c.setAttribute('data-wf-active', String(i === current)));
       pills.forEach((p, i) => p.setAttribute('data-wf-active', String(i === current)));
     };
 
-    const stop = () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
+    const setBar = (ratio: number) => {
+      if (!progressBar) return;
+      const clamped = Math.max(0.02, Math.min(1, ratio));
+      gsap.set(progressBar, { scaleX: clamped });
+    };
+
+    const getCenterX = (idx: number) => {
+      const c = cards[idx];
+      return Math.round((viewport.clientWidth - c.offsetWidth) / 2 - c.offsetLeft);
+    };
+
+    let activeTrigger: ScrollTrigger | null = null;
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.set(track, { x: getCenterX(0) });
+
+      const tween = gsap.fromTo(
+        track,
+        { x: () => getCenterX(0) },
+        {
+          x: () => getCenterX(cards.length - 1),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pinWrap,
+            start: 'top 88px',
+            end: () => {
+              const travel = Math.abs(getCenterX(cards.length - 1) - getCenterX(0));
+              return `+=${Math.max(1200, Math.round(travel * 1.15))}`;
+            },
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.45,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              setBar(self.progress);
+              const idx = Math.min(cards.length - 1, Math.round(self.progress * (cards.length - 1)));
+              setActive(idx);
+            },
+          },
+        }
+      );
+
+      activeTrigger = tween.scrollTrigger ?? null;
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        activeTrigger = null;
+        gsap.set(track, { clearProps: 'transform' });
+      };
+    });
+
+    // Reduced-motion desktop fallback: center selected card smoothly on click
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: reduce)', () => {
+      gsap.set(track, { x: getCenterX(0) });
+      return () => {
+        gsap.set(track, { clearProps: 'transform' });
+      };
+    });
+
+    const handleSelect = (idx: number) => {
+      if (activeTrigger) {
+        const range = activeTrigger.end - activeTrigger.start;
+        const targetProgress = idx / (cards.length - 1);
+        const targetY = activeTrigger.start + range * targetProgress;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        setActive(idx);
+        setBar((idx + 1) / cards.length);
+        if (window.innerWidth >= 768) {
+          gsap.to(track, { x: getCenterX(idx), duration: 0.4, ease: 'power2.out' });
+        }
       }
     };
 
-    const start = () => {
-      if (prefersReduced || paused || !visible || timer) return;
-      timer = setInterval(() => setActive(current + 1), 4800);
-    };
-
     cards.forEach((card, i) => {
-      card.addEventListener('click', () => setActive(i));
+      card.addEventListener('click', () => handleSelect(i));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setActive(i);
+          handleSelect(i);
         }
       });
     });
 
     pills.forEach((pill, i) => {
-      pill.addEventListener('click', () => setActive(i));
+      pill.addEventListener('click', () => handleSelect(i));
     });
 
-    root.addEventListener('mouseenter', () => {
-      paused = true;
-      stop();
-    });
-    root.addEventListener('mouseleave', () => {
-      paused = false;
-      start();
-    });
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visible = entry.isIntersecting;
-          if (visible) start();
-          else stop();
-        });
-      },
-      { threshold: 0.2 }
-    );
-    io.observe(root);
-    setActive(current);
+    const refreshAll = () => ScrollTrigger.refresh();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshAll);
+    }
+    window.addEventListener('load', refreshAll, { once: true });
   });
 </script>

@@ -74,20 +74,20 @@ npm run preview  # Previsualiza el build local
 
 Configuración definida en `astro.config.mjs` (`site: 'https://landing-page-integranet.pages.dev'`, `base: '/'`).
 
-**Despliegue manual directo desde terminal (Wrangler):**
+**Despliegue automático en cada `push` a `main`:**
+El workflow [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) ejecuta `npm ci`, `npm run check`, `npm run build` y publica `dist/` a producción en Cloudflare Pages (`landing-page-integranet`, rama `main`).
+
+Requiere estos secrets en GitHub (**Settings → Secrets and variables → Actions**):
+
+- `CLOUDFLARE_ACCOUNT_ID`: ID de la cuenta de Cloudflare.
+- `CLOUDFLARE_API_TOKEN`: Account API Token con permiso `Account · Cloudflare Pages · Edit`.
+
+**Despliegue manual directo desde terminal (Wrangler, opcional):**
 
 ```bash
 npm run build
 npx wrangler@latest pages deploy dist --project-name=landing-page-integranet --branch=main
 ```
-
-**Despliegue automático vía GitHub (opcional):**
-En Cloudflare → **Workers & Pages** → **`landing-page-integranet`** → **Settings** → **Builds**, conectar `cocorillaaa/landing-integranet` con:
-
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
-
-*(El workflow anterior de GitHub Pages permanece en `.github/workflows/deploy.yml` por si se desea conservar o eliminar posteriormente.)*
 
 ## Personalizar video promocional y datos
 

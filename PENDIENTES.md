@@ -4,8 +4,11 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 
 ## ✅ Ya integrado en las 11 propuestas (`/` y `/landing-1` a `/landing-11`)
 - [x] **Catálogo real de Desarrollo**: **TruckControl ERP** (con Diagrama General oficial ampliable), **PVIntegra** (arquitectura cloud multi-sucursal) y **Desarrollos a la Medida e IA**.
-- [x] **14 logos reales de clientes de PVIntegra** (enviados por Diego): integrados en el marquee unificado y en la galería a color dentro de la pestaña **PVIntegra** (`Comex`, `El Mejor Pan de Tecate`, `Café la Churrería`, `Steel Materiales`, `D'Volada`, `AD Baños Portátiles`, `Phone Center`, `Pacífico Padel Club`, `Bimba`, `Camalu Produce`, `El Trailero Taquería`, `Distribuidora JC`, `Depósito Baja` y `Mariela's Cake Shop`).
-- [x] **Logo oficial de TruckControl + 18 logos reales de clientes de transporte y logística** (lista de Rubén Martínez): descargados de sus sitios oficiales, limpiados en color transparente (`public/assets/clients-truck/`) y monocromo blanco (`public/assets/clients/`), integrados en la pestaña **TruckControl ERP** y en el marquee unificado (**53 clientes reales** en total: 21 PDF 2026 + 14 PVIntegra + 18 TruckControl). Incluidos: `Tecma Group`, `Transportes Santa Lucía`, `Carolina Trucking Inc.`, `DLR Autotransportes`, `Duran Freight Corp`, `In Ramírez Logistics`, `Ensenada Transport Logistic (ETL)`, `BC Logistics`, `ALPI Logistics`, `NexGen Transportation`, `LU Cargo Transportes`, `LTI Logistics Group`, `Loras Trucking`, `Grupo H Transportes`, `Transportes HARF`, `ABBA Logistic`, `Factory1` y `Plextyren`.
+- [x] **Selección curada de 8 clientes de mayor impacto por sistema (24 marcas destacadas visibles en marquee intercalado y cuadrículas `4×2`)** — manteniendo la cifra real de **50+ empresas y comercios atendidos**:
+  - **Infraestructura & Corporativo (8 de 21)**: `Fender`, `Sempra Infrastructure`, `Hutchison Ports EIT`, `Crown`, `Nissan Ensenada`, `Gobierno de Baja California`, `Universidad Xochicalco` y `Monte Xanic`.
+  - **TruckControl ERP (8 de 18)** + logo oficial circular (`public/assets/software/truckcontrol-logo.png`): `Tecma Group`, `Transportes Santa Lucía`, `Duran Freight Corp`, `DLR Autotransportes`, `BC Logistics`, `LTI Logistics Group`, `NexGen Transportation` e `In Ramírez Logistics`.
+  - **PVIntegra (8 de 14)**: `Comex`, `El Mejor Pan de Tecate`, `D'Volada Café & Smoothies`, `El Trailero Taquería`, `Café la Churrería`, `Pacífico Padel Club`, `Mariela's Cake Shop` y `Phone Center`.
+  - *(Los otros 29 logos ya procesados y limpios —13 de Infraestructura, 10 de TruckControl y 6 de PVIntegra— permanecen respaldados en `public/assets/` para intercambio inmediato sin afectar el peso ni la carga de la página).*
 - [x] **Ciclo integral de acompañamiento (`MethodologyStrip.astro`)**: *Resolvemos la problemática → Diseñamos la solución → Implementamos con rigor → Seguimiento y consultoría permanente*.
 - [x] **Landing 11 — Corporativo 2026 · Tech & IA**: fondos geométricos oscuros y arte azul wireframe reales del PDF 2026, IA desde el hero y video promocional en el primer pantallazo.
 - [x] **SEO completo y metadatos**: `description`, `keywords`, `canonical`, Open Graph (`1200×630`), Twitter Cards, geo tags de Ensenada, `Schema.org JSON-LD`, `public/robots.txt` y `public/sitemap.xml`.
@@ -15,7 +18,7 @@ Este documento lista lo que ya quedó integrado y lo que sigue pendiente por rec
 
 ## 1. Clientes y Logos Pendientes (Prioridad)
 - [ ] **Clientes restantes de la lista de Rubén sin sitio/logo público descargable** (por si Rubén los comparte en PNG/SVG más adelante): `Setramak` (el sitio `setramak.com.mx` solo tiene el logo incrustado sobre foto de fondo; `setramak.com` presenta error de certificado SSL), `FIQUIN`, `Globalet`, `Miracle`, `NOE`, `Rios Express`, `Sanchotena`, `SBTR`, `Steelers` y `Wilos`.
-- [ ] Confirmar que los **53 clientes actuales** (21 del PDF 2026 + 14 de PVIntegra + 18 de TruckControl) estén todos autorizados para la web pública.
+- [ ] Confirmar que las **24 marcas destacadas** actualmente visibles (8 por división) estén autorizadas para la web pública (y avisar si se desea intercambiar alguna por otro de los 29 logos ya respaldados en `public/assets/`).
 - [ ] Solicitar versiones vectoriales (**SVG**) en alta resolución si están disponibles y confirmar si existen **testimonios actuales**.
 
 ## 2. Video Promocional y Material de Software

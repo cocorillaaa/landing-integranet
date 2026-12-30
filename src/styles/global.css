@@ -48,14 +48,14 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: ig-marquee-left 78s linear infinite;
+  animation: ig-marquee-left 42s linear infinite;
 }
 
 .ig-marquee-track-reverse {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: ig-marquee-right 82s linear infinite;
+  animation: ig-marquee-right 46s linear infinite;
 }
 
 .ig-marquee-wrapper:hover .ig-marquee-track,

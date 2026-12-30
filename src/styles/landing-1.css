@@ -156,7 +156,7 @@
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: ig-marquee-left 72s linear infinite;
+  animation: ig-marquee-left 38s linear infinite;
 }
 
 .landing-1 .l1-marquee-mask:hover .l1-marquee-track {

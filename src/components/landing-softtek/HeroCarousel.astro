@@ -115,23 +115,31 @@ const slides = [
         <!-- Right Sculptural Visual Panel (desktop & tablet richness) -->
         <div class="hidden lg:col-span-5 lg:block">
           {slide.id === 'ia' && (
-            <div class="relative rounded-3xl border border-[#A0C9EE]/30 bg-[#090D14]/86 p-3 shadow-2xl backdrop-blur-md">
-              <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#F8FAFC]">
+            <div class="relative rounded-3xl border border-[#A0C9EE]/28 bg-[#090D14]/90 p-2.5 shadow-2xl backdrop-blur-md">
+              <div class="flex items-center gap-1.5 px-2.5 pb-2 pt-0.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="ml-2 text-[10.5px] font-medium tracking-[0.04em] text-[#94A3B8]">
+                  PortThread AI · Dispatch Plan
+                </span>
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D10]">
                 <img
-                  src={withBase('/assets/software/portthread-card.png')}
-                  alt="Captura real de PortThread AI: agente extrayendo datos de BL, pedimento, contenedor, naviera y ETA con porcentaje de confianza"
-                  class="block h-auto w-full object-contain"
+                  src={withBase('/assets/software/portthread-dispatch-ui.jpg')}
+                  alt="Interfaz real en modo oscuro de PortThread AI (Dispatch Plan): métricas operativas, asignación de operadores, cargas y chasis con datos demo"
+                  class="block h-auto w-full object-cover"
                   loading="eager"
                   decoding="async"
                 />
               </div>
-              <div class="mt-3 flex items-center justify-between gap-3 px-2 pb-1">
+              <div class="mt-2.5 flex items-center justify-between gap-3 px-2 pb-1">
                 <div>
-                  <p class="text-[12.5px] font-semibold text-white">PortThread AI</p>
-                  <p class="text-[11px] text-[#94A3B8]">Extracción y validación automática de embarques</p>
+                  <p class="text-[12.5px] font-semibold text-white">Planeación asistida por IA</p>
+                  <p class="text-[11px] text-[#94A3B8]">Asignación operativa, utilidad y restricciones en vivo</p>
                 </div>
                 <span class="shrink-0 rounded-full bg-[#003463] px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#A0C9EE]">
-                  Caso real
+                  Demo real
                 </span>
               </div>
             </div>

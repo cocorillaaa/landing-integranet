@@ -1,7 +1,6 @@
 ---
 import { DEVELOPMENT_PILLARS, AI_PILLARS } from '../../data/integranet';
 import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
-import IntegranetFlowCanvas from './IntegranetFlowCanvas.astro';
 ---
 
 <section
@@ -30,52 +29,40 @@ import IntegranetFlowCanvas from './IntegranetFlowCanvas.astro';
       </div>
     </div>
 
-    <!-- Compact Asymmetric Layout: 3 Pillars Left (8 cols) + Single Vertical Flow Canvas Right (4 cols) -->
-    <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-      <div
-        data-stagger
-        class="divide-y divide-[#A0C9EE]/15 border border-[#A0C9EE]/18 bg-[#131C2B] lg:col-span-8"
-      >
-        {DEVELOPMENT_PILLARS.map((pillar) => (
-          <article class="p-5 sm:p-6 transition-colors hover:bg-[#172235]">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="l11-mono text-[11px] font-semibold text-[#64748B]">
-                  {pillar.index}
-                </span>
-                <span class="l11-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
-                  {pillar.badge}
-                </span>
-              </div>
-              <h3 class="l11-display hidden text-[19px] font-bold tracking-[-0.015em] text-[#F8FAFC] sm:block">
-                {pillar.title}
-              </h3>
-            </div>
+    <!-- Balanced 3-Column Pillars Grid -->
+    <div
+      data-stagger
+      class="mt-8 grid grid-cols-1 gap-px border border-[#A0C9EE]/20 bg-[#A0C9EE]/15 lg:grid-cols-3"
+    >
+      {DEVELOPMENT_PILLARS.map((pillar) => (
+        <article class="flex h-full flex-col bg-[#131C2B] p-6 sm:p-7 transition-colors hover:bg-[#172235]">
+          <div class="flex items-center justify-between gap-3">
+            <span class="l11-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
+              {pillar.badge}
+            </span>
+            <span class="l11-mono text-[11px] font-semibold text-[#64748B]">
+              {pillar.index}
+            </span>
+          </div>
 
-            <h3 class="l11-display mt-2 text-[20px] font-bold tracking-[-0.015em] text-[#F8FAFC] sm:hidden">
-              {pillar.title}
-            </h3>
+          <h3 class="l11-display mt-3.5 text-[21px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+            {pillar.title}
+          </h3>
 
-            <p class="mt-2.5 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
-              {pillar.description}
-            </p>
+          <p class="mt-2.5 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+            {pillar.description}
+          </p>
 
-            <ul class="mt-4 grid grid-cols-1 gap-x-5 gap-y-2 border-t border-[#A0C9EE]/12 pt-3.5 text-[12.5px] leading-snug text-[#CBD5E1] sm:grid-cols-2">
-              {pillar.highlights.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="mt-[6px] h-1.5 w-1.5 shrink-0 bg-[#A0C9EE]" aria-hidden="true"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-
-      <!-- Single compact vertical interactive flow visual -->
-      <div class="lg:col-span-4" data-clip-reveal>
-        <IntegranetFlowCanvas />
-      </div>
+          <ul class="mt-5 flex-1 space-y-2 border-t border-[#A0C9EE]/12 pt-4 text-[12.5px] leading-snug text-[#CBD5E1]">
+            {pillar.highlights.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-[6px] h-1.5 w-1.5 shrink-0 bg-[#A0C9EE]" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
 
     <!-- 3 Official AI Pillars -->

@@ -619,10 +619,10 @@ export const LANDING_VARIANTS = [
     num: 11,
     slug: withBase('/landing-piloto'),
     name: 'Landing Piloto · Corporativo 2026',
-    subtitle: 'Fondos PDF 2026 + Flujo Interactivo Vertical · Plus Jakarta + IBM Plex',
-    motionLabel: 'Palabras enmascaradas en diagonal + Flujo vertical interactivo',
+    subtitle: 'Fondos PDF 2026 · Plus Jakarta + IBM Plex',
+    motionLabel: 'Palabras enmascaradas en diagonal + transiciones limpias',
     description:
-      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, canvas interactivo vertical en azul Integranet junto a los pilares de Software e IA, video promocional y ERP desde el primer pantallazo.',
+      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, pilares limpios de Software e IA, video promocional y ERP desde el primer pantallazo.',
     swatches: ['#0D111A', '#131C2B', '#4E6981', '#A0C9EE'],
   },
   {

@@ -4,44 +4,53 @@ import { COMPANY, CONTACT, PARTNERS } from '../../data/integranet';
 import { withBase } from '../../utils/url';
 ---
 
-<!-- Section 9: Promo Video Banner & Official Partners (Softtek Section 9) -->
-<section
-  id="st-video"
-  class="relative overflow-hidden bg-[#0F1D33] py-20 sm:py-24"
->
+<!-- Section 9: Promo Video Banner with Concentric Architectural Rings & Partners -->
+<section id="st-video" class="relative overflow-hidden bg-[#0F1D33] py-20 sm:py-24">
   <img
     src={withBase('/assets/photos/hero-abstract-blue.jpg')}
     alt=""
     aria-hidden="true"
     loading="eager"
     decoding="async"
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-26"
   />
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090D14]/75 via-[#003463]/55 to-[#090D14]/88"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090D14]/78 via-[#003463]/55 to-[#090D14]/90"
   ></div>
+
+  <!-- Concentric echo rings echoing Softtek Section 9 reel -->
+  <svg
+    class="pointer-events-none absolute left-1/2 top-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 opacity-22"
+    viewBox="0 0 600 600"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="300" cy="300" r="140" stroke="#A0C9EE" stroke-width="1" />
+    <circle cx="300" cy="300" r="210" stroke="#A0C9EE" stroke-width="1" stroke-dasharray="6 10" />
+    <circle cx="300" cy="300" r="280" stroke="#4E6981" stroke-width="1" />
+  </svg>
 
   <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
     <div class="mx-auto mb-10 max-w-2xl text-center">
       <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
         Presentación Corporativa 2026
       </p>
-      <h2 class="st-display mt-2 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] text-white">
+      <h2 class="st-display mt-2 text-[clamp(1.8rem,3.2vw,2.65rem)] font-bold leading-[1.14] text-white">
         Infraestructura, ERP e IA en acción.
       </h2>
     </div>
 
-    <div class="mx-auto max-w-4xl">
+    <div class="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#A0C9EE]/28 bg-[#090D14]/75 p-2 shadow-2xl sm:p-3">
       <PromoVideoSlot theme="dark" />
     </div>
 
-    <!-- 8 Official Technology Partners -->
-    <div class="mt-14">
-      <p class="mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
+    <!-- 8 Official Technology Partners with Certification Roles -->
+    <div class="mt-16">
+      <p class="mb-6 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
         Alianzas tecnológicas certificadas
       </p>
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         {PARTNERS.map((partner) => {
           const slug = partner.name.toLowerCase().includes('hikvision')
             ? 'hikvision'
@@ -67,6 +76,9 @@ import { withBase } from '../../utils/url';
                 decoding="async"
                 class={`st-partner-img-${slug}`}
               />
+              <span class="text-center text-[10.5px] font-medium text-[#94A3B8]">
+                {partner.role}
+              </span>
             </div>
           );
         })}
@@ -76,18 +88,18 @@ import { withBase } from '../../utils/url';
 </section>
 
 <!-- Section 10: Signature Light Pre-Footer Closing Statement (Softtek "Nos importas.") -->
-<section id="st-contacto" class="bg-[#ECEFF6] text-[#0D111A] pt-20 pb-24 sm:pt-24 sm:pb-28">
+<section id="st-contacto" class="st-light-dots pt-20 pb-24 text-[#0D111A] sm:pt-24 sm:pb-28">
   <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
-    <!-- Left Statement -->
     <div class="lg:col-span-5">
-      <h2 class="st-display text-[clamp(2.5rem,5vw,4.1rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#003463]">
+      <span class="mb-5 block h-1 w-12 bg-[#003463]" aria-hidden="true"></span>
+      <h2 class="st-display text-[clamp(2.65rem,5.2vw,4.35rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-[#003463]">
         Tu operación nos importa.
       </h2>
       <p class="mt-5 text-[16.5px] leading-[1.6] text-[#334155]">
         ¿Suena simple, verdad? Y lo es. Tu continuidad tecnológica está en el centro de cada solución que diseñamos.
       </p>
 
-      <div class="mt-8 space-y-2 border-t border-[#CBD5E1] pt-6 text-[14px] text-[#334155]">
+      <div class="mt-8 space-y-2.5 border-t border-[#CBD5E1] pt-6 text-[14px] text-[#334155]">
         <p><strong class="text-[#0D111A]">Tel:</strong> <a href={CONTACT.phoneHref} class="hover:text-[#003463]">{CONTACT.phoneDisplay}</a></p>
         <p><strong class="text-[#0D111A]">WhatsApp:</strong> <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-[#003463]">{CONTACT.whatsappDisplay}</a></p>
         <p><strong class="text-[#0D111A]">Correo:</strong> <a href={CONTACT.emailHref} class="hover:text-[#003463]">{CONTACT.email}</a></p>
@@ -95,12 +107,15 @@ import { withBase } from '../../utils/url';
       </div>
     </div>
 
-    <!-- Right Clean Diagnostic Form -->
-    <div class="rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
-      <p class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#003463]">
-        Agenda un diagnóstico sin compromiso
-      </p>
-      <form id="st-contact-form" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" novalidate>
+    <div class="overflow-hidden rounded-3xl border border-[#CBD5E1] bg-white shadow-xl lg:col-span-7">
+      <div class="flex items-center justify-between bg-[#003463] px-6 py-4 text-white sm:px-8">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
+          Agenda un diagnóstico sin compromiso
+        </p>
+        <span class="hidden text-[11px] font-medium text-white/80 sm:inline">Respuesta el mismo día hábil</span>
+      </div>
+
+      <form id="st-contact-form" class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8" novalidate>
         <div>
           <label for="st-name" class="mb-1.5 block text-xs font-semibold text-[#334155]">Nombre completo *</label>
           <input id="st-name" name="name" type="text" required placeholder="Ej. Laura Mendoza" class="st-input-light" />
@@ -130,7 +145,7 @@ import { withBase } from '../../utils/url';
         <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="submit"
-            class="cursor-pointer rounded-lg bg-[#003463] px-6 py-3 st-display text-[14px] font-bold text-white transition-colors hover:bg-[#0D111A]"
+            class="cursor-pointer rounded-xl bg-[#003463] px-7 py-3.5 st-display text-[14px] font-bold text-white transition-colors hover:bg-[#0D111A]"
           >
             Enviar solicitud →
           </button>
@@ -143,7 +158,7 @@ import { withBase } from '../../utils/url';
 
 <!-- Section 11: Signature Rounded-Top Black/Obsidian Footer (Softtek Footer) -->
 <div class="bg-[#ECEFF6]">
-  <footer class="rounded-t-[32px] bg-[#090D14] text-[#CBD5E1] pt-14 pb-10">
+  <footer class="rounded-t-[40px] bg-[#090D14] pt-14 pb-10 text-[#CBD5E1]">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-7">
         <img src={COMPANY.logoWhite} alt="Integranet" class="h-9 w-auto" loading="eager" decoding="async" />
@@ -164,8 +179,8 @@ import { withBase } from '../../utils/url';
         <div>
           <p class="st-display text-xs font-bold uppercase tracking-[0.14em] text-white">Plataformas</p>
           <ul class="mt-4 space-y-2.5 text-[13px]">
-            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">TruckControl ERP</a></li>
-            <li><a href="#st-soluciones" class="hover:text-[#A0C9EE]">PVIntegra Cloud</a></li>
+            <li><a href="#st-sw-anchor" class="hover:text-[#A0C9EE]">TruckControl ERP</a></li>
+            <li><a href="#st-sw-anchor" class="hover:text-[#A0C9EE]">PVIntegra Cloud</a></li>
             <li><a href="#st-industrias" class="hover:text-[#A0C9EE]">Industrias</a></li>
           </ul>
         </div>

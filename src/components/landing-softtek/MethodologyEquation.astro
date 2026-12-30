@@ -1,14 +1,14 @@
 ---
 const eqSteps = [
-  'Resolvemos la Problemática',
-  'Diseñamos la Solución',
-  'Implementamos con Rigor',
-  'Consultoría Permanente',
+  { num: '01', label: 'Resolvemos la Problemática' },
+  { num: '02', label: 'Diseñamos la Solución' },
+  { num: '03', label: 'Implementamos con Rigor' },
+  { num: '04', label: 'Consultoría Permanente' },
 ];
 ---
 
-<!-- Section 8: Corporate Blue Equation Diagram (Softtek Section 8) -->
-<section id="st-metodologia" class="st-blue-textured st-after-overlap py-20 lg:pb-24">
+<!-- Section 8: Corporate Blue Precision Double-Ring SVG Equation (Softtek Section 8) -->
+<section id="st-metodologia" class="st-blue-textured st-after-overlap overflow-hidden py-20 lg:pb-24">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
       Cómo lo hacemos
@@ -20,28 +20,56 @@ const eqSteps = [
       Acompañamiento Integral y Consultoría Permanente
     </h2>
 
-    <!-- 5-node Softtek-style Equation Diagram -->
-    <div class="mt-14 flex flex-col items-center justify-between gap-4 lg:flex-row lg:gap-2">
+    <!-- 5-node Precision SVG Arc Equation -->
+    <div class="mt-14 flex flex-col items-center justify-between gap-4 lg:flex-row lg:gap-1.5">
       {eqSteps.map((step, i) => (
         <>
-          <div class="st-eq-node shrink-0">
-            <span class="st-display text-[14px] font-bold leading-[1.25] text-white">
-              {step}
-            </span>
+          <div class="relative flex h-[176px] w-[176px] shrink-0 items-center justify-center">
+            <svg viewBox="0 0 180 180" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+              <circle
+                cx="90"
+                cy="90"
+                r="84"
+                stroke="#A0C9EE"
+                stroke-opacity="0.28"
+                stroke-width="1"
+                stroke-dasharray="4 6"
+                class="st-orbit-spin"
+              />
+              <path
+                d="M90 16 A74 74 0 1 0 158 119"
+                stroke="#A0C9EE"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="relative z-10 px-4 text-center">
+              <span class="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#A0C9EE]">
+                {step.num}
+              </span>
+              <span class="st-display mt-1 block text-[14px] font-bold leading-[1.24] text-white">
+                {step.label}
+              </span>
+            </div>
           </div>
-          <span
-            aria-hidden="true"
-            class="st-display text-2xl font-light text-[#A0C9EE]"
-          >
+          <span aria-hidden="true" class="st-display text-2xl font-light text-[#A0C9EE]">
             {i < eqSteps.length - 1 ? '+' : '='}
           </span>
         </>
       ))}
 
-      <div class="st-eq-result shrink-0">
-        <span class="st-display text-[15px] font-extrabold leading-[1.22] text-[#090D14]">
-          Continuidad y Crecimiento
-        </span>
+      <!-- Final Result Node with Concentric Echo Rings -->
+      <div class="relative flex h-[196px] w-[196px] shrink-0 items-center justify-center">
+        <svg viewBox="0 0 200 200" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="95" stroke="#A0C9EE" stroke-opacity="0.22" stroke-width="1" />
+          <circle cx="100" cy="100" r="84" stroke="#A0C9EE" stroke-opacity="0.38" stroke-width="1.2" />
+          <circle cx="100" cy="100" r="74" fill="#A0C9EE" />
+        </svg>
+        <div class="relative z-10 px-6 text-center">
+          <span class="st-display block text-[15px] font-extrabold leading-[1.2] text-[#090D14]">
+            Continuidad y Crecimiento
+          </span>
+        </div>
       </div>
     </div>
 

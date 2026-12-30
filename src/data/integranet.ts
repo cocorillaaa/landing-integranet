@@ -593,12 +593,12 @@ export const FAQS: FaqItem[] = [
 export const LANDING_VARIANTS = [
   {
     num: 11,
-    slug: withBase('/landing-11'),
-    name: 'Corporativo 2026 · Tech & IA',
-    subtitle: 'Fondos PDF 2026 + Canvas Interactivo Azul · Plus Jakarta + IBM Plex',
-    motionLabel: 'Palabras enmascaradas en diagonal + Canvas interactivo',
+    slug: withBase('/landing-piloto'),
+    name: 'Landing Piloto · Corporativo 2026',
+    subtitle: 'Fondos PDF 2026 + Flujo Interactivo Vertical · Plus Jakarta + IBM Plex',
+    motionLabel: 'Palabras enmascaradas en diagonal + Flujo vertical interactivo',
     description:
-      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, canvas interactivo de flujo en azul Integranet, video promocional e IA/ERP desde el primer pantallazo.',
+      'Propuesta fiel a la presentación 2026: trama triangular oscura, arte azul wireframe del PDF, canvas interactivo vertical en azul Integranet junto a los pilares de Software e IA, video promocional y ERP desde el primer pantallazo.',
     swatches: ['#0D111A', '#131C2B', '#4E6981', '#A0C9EE'],
   },
   {
@@ -606,9 +606,9 @@ export const LANDING_VARIANTS = [
     slug: withBase('/landing-softtek'),
     name: 'Arquitectura Softtek · Corporativo 2026',
     subtitle: 'Estructura Softtek + Identidad PDF 2026 · Plus Jakarta + Inter',
-    motionLabel: 'Líneas enmascaradas + Carruseles interactivos',
+    motionLabel: 'Hero asimétrico + Casos en píldora + Ecuación SVG animada',
     description:
-      'Estructura ejecutiva inspirada en Softtek (píldora flotante, hero carrusel, bandas de contraste, ecuación de metodología y footer redondeado) adaptada a la paleta y contenido real de Integranet.',
+      'Rediseño ejecutivo de alto impacto inspirado en Softtek: píldora flotante, hero carrusel escultórico, casos reales en máscara píldora, KPIs animados, tarjetas de industrias con cintas 3D azules, ecuación SVG de doble anillo y footer redondeado.',
     swatches: ['#0D111A', '#003463', '#4E6981', '#ECEFF6'],
   },
 ];

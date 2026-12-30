@@ -2,8 +2,8 @@
 
 Este documento lista lo que ya quedó integrado y lo que sigue pendiente por recopilar/confirmar para la versión final en producción (`integranetsoluciones.com`).
 
-## ✅ Ya integrado en las 2 propuestas finalistas (`/`, `/landing-11` y `/landing-softtek`)
-- [x] **Eliminadas las propuestas 1 a 10** tras la reunión con dirección; el proyecto quedó consolidado en **Landing 11** (Corporativo 2026 + nuevo **canvas interactivo azul** de 3 modos: *Flujo Laminar*, *Red de Agentes IA* y *Fibra Óptica*) y **Landing Softtek** (arquitectura basada en `softtek.com/es/` con la paleta, trama y contenido real del PDF 2026).
+## ✅ Ya integrado en las 2 propuestas finalistas (`/`, `/landing-piloto` y `/landing-softtek`)
+- [x] **Eliminadas las propuestas 1 a 10** tras la reunión con dirección; el proyecto quedó consolidado en **Landing Piloto** (`/landing-piloto`, antes Landing 11, con **canvas vertical interactivo único** en azul Integranet junto a los pilares de Software e IA) y **Landing Softtek** (`/landing-softtek`, rediseño ejecutivo inspirado en `softtek.com/es/` con la paleta y contenido real del PDF 2026).
 - [x] **Catálogo real de Desarrollo**: **TruckControl ERP** (con Diagrama General oficial ampliable), **PVIntegra** (arquitectura cloud multi-sucursal) y **Desarrollos a la Medida e IA**.
 - [x] **Selección curada de 8 clientes de mayor impacto por sistema (24 marcas destacadas visibles en marquee intercalado y cuadrículas `4×2`)** — manteniendo la cifra real de **50+ empresas y comercios atendidos**:
   - **Infraestructura & Corporativo (8 de 21)**: `Fender`, `Sempra Infrastructure`, `Hutchison Ports EIT`, `Crown`, `Nissan Ensenada`, `Gobierno de Baja California`, `Universidad Xochicalco` y `Monte Xanic`.

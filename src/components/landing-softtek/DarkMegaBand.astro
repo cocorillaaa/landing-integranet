@@ -3,95 +3,191 @@ import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
 import { CLIENTS, COMPANY } from '../../data/integranet';
 import { withBase } from '../../utils/url';
 
+const impactCases = [
+  {
+    tag: 'Caso · Autotransporte Binacional',
+    headline: 'Control total de tráfico, taller, Carta Porte y C-TPAT desde un solo ERP.',
+    metric: '17 módulos conectados a CONTPAQi Comercial y QuickBooks',
+    cta: 'Explorar TruckControl ERP',
+    href: '#st-sw-anchor',
+    image: withBase('/assets/photos/infra-rack-team.jpg'),
+    alt: 'Equipo técnico de Integranet implementando servidores y sistemas empresariales',
+  },
+  {
+    tag: 'Caso · Infraestructura Certificada',
+    headline: 'Redes empresariales y fibra óptica entregadas con pruebas Fluke Networks.',
+    metric: 'Personal certificado REPSE STPS y DC3 en Baja California',
+    cta: 'Ver capacidades TI',
+    href: '#st-capacidades',
+    image: withBase('/assets/photos/infra-fluke-panduit.jpg'),
+    alt: 'Rack Panduit certificado con analizador Fluke Networks',
+  },
+  {
+    tag: 'Caso · Seguridad Electrónica',
+    headline: 'Videovigilancia, accesos y arcos detectores integrados con monitoreo 24/7.',
+    metric: 'Hikvision VASP Partner & certificación Hik-Central',
+    cta: 'Solicitar levantamiento',
+    href: '#st-contacto',
+    image: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
+    alt: 'Instalación de control de acceso Hikvision por ingenieros de Integranet',
+  },
+];
+
 const capabilities = [
   {
+    idx: '01',
     title: 'Conectividad y Fibra Fluke',
     desc: 'Cableado estructurado Panduit, fusión y certificación óptica con garantía.',
     icon: 'network',
+    href: '#st-industrias',
   },
   {
+    idx: '02',
     title: 'Seguridad y Automatización IT/OT',
     desc: 'CCTV Hikvision VASP, control de acceso, arcos detectores y energía.',
     icon: 'shield',
+    href: '#st-industrias',
   },
   {
+    idx: '03',
     title: 'Servidores, Nube AWS y Soporte',
     desc: 'Arquitectura híbrida on-premise / cloud y acompañamiento técnico 24/7.',
     icon: 'cloud',
+    href: '#st-video',
   },
   {
+    idx: '04',
     title: 'TruckControl ERP y PVIntegra',
     desc: 'Plataformas propias en producción para transporte y retail multi-sucursal.',
     icon: 'layers',
+    href: '#st-sw-anchor',
   },
   {
+    idx: '05',
     title: 'Software a la Medida y Agentes IA',
     desc: 'APIs, apps web y automatización inteligente conectada a tus datos.',
     icon: 'cpu',
+    href: '#st-contacto',
   },
 ];
 
 const kpis = [
-  { num: '15+', label: 'Años operando en Baja California', detail: `Fundada en ${COMPANY.foundedYear} en Ensenada con enfoque binacional` },
-  { num: '50+', label: 'Empresas y comercios atendidos', detail: 'Manufactura, autotransporte, retail, salud y gobierno' },
-  { num: '17', label: 'Módulos integrados en TruckControl ERP', detail: 'Enlazados a CONTPAQi Comercial, QuickBooks, Carta Porte y C-TPAT' },
-  { num: '100%', label: 'Redes certificadas en campo', detail: 'Cada enlace se entrega validado con equipo Fluke Networks' },
-  { num: '24/7', label: 'Seguimiento y consultoría permanente', detail: 'Soporte preventivo y correctivo con personal REPSE y DC3' },
+  { raw: 15, suffix: '+', label: 'Años operando en Baja California', detail: `Fundada en ${COMPANY.foundedYear} en Ensenada con enfoque binacional`, pct: 88 },
+  { raw: 50, suffix: '+', label: 'Empresas y comercios atendidos', detail: 'Manufactura, autotransporte, retail, salud y gobierno', pct: 92 },
+  { raw: 17, suffix: '', label: 'Módulos integrados en TruckControl ERP', detail: 'Enlazados a CONTPAQi Comercial, QuickBooks, Carta Porte y C-TPAT', pct: 100 },
+  { raw: 100, suffix: '%', label: 'Redes certificadas en campo', detail: 'Cada enlace se entrega validado con equipo Fluke Networks', pct: 100 },
+  { raw: 24, suffix: '/7', label: 'Seguimiento y consultoría permanente', detail: 'Soporte preventivo y correctivo con personal REPSE y DC3', pct: 96 },
 ];
 
 const industryCards = [
-  {
-    title: 'Autotransporte y Logística',
-    sub: 'TruckControl ERP · Carta Porte & C-TPAT',
-    img: withBase('/assets/photos/infra-rack-team.jpg'),
-  },
-  {
-    title: 'Manufactura e Industria',
-    sub: 'Redes IT/OT certificadas Fluke',
-    img: withBase('/assets/photos/infra-fluke-panduit.jpg'),
-  },
-  {
-    title: 'Seguridad y Control Perimetral',
-    sub: 'Hikvision VASP & Hik-Central',
-    img: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
-  },
-  {
-    title: 'Fibra Óptica de Alta Densidad',
-    sub: 'Fusión y enlaces troncales',
-    img: withBase('/assets/photos/infra-fibra-fusion.jpg'),
-  },
-  {
-    title: 'Retail y Comercios PyME',
-    sub: 'PVIntegra Cloud multi-sucursal',
-    img: withBase('/assets/photos/office-exterior.jpg'),
-  },
-  {
-    title: 'Gobierno, Salud y Educación',
-    sub: 'Equipos certificados en sitio',
-    img: withBase('/assets/photos/team-aniversario.jpg'),
-  },
+  { title: 'Autotransporte y Logística', sub: 'TruckControl ERP · C-TPAT', img: withBase('/assets/photos/infra-rack-team.jpg') },
+  { title: 'Manufactura e Industria', sub: 'Redes IT/OT Fluke', img: withBase('/assets/photos/infra-fluke-panduit.jpg') },
+  { title: 'Seguridad Perimetral', sub: 'Hikvision VASP & Central', img: withBase('/assets/photos/infra-acceso-hikvision.jpg') },
+  { title: 'Fibra Óptica Troncal', sub: 'Fusión y enlaces críticos', img: withBase('/assets/photos/infra-fibra-fusion.jpg') },
+  { title: 'Retail y Comercios PyME', sub: 'PVIntegra Cloud', img: withBase('/assets/photos/office-exterior.jpg') },
+  { title: 'Gobierno, Salud y Educación', sub: 'Soporte especializado', img: withBase('/assets/photos/team-aniversario.jpg') },
 ];
 ---
 
 <!-- Continuous Dark Slate-Navy Mega Band (Softtek Sections 4, 5, 6, 7) -->
 <div class="bg-[#131C2B] text-white">
-  <!-- Section 4: Platforms Showcase + 24 Featured Clients Marquee -->
-  <section id="st-soluciones" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+  <!-- Section 4A: Softtek-style Impact Case Studies Carousel with Pill-Masked Photos -->
+  <section id="st-soluciones" class="mx-auto max-w-6xl px-5 pt-20 pb-14 sm:px-8 lg:pt-24">
     <div class="mb-10 max-w-3xl">
       <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
-        Plataformas propias y casos reales
+        Impacto comprobable
       </p>
       <h2
         data-blur-reveal
-        class="st-display mt-3 text-[clamp(1.85rem,3.4vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white"
+        class="st-display mt-3 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white"
       >
         Hemos contribuido a impulsar la <span class="blur-accent">operación que realmente importa.</span>
       </h2>
     </div>
 
-    <SoftwareShowcase theme="dark" idPrefix="st-sw" />
+    <div class="relative rounded-[28px] border border-[#A0C9EE]/18 bg-[#0D1522] p-6 sm:p-10">
+      {impactCases.map((c, i) => (
+        <article
+          data-st-case={i}
+          class:list={[
+            'st-case-slide grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12',
+            i === 0 && 'is-active',
+          ]}
+        >
+          <div class="lg:col-span-6">
+            <span class="inline-block rounded-full border border-[#A0C9EE]/35 bg-[#003463]/60 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A0C9EE]">
+              {c.tag}
+            </span>
+            <h3 class="st-display mt-5 text-[clamp(1.45rem,2.5vw,2.15rem)] font-bold leading-[1.2] text-white">
+              {c.headline}
+            </h3>
+            <p class="mt-4 text-[14.5px] font-medium text-[#A0C9EE]">
+              {c.metric}
+            </p>
+            <a
+              href={c.href}
+              class="mt-7 inline-flex items-center gap-2 rounded-full border border-[#A0C9EE]/60 px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+            >
+              <span>{c.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
 
-    <!-- Featured 24 Client Marquee inside same proof band -->
+          <div class="lg:col-span-6">
+            <!-- Signature Softtek pill-rounded photo mask + blue geometric ribbon -->
+            <div class="relative overflow-hidden rounded-[44px] border border-[#A0C9EE]/28 bg-[#090D14]">
+              <img
+                src={c.image}
+                alt={c.alt}
+                loading="eager"
+                decoding="async"
+                class="h-[250px] w-full object-cover sm:h-[310px]"
+              />
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#003463]/45 via-transparent to-transparent"
+              ></div>
+              <svg
+                class="pointer-events-none absolute -bottom-4 -right-4 h-28 w-28 opacity-80"
+                viewBox="0 0 120 120"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M120 40 C65 40 40 65 40 120" stroke="#A0C9EE" stroke-width="14" stroke-linecap="round" stroke-opacity="0.72" />
+              </svg>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <!-- Centered circular arrows (Softtek signature) -->
+      <div class="mt-8 flex items-center justify-center gap-4 border-t border-white/10 pt-6">
+        <button
+          type="button"
+          id="st-case-prev"
+          aria-label="Caso anterior"
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <span id="st-case-counter" class="text-xs font-semibold tracking-[0.14em] text-[#CBD5E1]">01 / 03</span>
+        <button
+          type="button"
+          id="st-case-next"
+          aria-label="Siguiente caso"
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 4B: Full Interactive SoftwareShowcase (TruckControl ERP + PVIntegra) -->
+    <div id="st-sw-anchor" class="mt-12 scroll-mt-24">
+      <SoftwareShowcase theme="dark" idPrefix="st-sw" />
+    </div>
+
+    <!-- Featured 24 Client Marquee -->
     <div class="mt-14 border-t border-[#A0C9EE]/16 pt-9">
       <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#A0C9EE]">
@@ -117,13 +213,7 @@ const industryCards = [
           ))}
           {CLIENTS.map((client) => (
             <div class="flex h-11 shrink-0 items-center justify-center px-1 opacity-80" aria-hidden="true">
-              <img
-                src={client.src}
-                alt=""
-                loading="eager"
-                decoding="async"
-                class="max-h-9 w-auto max-w-[140px] object-contain"
-              />
+              <img src={client.src} alt="" loading="eager" decoding="async" class="max-h-9 w-auto max-w-[140px] object-contain" />
             </div>
           ))}
         </div>
@@ -132,11 +222,9 @@ const industryCards = [
   </section>
 
   <!-- Hairline Divider -->
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="h-px bg-[#A0C9EE]/16"></div>
-  </div>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8"><div class="h-px bg-[#A0C9EE]/16"></div></div>
 
-  <!-- Section 5: 5-Pillar Capabilities Icon Row (Softtek Section 5) -->
+  <!-- Section 5: Elevated 5-Pillar Capabilities Cards (Softtek Section 5) -->
   <section id="st-capacidades" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
     <h2
       data-blur-reveal
@@ -145,57 +233,62 @@ const industryCards = [
       Impulsamos con experiencia, <span class="blur-accent">agilidad y confiabilidad.</span>
     </h2>
 
-    <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+    <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {capabilities.map((cap) => (
-        <article class="flex flex-col gap-3.5 border-t border-[#A0C9EE]/20 pt-6 lg:border-t-0 lg:pt-0">
-          <div class="flex h-11 w-11 items-center justify-center rounded-full border border-[#A0C9EE]/35 text-[#A0C9EE]">
-            {cap.icon === 'network' && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <rect x="9" y="3" width="6" height="6" /><rect x="3" y="15" width="6" height="6" /><rect x="15" y="15" width="6" height="6" />
-                <path d="M12 9v3M6 15v-3h12v3" />
-              </svg>
-            )}
-            {cap.icon === 'shield' && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            )}
-            {cap.icon === 'cloud' && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 10z" />
-              </svg>
-            )}
-            {cap.icon === 'layers' && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 12 12 17 22 12" />
-                <polyline points="2 17 12 22 22 17" />
-              </svg>
-            )}
-            {cap.icon === 'cpu' && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <rect x="6" y="6" width="12" height="12" rx="1" />
-                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-              </svg>
-            )}
+        <a href={cap.href} class="st-cap-card group flex flex-col justify-between p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A0C9EE]/35 bg-[#003463]/55 text-[#A0C9EE]">
+                {cap.icon === 'network' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="6" /><rect x="3" y="15" width="6" height="6" /><rect x="15" y="15" width="6" height="6" />
+                    <path d="M12 9v3M6 15v-3h12v3" />
+                  </svg>
+                )}
+                {cap.icon === 'shield' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                )}
+                {cap.icon === 'cloud' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 10z" />
+                  </svg>
+                )}
+                {cap.icon === 'layers' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" />
+                  </svg>
+                )}
+                {cap.icon === 'cpu' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="1" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                )}
+              </div>
+              <span class="text-[11px] font-bold tracking-[0.14em] text-[#64748B]">{cap.idx}</span>
+            </div>
+            <h3 class="st-display mt-5 text-[16.5px] font-bold leading-[1.25] text-white group-hover:text-[#A0C9EE]">
+              {cap.title}
+            </h3>
+            <p class="mt-2 text-[13px] leading-[1.6] text-[#CBD5E1]">{cap.desc}</p>
           </div>
-          <h3 class="st-display text-[17px] font-bold leading-[1.25] text-white">{cap.title}</h3>
-          <p class="text-[13.5px] leading-[1.6] text-[#CBD5E1]">{cap.desc}</p>
-        </article>
+          <span class="mt-5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#A0C9EE]">
+            Ver detalle <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </span>
+        </a>
       ))}
     </div>
   </section>
 
   <!-- Hairline Divider -->
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="h-px bg-[#A0C9EE]/16"></div>
-  </div>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8"><div class="h-px bg-[#A0C9EE]/16"></div></div>
 
-  <!-- Section 6: Results & KPIs Asymmetric Split (Softtek Section 6) -->
+  <!-- Section 6: Results & Animated KPIs Asymmetric Split (Softtek Section 6) -->
   <section id="st-resultados" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
       <div class="lg:col-span-5">
+        <span class="mb-5 block h-1 w-12 bg-[#A0C9EE]" aria-hidden="true"></span>
         <h2
           data-blur-reveal
           class="st-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white"
@@ -206,13 +299,20 @@ const industryCards = [
 
       <div class="divide-y divide-[#A0C9EE]/16 lg:col-span-7">
         {kpis.map((item) => (
-          <div class="grid grid-cols-1 items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-            <p class="st-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-extrabold leading-none tracking-[-0.03em] text-[#A0C9EE] sm:col-span-4">
-              {item.num}
+          <div class="grid grid-cols-1 items-center gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <p
+              class="st-display text-[clamp(2.4rem,4vw,3.55rem)] font-extrabold leading-none tracking-[-0.03em] text-[#A0C9EE] sm:col-span-4"
+              data-st-counter={item.raw}
+              data-st-suffix={item.suffix}
+            >
+              {item.raw}{item.suffix}
             </p>
             <div class="sm:col-span-8">
               <p class="text-[15.5px] font-semibold text-white">{item.label}</p>
               <p class="mt-0.5 text-[13.5px] text-[#94A3B8]">{item.detail}</p>
+              <div class="mt-2.5 h-[2px] w-full overflow-hidden bg-white/10">
+                <div class="h-full bg-[#A0C9EE]/75" style={`width: ${item.pct}%`}></div>
+              </div>
             </div>
           </div>
         ))}
@@ -221,14 +321,11 @@ const industryCards = [
   </section>
 
   <!-- Hairline Divider -->
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="h-px bg-[#A0C9EE]/16"></div>
-  </div>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8"><div class="h-px bg-[#A0C9EE]/16"></div></div>
 
-  <!-- Section 7: Why Us + Overlapping Industries Horizontal Carousel (Softtek Section 7) -->
+  <!-- Section 7: Why Us + Overlapping Industries Carousel with Sculptural Blue Ribbons -->
   <section id="st-industrias" class="st-industries-band pt-20 pb-16 sm:pt-24 lg:pb-0">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-      <!-- Left (42%) -->
       <div class="lg:col-span-5 lg:pb-24">
         <p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
           ¿Por qué Integranet?
@@ -250,9 +347,7 @@ const industryCards = [
             aria-label="Tarjeta anterior"
             class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           </button>
           <button
             type="button"
@@ -260,21 +355,15 @@ const industryCards = [
             aria-label="Siguiente tarjeta"
             class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#A0C9EE]/40 text-[#A0C9EE] transition-colors hover:bg-[#A0C9EE] hover:text-[#090D14]"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
           </button>
         </div>
       </div>
 
-      <!-- Right (58%): Overlapping Horizontal Photo Carousel -->
       <div class="st-industries-overlap lg:col-span-7">
-        <div
-          id="st-ind-track"
-          class="st-ind-track flex gap-4 overflow-x-auto pb-2 pr-4"
-        >
-          {industryCards.map((card) => (
-            <article class="st-ind-card group relative h-[320px] w-[265px] shrink-0 overflow-hidden border border-[#A0C9EE]/20 bg-[#0D111A] sm:h-[340px] sm:w-[290px]">
+        <div id="st-ind-track" class="st-ind-track flex gap-5 overflow-x-auto pb-3 pr-4">
+          {industryCards.map((card, i) => (
+            <article class="st-ind-card group relative h-[332px] w-[268px] shrink-0 overflow-hidden border border-[#A0C9EE]/24 bg-[#0D111A] sm:h-[352px] sm:w-[292px]">
               <img
                 src={card.img}
                 alt={card.title}
@@ -284,13 +373,37 @@ const industryCards = [
               />
               <div
                 aria-hidden="true"
-                class="absolute inset-0 bg-gradient-to-t from-[#090D14]/92 via-[#003463]/35 to-transparent"
+                class="absolute inset-0 bg-gradient-to-t from-[#090D14]/94 via-[#003463]/38 to-[#090D14]/15"
               ></div>
+
+              <!-- Signature sculptural blue-steel ribbon echoing Softtek industry cards -->
+              <svg
+                class="pointer-events-none absolute -right-6 bottom-6 h-36 w-36 opacity-85"
+                viewBox="0 0 140 140"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id={`st-rib-${i}`} x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A0C9EE" stop-opacity="0.88" />
+                    <stop offset="0.55" stop-color="#215A99" stop-opacity="0.72" />
+                    <stop offset="1" stop-color="#003463" stop-opacity="0.35" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d={i % 2 === 0 ? 'M15 110 C45 25 95 20 130 75' : 'M10 35 C55 110 105 95 135 25'}
+                  stroke={`url(#st-rib-${i})`}
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <span class="absolute left-5 top-5 rounded-full border border-white/20 bg-[#090D14]/65 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A0C9EE] backdrop-blur-sm">
+                {card.sub}
+              </span>
+
               <div class="absolute inset-x-0 bottom-0 p-6">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A0C9EE]">
-                  {card.sub}
-                </p>
-                <h3 class="st-display mt-1.5 text-[21px] font-bold leading-[1.18] text-white">
+                <h3 class="st-display text-[22px] font-bold leading-[1.16] text-white">
                   {card.title}
                 </h3>
               </div>
@@ -303,11 +416,54 @@ const industryCards = [
 </div>
 
 <script>
+  // Case studies carousel
+  const cases = Array.from(document.querySelectorAll<HTMLElement>('[data-st-case]'));
+  const caseCounter = document.getElementById('st-case-counter');
+  let activeCase = 0;
+  const showCase = (idx: number) => {
+    activeCase = (idx + cases.length) % cases.length;
+    cases.forEach((c, i) => c.classList.toggle('is-active', i === activeCase));
+    if (caseCounter) {
+      caseCounter.textContent = `${String(activeCase + 1).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}`;
+    }
+  };
+  document.getElementById('st-case-prev')?.addEventListener('click', () => showCase(activeCase - 1));
+  document.getElementById('st-case-next')?.addEventListener('click', () => showCase(activeCase + 1));
+
+  // Industries carousel scroll
   const track = document.getElementById('st-ind-track');
   document.getElementById('st-ind-prev')?.addEventListener('click', () => {
-    track?.scrollBy({ left: -306, behavior: 'smooth' });
+    track?.scrollBy({ left: -312, behavior: 'smooth' });
   });
   document.getElementById('st-ind-next')?.addEventListener('click', () => {
-    track?.scrollBy({ left: 306, behavior: 'smooth' });
+    track?.scrollBy({ left: 312, behavior: 'smooth' });
   });
+
+  // Subtle KPI count-up on scroll enter
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-st-counter]'));
+  if (!prefersReduced && counters.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const target = Number(el.dataset.stCounter || '0');
+          const suffix = el.dataset.stSuffix || '';
+          const start = performance.now();
+          const dur = 850;
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    counters.forEach((c) => io.observe(c));
+  }
 </script>

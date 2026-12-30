@@ -1,5 +1,5 @@
 ---
-import { DEVELOPMENT_PILLARS } from '../../data/integranet';
+import { DEVELOPMENT_PILLARS, AI_PILLARS } from '../../data/integranet';
 import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
 import IntegranetFlowCanvas from './IntegranetFlowCanvas.astro';
 ---
@@ -75,6 +75,54 @@ import IntegranetFlowCanvas from './IntegranetFlowCanvas.astro';
       <!-- Single compact vertical interactive flow visual -->
       <div class="lg:col-span-4" data-clip-reveal>
         <IntegranetFlowCanvas />
+      </div>
+    </div>
+
+    <!-- 3 Official AI Pillars -->
+    <div class="mt-8" data-reveal>
+      <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+        <p class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>Inteligencia Artificial Aplicada</span>
+        </p>
+        <span class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#64748B]">
+          3 ejes de servicio IA
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-px border border-[#A0C9EE]/20 bg-[#A0C9EE]/15 md:grid-cols-3">
+        {AI_PILLARS.map((item) => (
+          <article class="flex h-full flex-col bg-[#131C2B] p-5 sm:p-6 transition-colors hover:bg-[#172235]">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex h-9 w-9 items-center justify-center border border-[#A0C9EE]/30 bg-[#003463]/55 text-[#A0C9EE]">
+                {item.icon === 'spark' && (
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+                  </svg>
+                )}
+                {item.icon === 'workflow' && (
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="4" width="6" height="6" /><rect x="15" y="14" width="6" height="6" />
+                    <path d="M9 7h4a2 2 0 0 1 2 2v5" /><path d="M9 17h3" /><path d="M6 10v7" />
+                  </svg>
+                )}
+                {item.icon === 'agent' && (
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="7" width="14" height="11" rx="1" />
+                    <path d="M12 7V3M9 3h6M9.5 12h.01M14.5 12h.01M9 15h6" />
+                  </svg>
+                )}
+              </div>
+              <span class="l11-mono text-[11px] font-semibold text-[#64748B]">{item.index}</span>
+            </div>
+            <h3 class="l11-display mt-4 text-[17.5px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+              {item.description}
+            </p>
+          </article>
+        ))}
       </div>
     </div>
 

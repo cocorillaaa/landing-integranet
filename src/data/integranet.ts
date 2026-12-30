@@ -224,13 +224,37 @@ export const DEVELOPMENT_PILLARS: DevPillar[] = [
     badge: 'MEDIDA + AGENTES IA',
     title: 'Desarrollos a la Medida e IA',
     description:
-      'Creamos software empresarial específico para tu operación e integramos agentes de inteligencia artificial conectados a tus ERPs, CRMs, WhatsApp y bases de datos.',
+      'Creamos software empresarial específico para tu operación e integramos inteligencia artificial en tus procesos, ERPs, CRMs, WhatsApp y bases de datos.',
     highlights: [
-      'Agentes de IA 24/7 para atención, ventas y automatización interna',
-      'Aplicaciones web, portales corporativos, APIs y microservicios',
-      'Conexión segura con SQL, ERPs existentes y flujos de WhatsApp',
-      'Administración de bases de datos y Cloud Management (DBA)',
+      'Soluciones con IA diseñadas a la medida de tu negocio',
+      'Integración de IA en procesos, ERPs, CRMs y bases SQL',
+      'Creación y gestión de agentes autónomos 24/7',
+      'Aplicaciones web, portales corporativos, APIs y DBA',
     ],
+  },
+];
+
+export const AI_PILLARS = [
+  {
+    index: '01',
+    title: 'Soluciones con IA',
+    description:
+      'Aplicaciones, asistentes y herramientas potenciadas con inteligencia artificial diseñadas a la medida de los retos de tu negocio.',
+    icon: 'spark' as const,
+  },
+  {
+    index: '02',
+    title: 'Integración de IA en procesos',
+    description:
+      'Conectamos inteligencia artificial directamente a tus ERPs, CRMs, bases de datos SQL, flujos internos y canales como WhatsApp.',
+    icon: 'workflow' as const,
+  },
+  {
+    index: '03',
+    title: 'Creación y gestión de agentes',
+    description:
+      'Diseño, despliegue, monitoreo y mejora continua de agentes autónomos 24/7 para atención, ventas y operación empresarial.',
+    icon: 'agent' as const,
   },
 ];
 

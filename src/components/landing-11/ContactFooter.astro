@@ -14,7 +14,7 @@ const interestOptions = [
 
 <section
   id="l11-contacto"
-  class="l11-triangles-band l11-triangles-subtle border-b border-[#A0C9EE]/15 py-14 sm:py-16 lg:py-[68px]"
+  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
 >
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="mb-7">
@@ -41,7 +41,7 @@ const interestOptions = [
           aria-hidden="true"
         >
           <polygon points="120,0 40,0 120,80" fill="#003463" fill-opacity="0.55" />
-          <polygon points="120,0 80,0 120,40" fill="#A0C9EE" fill-opacity="0.45" />
+          <polygon points="120,0 80,0 120,40" fill="#90B2D2" fill-opacity="0.45" />
           <polygon points="40,0 0,40 80,40" fill="#0D111A" fill-opacity="0.18" />
         </svg>
 
@@ -157,13 +157,13 @@ const interestOptions = [
       </aside>
 
       <!-- Right (7 cols): Clean dark validated contact form -->
-      <div class="border border-[#A0C9EE]/20 bg-[#131C2B] p-6 sm:p-8 lg:col-span-7" data-reveal>
-        <div class="border-b border-[#A0C9EE]/15 pb-4">
+      <div class="border border-[#90B2D2]/20 bg-[#131C2B] p-6 sm:p-8 lg:col-span-7" data-reveal>
+        <div class="border-b border-[#90B2D2]/15 pb-4">
           <h3 class="l11-display text-xl font-bold text-[#F8FAFC]">
             Solicitar cotización o sesión técnica
           </h3>
           <p class="mt-1 text-[13.5px] text-[#94A3B8]">
-            Compártenos el reto operativo o de infraestructura. Nuestro equipo responde en horario hábil desde Ensenada, B.C.
+            Cuéntanos tu problemática: diseñamos la solución, implementamos y te brindamos seguimiento y consultoría permanente desde Ensenada, B.C.
           </p>
         </div>
 
@@ -276,7 +276,7 @@ const interestOptions = [
               </svg>
             </button>
             <p class="text-[12px] text-[#94A3B8]">
-              O escríbenos directo a WhatsApp <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-[#A0C9EE] hover:underline">{CONTACT.whatsappDisplay}</a>.
+              O escríbenos directo a WhatsApp <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-[#90B2D2] hover:underline">{CONTACT.whatsappDisplay}</a>.
             </p>
           </div>
 
@@ -285,9 +285,9 @@ const interestOptions = [
             id="l11-form-success"
             role="status"
             aria-live="polite"
-            class="hidden border border-[#A0C9EE]/40 bg-[#0D111A] p-4 text-[13.5px] text-[#E2E8F0]"
+            class="hidden border border-[#90B2D2]/40 bg-[#0D111A] p-4 text-[13.5px] text-[#E2E8F0]"
           >
-            <p class="font-semibold text-[#A0C9EE]">Solicitud validada correctamente (vista previa de demo).</p>
+            <p class="font-semibold text-[#90B2D2]">Solicitud validada correctamente (vista previa de demo).</p>
             <p class="mt-1 text-[#CBD5E1]">
               Para atención inmediata, puedes enviar estos datos directo por WhatsApp o correo a <strong class="text-white">{CONTACT.email}</strong>.
             </p>
@@ -316,10 +316,10 @@ const interestOptions = [
   </div>
 </section>
 
-<!-- Footer with generous bottom mobile clearance (pb-24 md:pb-10) for FloatingContact -->
-<footer class="bg-[#090D14] pt-12 pb-24 md:pb-10 text-[#94A3B8]">
+<!-- Footer with giant architectural "Integranet" wordmark & clearance for FloatingContact -->
+<footer class="relative overflow-hidden bg-[#090D14] pt-12 text-[#94A3B8]">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <div class="flex flex-col gap-8 border-b border-[#A0C9EE]/15 pb-8 md:flex-row md:items-start md:justify-between">
+    <div class="flex flex-col gap-8 border-b border-[#90B2D2]/15 pb-8 md:flex-row md:items-start md:justify-between">
       <div class="max-w-sm">
         <img
           src={COMPANY.logoWhite}
@@ -333,11 +333,14 @@ const interestOptions = [
         <p class="mt-3 text-[13px] leading-relaxed text-[#CBD5E1]">
           {COMPANY.slogans[1]}
         </p>
+        <p class="mt-2 text-[12px] leading-relaxed text-[#64748B]">
+          Diagnóstico, diseño de la solución, implementación y consultoría permanente.
+        </p>
       </div>
 
       <div class="grid grid-cols-2 gap-8 sm:gap-12 text-[13px]">
         <div>
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#A0C9EE]">
+          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
             Secciones
           </p>
           <ul class="mt-3 space-y-2">
@@ -349,7 +352,7 @@ const interestOptions = [
         </div>
 
         <div>
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#A0C9EE]">
+          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
             Corporativo
           </p>
           <ul class="mt-3 space-y-2">
@@ -362,12 +365,20 @@ const interestOptions = [
       </div>
     </div>
 
-    <div class="mt-6 flex flex-col gap-2 text-[12px] text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-6 flex flex-col gap-2 pr-0 text-[12px] text-[#64748B] sm:flex-row sm:items-center sm:justify-between md:pr-20">
       <p>© 2026 {COMPANY.legalName} — Todos los derechos reservados.</p>
       <p class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#4E6981]">
-        Propuesta 11 · Corporativo 2026
+        integranetsoluciones.com
       </p>
     </div>
+  </div>
+
+  <!-- Oversized edge-to-edge brand wordmark (inspired by modern studio footers) -->
+  <div class="relative mt-8 w-full overflow-hidden px-2 pt-2 pb-16 sm:mt-10 sm:pb-6 md:pt-4" aria-hidden="true">
+    <p class="l11-footer-wordmark">Integranet</p>
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 bg-gradient-to-t from-[#090D14] via-[#090D14]/45 to-transparent"
+    ></div>
   </div>
 </footer>
 

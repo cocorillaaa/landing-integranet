@@ -7,7 +7,7 @@
   --ig-blue-corp: #003463;
   --ig-blue-deep: #213C71;
   --ig-steel: #4E6981;
-  --ig-sky: #A0C9EE;
+  --ig-sky: #90B2D2;
   --ig-teal: #059EAF;
   --ig-cyan: #4DC4CE;
   --ig-ice: #F4F8FC;
@@ -26,40 +26,56 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes ig-marquee-left {
-  0% {
+/* Dual-group seamless GPU-composited marquee.
+ * Each .ig-marquee-group holds one compact set of logos (< 4,500px wide so it
+ * stays well within Chromium's single GPU compositor tile limit) and uses
+ * padding-right matching its gap so translate3d(-100%, 0, 0) loops with zero seam jump.
+ */
+@keyframes ig-marquee-group-left {
+  from {
     transform: translate3d(0, 0, 0);
   }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+  to {
+    transform: translate3d(-100%, 0, 0);
   }
 }
 
-@keyframes ig-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
+@keyframes ig-marquee-group-right {
+  from {
+    transform: translate3d(-100%, 0, 0);
   }
-  100% {
+  to {
     transform: translate3d(0, 0, 0);
   }
 }
 
-.ig-marquee-track {
+.ig-marquee-viewport {
   display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: ig-marquee-left 42s linear infinite;
+  overflow: hidden;
+  width: 100%;
+  contain: layout style paint;
 }
 
-.ig-marquee-track-reverse {
+.ig-marquee-group {
   display: flex;
-  width: max-content;
+  flex: 0 0 auto;
+  align-items: center;
+  min-width: 100%;
   will-change: transform;
-  animation: ig-marquee-right 46s linear infinite;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
-.ig-marquee-wrapper:hover .ig-marquee-track,
-.ig-marquee-wrapper:hover .ig-marquee-track-reverse {
+.ig-marquee-group-left {
+  animation: ig-marquee-group-left var(--ig-marquee-duration, 48s) linear infinite;
+}
+
+.ig-marquee-group-right {
+  animation: ig-marquee-group-right var(--ig-marquee-duration, 54s) linear infinite;
+}
+
+.ig-marquee-wrapper:hover .ig-marquee-group,
+.ig-marquee-wrapper:focus-within .ig-marquee-group {
   animation-play-state: paused;
 }
 
@@ -82,8 +98,11 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .ig-marquee-track,
-  .ig-marquee-track-reverse {
+  .ig-marquee-group-left,
+  .ig-marquee-group-right {
     animation: none;
+  }
+  .ig-marquee-viewport {
+    overflow-x: auto;
   }
 }

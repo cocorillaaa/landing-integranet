@@ -36,6 +36,10 @@ export interface DevPillar {
   title: string;
   description: string;
   highlights: string[];
+  meta: string[];
+  solves: string;
+  ctaLabel: string;
+  tabTarget: 'tc' | 'pv' | 'ai';
   isEditablePlaceholder?: boolean;
   note?: string;
 }
@@ -134,9 +138,9 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '01',
     shortTitle: 'Conectividad y Fibra',
     title: 'Conectividad, Redes y Fibra Óptica',
-    tagline: 'Enlaces estables, cableado estructurado certificado y cobertura empresarial sin puntos muertos.',
+    tagline: 'Diagnosticamos, diseñamos e implementamos redes certificadas con seguimiento continuo.',
     description:
-      'Diseñamos, instalamos y certificamos redes de voz, datos y fibra óptica bajo estándares internacionales. Cada enlace se entrega validado con pruebas Fluke Networks para garantizar continuidad y larga vida útil.',
+      'Diseñamos, instalamos y certificamos redes de voz, datos y fibra óptica bajo estándares internacionales. Cada enlace se entrega validado con pruebas Fluke Networks y consultoría permanente para garantizar continuidad.',
     services: [
       'Proyectos integrales de voz, datos y CCTV',
       'Fusión, tendido y certificación de fibra óptica',
@@ -154,9 +158,9 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '02',
     shortTitle: 'Seguridad y Automatización',
     title: 'Seguridad Electrónica, Energía y Automatización',
-    tagline: 'Protección perimetral inteligente, respaldo eléctrico y conectividad industrial IT/OT.',
+    tagline: 'Resolvemos riesgos perimetrales con diseño integral, implementación y soporte permanente.',
     description:
-      'Protegemos instalaciones críticas, plantas de manufactura y complejos corporativos combinando videovigilancia avanzada, controles de acceso, energía confiable y automatización industrial.',
+      'Protegemos instalaciones críticas, plantas de manufactura y complejos corporativos combinando videovigilancia avanzada, controles de acceso, energía confiable y automatización industrial con acompañamiento continuo.',
     services: [
       'CCTV empresarial y centros de monitoreo (Hik-Central)',
       'Controles de acceso y arcos detectores de metales',
@@ -173,7 +177,7 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '03',
     shortTitle: 'Servidores, Nube y Soporte',
     title: 'Servidores, Nube y Soporte TI Especializado',
-    tagline: 'Cómputo escalable on-premise y cloud con acompañamiento técnico continuo.',
+    tagline: 'Cómputo escalable on-premise y cloud con seguimiento y consultoría permanente.',
     description:
       'Consolidamos la operación tecnológica de tu empresa desde el centro de datos físico hasta la nube pública, sumando licenciamiento oficial, arrendamiento de equipo y consultoría TI preventiva y correctiva.',
     services: [
@@ -185,7 +189,7 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     partners: ['AWS', 'Dell Technologies', 'Lenovo', 'Fortinet'],
     image: withBase('/assets/photos/infra-rack-team.jpg'),
     imageAlt: 'Equipo técnico de Integranet configurando servidores en rack empresarial',
-    metric: { value: '24/7', label: 'Continuidad operativa' },
+    metric: { value: '24/7', label: 'Seguimiento permanente' },
   },
 ];
 
@@ -203,6 +207,10 @@ export const DEVELOPMENT_PILLARS: DevPillar[] = [
       'Carta Porte y e-Manifest enlazados a CONTPAQi Comercial y QuickBooks',
       'Business Intelligence, Big Data, C-TPAT, compras, nóminas y bancos',
     ],
+    meta: ['17 módulos', '+10 años', 'Binacional'],
+    solves: 'Centraliza flotas, talleres, costos y cumplimiento fronterizo con seguimiento continuo.',
+    ctaLabel: 'Explorar TruckControl',
+    tabTarget: 'tc',
   },
   {
     id: 'pv-integra',
@@ -217,6 +225,10 @@ export const DEVELOPMENT_PILLARS: DevPillar[] = [
       'Control multi-sucursal: ventas, inventarios, cortes y mermas',
       'Autofacturación desde ticket, comanda digital y KPIs en vivo',
     ],
+    meta: ['Cloud', 'Multi-sucursal', 'PyMEs'],
+    solves: 'Elimina operación aislada y da visibilidad total de ventas, inventario y entregas.',
+    ctaLabel: 'Explorar PVIntegra',
+    tabTarget: 'pv',
   },
   {
     id: 'software-ia',
@@ -224,39 +236,122 @@ export const DEVELOPMENT_PILLARS: DevPillar[] = [
     badge: 'MEDIDA + AGENTES IA',
     title: 'Desarrollos a la Medida e IA',
     description:
-      'Creamos software empresarial específico para tu operación e integramos inteligencia artificial en tus procesos, ERPs, CRMs, WhatsApp y bases de datos.',
+      'Resolvemos tu problemática diseñando software a la medida, soluciones con IA, integraciones de IA en procesos y creación y gestión de agentes con seguimiento permanente.',
     highlights: [
       'Soluciones con IA diseñadas a la medida de tu negocio',
-      'Integración de IA en procesos, ERPs, CRMs y bases SQL',
+      'Integraciones de IA en procesos, ERPs, CRMs y bases SQL',
       'Creación y gestión de agentes autónomos 24/7',
       'Aplicaciones web, portales corporativos, APIs y DBA',
     ],
+    meta: ['A la medida', 'Integraciones IA', 'Agentes 24/7'],
+    solves: 'Conecta sistemas aislados, automatiza captura y acompaña la evolución de tu operación.',
+    ctaLabel: 'Explorar Software e IA',
+    tabTarget: 'ai',
   },
 ];
 
 export const AI_PILLARS = [
   {
     index: '01',
+    key: 'soluciones',
     title: 'Soluciones con IA',
     description:
-      'Aplicaciones, asistentes y herramientas potenciadas con inteligencia artificial diseñadas a la medida de los retos de tu negocio.',
-    icon: 'spark' as const,
+      'Aplicaciones, asistentes internos y herramientas potenciadas con inteligencia artificial diseñadas a la medida de la problemática de tu negocio.',
+    capabilities: ['Asistentes internos', 'Lectura documental', 'Análisis operativo'],
+    icon: 'soluciones' as const,
   },
   {
     index: '02',
-    title: 'Integración de IA en procesos',
+    key: 'integraciones',
+    title: 'Integraciones de IA en procesos',
     description:
-      'Conectamos inteligencia artificial directamente a tus ERPs, CRMs, bases de datos SQL, flujos internos y canales como WhatsApp.',
-    icon: 'workflow' as const,
+      'Conectamos inteligencia artificial directamente a tus ERPs, CRMs, bases de datos SQL, flujos internos y canales como WhatsApp sin reemplazar tu operación.',
+    capabilities: ['ERPs y CRMs', 'Bases SQL y APIs', 'WhatsApp empresarial'],
+    icon: 'integraciones' as const,
   },
   {
     index: '03',
+    key: 'agentes',
     title: 'Creación y gestión de agentes',
     description:
-      'Diseño, despliegue, monitoreo y mejora continua de agentes autónomos 24/7 para atención, ventas y operación empresarial.',
-    icon: 'agent' as const,
+      'Diseño, despliegue, monitoreo, seguimiento y consultoría permanente sobre agentes autónomos 24/7 para atención, ventas y operación empresarial.',
+    capabilities: ['Agentes 24/7', 'Monitoreo continuo', 'Mejora permanente'],
+    icon: 'agentes' as const,
   },
 ];
+
+export const CUSTOM_SOFTWARE_IA = {
+  title: 'Desarrollos a la Medida e IA',
+  subtitle: 'Ingeniería de software + Inteligencia Artificial aplicada a tu operación',
+  description:
+    'No entregamos plantillas genéricas: analizamos tu problemática real, diseñamos la solución exacta, implementamos sobre tus sistemas actuales y damos seguimiento y consultoría permanente.',
+  tracks: [
+    {
+      key: 'soluciones',
+      tabLabel: 'Soluciones con IA',
+      eyebrow: 'Eje IA 01 · Aplicaciones inteligentes',
+      title: 'Soluciones con IA diseñadas para tus retos reales',
+      summary:
+        'Creamos herramientas y aplicaciones con inteligencia artificial enfocadas en resolver cuellos de botella concretos de lectura documental, atención interna y análisis de datos.',
+      deliverables: [
+        'Asistentes internos entrenados con documentación, políticas y manuales de tu empresa',
+        'Extracción estructurada de correos, PDFs, órdenes de compra y formatos operativos',
+        'Tableros y consultas en lenguaje natural sobre información del negocio',
+        'Portales y aplicaciones web a la medida con capas de IA integradas',
+      ],
+      stack: ['Modelos LLM', 'APIs privadas', 'Portales Web', 'Control de acceso'],
+      ctaOption: 'Integración con Agentes de IA',
+    },
+    {
+      key: 'integraciones',
+      tabLabel: 'Integraciones en procesos',
+      eyebrow: 'Eje IA 02 · Conexión con tus sistemas',
+      title: 'Integraciones de IA en procesos y sistemas existentes',
+      summary:
+        'Conectamos IA directamente a los ERPs, CRMs, bases de datos y canales que tu equipo ya utiliza para eliminar doble captura y acelerar decisiones sin cambiar de plataforma.',
+      deliverables: [
+        'Sincronización bidireccional con TruckControl ERP, PVIntegra, CONTPAQi y QuickBooks',
+        'Automatización de flujos en WhatsApp Business, correo corporativo y formularios web',
+        'Conexión segura a bases de datos SQL, microservicios y APIs de terceros',
+        'Validaciones automáticas y alertas ante excepciones o registros incompletos',
+      ],
+      stack: ['ERPs & CRMs', 'SQL / DBA', 'Webhooks & APIs', 'WhatsApp Business'],
+      ctaOption: 'Integración con Agentes de IA',
+    },
+    {
+      key: 'agentes',
+      tabLabel: 'Gestión de agentes',
+      eyebrow: 'Eje IA 03 · Operación continua',
+      title: 'Creación y gestión de agentes autónomos 24/7',
+      summary:
+        'Diseñamos, desplegamos, monitoreamos y optimizamos agentes de IA de principio a fin, con trazabilidad, reglas de negocio claras y consultoría permanente.',
+      deliverables: [
+        'Agentes de atención, cotización y seguimiento comercial activos 24/7',
+        'Agentes operativos para recepción documental, despacho, validación y cierre',
+        'Gobierno, supervisión de calidad y actualización continua de instrucciones',
+        'Soporte técnico y evolución permanente conforme crecen tus procesos',
+      ],
+      stack: ['Despliegue 24/7', 'Trazabilidad', 'Guardrails', 'Consultoría continua'],
+      ctaOption: 'Integración con Agentes de IA',
+    },
+    {
+      key: 'medida',
+      tabLabel: 'Software a la medida',
+      eyebrow: 'Ingeniería empresarial',
+      title: 'Aplicaciones web, APIs y portales hechos para tu empresa',
+      summary:
+        'Desarrollamos sistemas robustos en nube o servidor propio cuando el software comercial no cubre tus reglas de negocio, integrándolos con toda tu infraestructura TI.',
+      deliverables: [
+        'Plataformas web corporativas, portales de clientes, proveedores y operación',
+        'Aplicaciones móviles operativas integradas en tiempo real a tu núcleo central',
+        'Diseño, optimización y administración de bases de datos (DBA)',
+        'Mantenimiento evolutivo, seguridad y acompañamiento técnico permanente',
+      ],
+      stack: ['Web Apps', 'Apps móviles', 'Cloud AWS / On-Prem', 'DBA & APIs'],
+      ctaOption: 'Desarrollo de Software a la Medida',
+    },
+  ],
+};
 
 export const TRUCKCONTROL_ERP = {
   title: 'TruckControl ERP',
@@ -321,13 +416,63 @@ export const PV_INTEGRA = {
 };
 
 export const PROMO_VIDEO = {
-  /** Adjuntar aquí la ruta pública del archivo final (ej. withBase('/assets/video/integranet-promo.mp4')) cuando esté listo. */
+  /**
+   * Adjuntar aquí la ruta pública del archivo final
+   * (ej. withBase('/assets/video/integranet-promo.mp4')) cuando esté listo.
+   * Mientras `src` esté vacío, el hero muestra una fotografía real de campo
+   * en lugar de un reproductor sin contenido.
+   */
   src: '',
-  poster: withBase('/assets/photos/hero-abstract-blue.jpg'),
+  poster: withBase('/assets/photos/hero-puerto-ensenada.jpg'),
   title: 'Video promocional corporativo Integranet 2026',
-  statusLabel: 'En producción con IA · Espacio listo para adjuntar MP4',
-  caption:
-    'Espacio reservado para el video promocional de presentación que resume nuestras divisiones de Infraestructura, Software (TruckControl & PVIntegra) y Agentes de IA.',
+  eyebrow: 'Presentación corporativa 2026',
+  format: 'MP4 · 16:9',
+  /** Panel editorial rotativo (cada 3s) que ocupa el lugar del reproductor mientras no hay video. */
+  carouselIntervalMs: 3000,
+  slides: [
+    {
+      src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+      alt: 'Rack Panduit con cableado estructurado azul instalado por personal de Integranet',
+      eyebrow: 'Trabajo en sitio · 01',
+      title: 'Cableado estructurado Panduit y grabación Hikvision',
+    },
+    {
+      src: withBase('/assets/photos/infra-fibra-charola-hd.jpg'),
+      alt: 'Charola de fusión y empalme de fibra óptica realizada por Integranet',
+      eyebrow: 'Fibra óptica · 02',
+      title: 'Fusión, empalme y ordenamiento profesional de fibra óptica',
+    },
+    {
+      src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
+      alt: 'Equipo Fluke Networks Versiv 2 certificando enlaces con resultado aprobatorio',
+      eyebrow: 'Certificación · 03',
+      title: 'Validación de cada nodo con equipo Fluke Networks Versiv 2',
+    },
+    {
+      src: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+      alt: 'Centro de monitoreo CCTV industrial implementado por Integranet',
+      eyebrow: 'Seguridad electrónica · 04',
+      title: 'Centros de monitoreo CCTV y videovigilancia empresarial',
+    },
+    {
+      src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
+      alt: 'Peinado de cableado estructurado Cat6 con velcro Panduit en site empresarial',
+      eyebrow: 'Redes empresariales · 05',
+      title: 'Peinado y etiquetado Cat6 bajo estándares internacionales',
+    },
+    {
+      src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
+      alt: 'Instalación de enlaces satelitales e inalámbricos en sitio por equipo de Integranet',
+      eyebrow: 'Conectividad · 06',
+      title: 'Enlaces satelitales e inalámbricos de alta disponibilidad',
+    },
+  ],
+  still: {
+    src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+    alt: 'Rack Panduit con cableado estructurado azul instalado por personal de Integranet',
+    eyebrow: 'Trabajo en sitio',
+    title: 'Cableado estructurado certificado e instalado por nuestro equipo',
+  },
 };
 
 export const ROLE_SOLUTIONS: RoleSolution[] = [
@@ -564,12 +709,6 @@ export const OFFICE_GALLERY: OfficePhoto[] = [
     title: 'Nuestro Equipo · 15 Aniversario',
     caption: 'Ingenieros, técnicos certificados y especialistas en desarrollo.',
     isPlaceholder: false,
-  },
-  {
-    src: withBase('/assets/placeholders/office-interior-collab.jpg'),
-    title: 'Sala de Ingeniería (Referencia visual)',
-    caption: 'Imagen temporal — se reemplazará por fotografías reales de interiores.',
-    isPlaceholder: true,
   },
 ];
 

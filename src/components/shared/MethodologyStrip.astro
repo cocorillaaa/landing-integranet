@@ -11,56 +11,64 @@ const { theme = 'dark', className = '' } = Astro.props;
 const palette = {
   dark: {
     section: 'bg-[#0D111A] border-y border-white/10 text-[#F8FAFC]',
-    eyebrow: 'text-[#A0C9EE]',
+    eyebrow: 'text-[#90B2D2]',
     heading: 'text-[#F8FAFC]',
     lead: 'text-[#CBD5E1]',
-    grid: 'border-white/15 divide-white/15',
-    num: 'text-[#A0C9EE]',
+    grid: 'border-[#90B2D2]/20 bg-[#90B2D2]/14',
+    card: 'bg-[#111927] hover:bg-[#162133]',
+    num: 'text-[#90B2D2]',
     title: 'text-[#F8FAFC]',
     body: 'text-[#CBD5E1]',
+    track: 'bg-[#1E2B3E]',
   },
   navy: {
     section: 'bg-[#00274B] border-y border-white/15 text-white',
-    eyebrow: 'text-[#A0C9EE]',
+    eyebrow: 'text-[#90B2D2]',
     heading: 'text-white',
     lead: 'text-[#E2E8F0]',
-    grid: 'border-white/20 divide-white/20',
-    num: 'text-[#A0C9EE]',
+    grid: 'border-white/20 bg-white/15',
+    card: 'bg-[#062E54] hover:bg-[#0A3866]',
+    num: 'text-[#90B2D2]',
     title: 'text-white',
     body: 'text-[#E2E8F0]',
+    track: 'bg-white/15',
   },
   slate: {
     section: 'bg-[#141D2B] border-y border-[#4E6981]/40 text-[#F8FAFC]',
-    eyebrow: 'text-[#A0C9EE]',
+    eyebrow: 'text-[#90B2D2]',
     heading: 'text-[#F8FAFC]',
     lead: 'text-[#DCE6F2]',
-    grid: 'border-[#4E6981]/40 divide-[#4E6981]/40',
-    num: 'text-[#A0C9EE]',
+    grid: 'border-[#4E6981]/50 bg-[#4E6981]/35',
+    card: 'bg-[#182334] hover:bg-[#1E2C42]',
+    num: 'text-[#90B2D2]',
     title: 'text-[#F8FAFC]',
     body: 'text-[#DCE6F2]',
+    track: 'bg-[#2A3A52]',
   },
   light: {
     section: 'bg-[#F6F8FA] border-y border-[#CBD5E1] text-[#0D111A]',
     eyebrow: 'text-[#003463]',
     heading: 'text-[#0D111A]',
     lead: 'text-[#334155]',
-    grid: 'border-[#CBD5E1] divide-[#CBD5E1]',
+    grid: 'border-[#CBD5E1] bg-[#CBD5E1]',
+    card: 'bg-white hover:bg-[#F8FAFC]',
     num: 'text-[#003463]',
     title: 'text-[#0D111A]',
     body: 'text-[#475569]',
+    track: 'bg-[#E2E8F0]',
   },
 }[theme];
 ---
 
-<section class:list={['py-12 sm:py-14', palette.section, className]} aria-label="Cómo trabajamos con cada cliente">
+<section class:list={['py-12 sm:py-16', palette.section, className]} aria-label="Cómo trabajamos con cada cliente">
   <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end mb-8">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end mb-9">
       <div class="lg:col-span-7">
-        <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.eyebrow]}>
-          Acompañamiento integral · De principio a fin
+        <p class:list={['l11-mono text-[11px] font-semibold uppercase tracking-[0.14em]', palette.eyebrow]}>
+          &gt;&gt;&gt;&gt; Acompañamiento integral · De principio a fin
         </p>
-        <h3 class:list={['mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
-          No solo entregamos tecnología: resolvemos, implementamos y te acompañamos de forma permanente.
+        <h3 class:list={['l11-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
+          No solo entregamos tecnología: resolvemos, diseñamos, implementamos y te acompañamos de forma permanente.
         </h3>
       </div>
       <p class:list={['text-sm leading-relaxed lg:col-span-5 lg:text-right lg:ml-auto lg:max-w-[44ch]', palette.lead]}>
@@ -71,26 +79,50 @@ const palette = {
     <div
       data-stagger
       class:list={[
-        'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b divide-y sm:divide-y-0 lg:divide-x',
+        'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px border',
         palette.grid,
       ]}
     >
-      {METHODOLOGY_STAGES.map((stage) => (
-        <article class="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0">
-          <div class="flex items-baseline justify-between gap-3">
-            <span class:list={['text-xs font-bold uppercase tracking-[0.14em]', palette.num]}>
+      {METHODOLOGY_STAGES.map((stage, idx) => {
+        const pct = Math.round(((idx + 1) / METHODOLOGY_STAGES.length) * 100);
+        return (
+          <article class:list={['relative flex h-full flex-col overflow-hidden p-6 transition-colors', palette.card]}>
+            <!-- Progressive top phase bar (25% / 50% / 75% / 100%) -->
+            <div class:list={['absolute inset-x-0 top-0 h-[3px]', palette.track]} aria-hidden="true">
+              <div class="h-full bg-[#0F6197]" style={`width: ${pct}%;`}></div>
+            </div>
+
+            <!-- Subtle background watermark number -->
+            <span
+              aria-hidden="true"
+              class="l11-display pointer-events-none select-none absolute right-3 top-2 text-[58px] font-extrabold leading-none tracking-[-0.05em] text-[#90B2D2]/[0.06]"
+            >
               {stage.step}
             </span>
-            <span class:list={['text-xs opacity-50', palette.num]} aria-hidden="true">→</span>
-          </div>
-          <h4 class:list={['mt-3 text-base font-bold leading-snug', palette.title]}>
-            {stage.title}
-          </h4>
-          <p class:list={['mt-2 text-[13.5px] leading-relaxed', palette.body]}>
-            {stage.summary}
-          </p>
-        </article>
-      ))}
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <span class:list={['l11-mono text-[11px] font-semibold uppercase tracking-[0.14em]', palette.num]}>
+                Fase {stage.step}
+              </span>
+              <span class:list={['l11-mono text-[10px] opacity-70', palette.num]}>
+                {pct}%
+              </span>
+            </div>
+            <h4 class:list={['l11-display relative z-10 mt-4 text-[17px] font-bold leading-snug', palette.title]}>
+              {stage.title}
+            </h4>
+            <p class:list={['relative z-10 mt-2.5 flex-1 text-[13.5px] leading-relaxed', palette.body]}>
+              {stage.summary}
+            </p>
+            <div class="relative z-10 mt-5 flex items-center gap-2 border-t border-[#90B2D2]/12 pt-3">
+              <span class="h-1.5 w-1.5 bg-[#0F6197]" aria-hidden="true"></span>
+              <span class:list={['l11-mono text-[10px] uppercase tracking-[0.1em] opacity-80', palette.num]}>
+                {idx === METHODOLOGY_STAGES.length - 1 ? 'Ciclo permanente' : `Paso ${stage.step} → ${String(idx + 2).padStart(2, '0')}`}
+              </span>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>

@@ -1,12 +1,12 @@
 ---
-import { DEVELOPMENT_PILLARS, AI_PILLARS } from '../../data/integranet';
+import { DEVELOPMENT_PILLARS, AI_PILLARS, TRUCKCONTROL_ERP } from '../../data/integranet';
 import SoftwareShowcase from '../shared/SoftwareShowcase.astro';
 import AgentDemoShowcase from '../shared/AgentDemoShowcase.astro';
 ---
 
 <section
   id="l11-software"
-  class="border-b border-[#A0C9EE]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
+  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
 >
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <!-- Section Header -->
@@ -20,33 +20,91 @@ import AgentDemoShowcase from '../shared/AgentDemoShowcase.astro';
           data-blur-reveal
           class="l11-display mt-3.5 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
         >
-          Plataformas propias y <span class="blur-accent">agentes de IA</span> conectados a tu operación.
+          Plataformas propias, software a la medida y <span class="blur-accent">agentes de IA</span>.
         </h2>
       </div>
       <div class="lg:col-span-4 lg:text-right">
-        <p class="text-[14.5px] leading-relaxed text-[#94A3B8] lg:ml-auto lg:max-w-[38ch]">
-          Desde sistemas ERP de misión crítica hasta automatizaciones inteligentes integradas con tus bases de datos, WhatsApp y procesos actuales.
+        <p class="text-[14.5px] leading-relaxed text-[#94A3B8] lg:ml-auto lg:max-w-[40ch]">
+          Resolvemos la problemática de raíz: diseñamos la solución, implementamos sobre tu operación y damos seguimiento y consultoría permanente.
         </p>
       </div>
     </div>
 
-    <!-- Balanced 3-Column Pillars Grid -->
+    <!-- Elevated 3-Column Pillars Grid (TruckControl ERP · PVIntegra · Desarrollos a la Medida e IA) -->
     <div
       data-stagger
-      class="mt-8 grid grid-cols-1 gap-px border border-[#A0C9EE]/20 bg-[#A0C9EE]/15 lg:grid-cols-3"
+      data-spotlight-grid
+      class="mt-8 grid grid-cols-1 gap-px border border-[#90B2D2]/22 bg-[#90B2D2]/16 lg:grid-cols-3"
     >
       {DEVELOPMENT_PILLARS.map((pillar) => (
-        <article class="flex h-full flex-col bg-[#131C2B] p-6 sm:p-7 transition-colors hover:bg-[#172235]">
+        <article class="l11-pillar-card group flex h-full flex-col p-6 sm:p-7">
+          <!-- Subtle oversized architectural watermark index -->
+          <span
+            aria-hidden="true"
+            class="l11-display pointer-events-none select-none absolute -right-2 -top-4 text-[96px] font-extrabold leading-none tracking-[-0.05em] text-[#90B2D2]/[0.055] transition-transform duration-300 group-hover:-translate-x-1"
+          >
+            {pillar.index}
+          </span>
+
+          <!-- Top badge row -->
           <div class="flex items-center justify-between gap-3">
-            <span class="l11-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A0C9EE]">
+            <span class="l11-mono inline-flex items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#90B2D2]">
+              <span class="h-1.5 w-1.5 bg-[#0F6197]" aria-hidden="true"></span>
               {pillar.badge}
             </span>
             <span class="l11-mono text-[11px] font-semibold text-[#64748B]">
-              {pillar.index}
+              {pillar.index} / 03
             </span>
           </div>
 
-          <h3 class="l11-display mt-3.5 text-[21px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+          <!-- Platform-specific visual header anchor -->
+          <div class="mt-5 flex h-14 items-center gap-3.5 border border-[#90B2D2]/14 bg-[#0D111A]/85 px-3.5">
+            {pillar.tabTarget === 'tc' && (
+              <>
+                <img
+                  src={TRUCKCONTROL_ERP.logo}
+                  alt={TRUCKCONTROL_ERP.logoAlt}
+                  loading="eager"
+                  decoding="async"
+                  width="38"
+                  height="38"
+                  class="h-9 w-9 shrink-0 object-contain"
+                />
+                <div class="min-w-0 flex-1 border-l border-[#90B2D2]/15 pl-3">
+                  <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Arquitectura modular</p>
+                  <p class="truncate text-[12px] text-[#CBD5E1]">Tráfico · Taller · GPS · Fiscal</p>
+                </div>
+              </>
+            )}
+
+            {pillar.tabTarget === 'pv' && (
+              <div class="flex w-full items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">Ecosistema cloud</p>
+                  <p class="truncate text-[12px] text-[#CBD5E1]">POS · Pedidos · GPS · Sucursales</p>
+                </div>
+                <div class="flex shrink-0 items-center gap-1.5 border-l border-[#90B2D2]/15 pl-3">
+                  <span class="l11-display text-[15px] font-bold leading-none text-[#F8FAFC] tabular-nums">5</span>
+                  <span class="text-[10.5px] leading-tight text-[#94A3B8]">módulos<br />en vivo</span>
+                </div>
+              </div>
+            )}
+
+            {pillar.tabTarget === 'ai' && (
+              <div class="flex w-full items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">Integración continua</p>
+                  <p class="truncate text-[12px] text-[#CBD5E1]">ERP · CRM · SQL · Agentes IA</p>
+                </div>
+                <div class="flex shrink-0 items-center gap-1.5 border-l border-[#90B2D2]/15 pl-3">
+                  <span class="l11-display text-[15px] font-bold leading-none text-[#F8FAFC] tabular-nums">24/7</span>
+                  <span class="text-[10.5px] leading-tight text-[#94A3B8]">gestión<br />y soporte</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <h3 class="l11-display mt-5 text-[22px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
             {pillar.title}
           </h3>
 
@@ -54,50 +112,151 @@ import AgentDemoShowcase from '../shared/AgentDemoShowcase.astro';
             {pillar.description}
           </p>
 
-          <ul class="mt-5 flex-1 space-y-2 border-t border-[#A0C9EE]/12 pt-4 text-[12.5px] leading-snug text-[#CBD5E1]">
+          <!-- Compact metadata chips -->
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {pillar.meta.map((tag) => (
+              <span class="l11-mono border border-[#4E6981]/55 bg-[#0D111A] px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-[#90B2D2]">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <ul class="mt-5 flex-1 space-y-2 border-t border-[#90B2D2]/12 pt-4 text-[12.5px] leading-snug text-[#CBD5E1]">
             {pillar.highlights.map((item) => (
-              <li class="flex items-start gap-2">
-                <span class="mt-[6px] h-1.5 w-1.5 shrink-0 bg-[#A0C9EE]" aria-hidden="true"></span>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-[6px] h-[3px] w-[7px] shrink-0 bg-[#0F6197]" aria-hidden="true"></span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
+
+          <!-- Problem-resolution note + direct tab jump button -->
+          <div class="mt-5 border-t border-[#90B2D2]/14 pt-4">
+            <p class="text-[11.5px] leading-snug text-[#94A3B8]">
+              <span class="l11-mono mr-1.5 text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Enfoque:</span>
+              {pillar.solves}
+            </p>
+            <button
+              type="button"
+              data-jump-sw-tab={pillar.tabTarget}
+              class="mt-3.5 inline-flex w-full cursor-pointer items-center justify-between border border-[#90B2D2]/22 bg-[#0D111A] px-3.5 py-2.5 text-[12.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] hover:text-white"
+            >
+              <span>{pillar.ctaLabel}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
         </article>
       ))}
     </div>
 
-    <!-- 3 Official AI Pillars -->
-    <div class="mt-8" data-reveal>
-      <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-        <p class="l11-eyebrow">
-          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
-          <span>Inteligencia Artificial Aplicada</span>
-        </p>
-        <span class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#64748B]">
+    <!-- 3 Official AI Pillars (exact requested axes, clean typography, zero icons) -->
+    <div class="mt-10" data-reveal>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="l11-eyebrow">
+            <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+            <span>Inteligencia Artificial Aplicada</span>
+          </p>
+          <p class="mt-1.5 text-[14px] text-[#94A3B8]">
+            Acompañamos cada iniciativa de IA desde el diagnóstico hasta la operación y consultoría permanente.
+          </p>
+        </div>
+        <span class="l11-display border border-[#4E6981]/50 bg-[#131C2B] px-3 py-1 text-[11px] font-semibold tracking-[0.02em] text-[#CBD5E1]">
           3 ejes de servicio IA
         </span>
       </div>
 
-      <div class="grid grid-cols-1 gap-px border border-[#A0C9EE]/20 bg-[#A0C9EE]/15 md:grid-cols-3">
+      <div
+        data-spotlight-grid
+        class="grid grid-cols-1 gap-px border border-[#90B2D2]/22 bg-[#90B2D2]/16 md:grid-cols-3"
+      >
         {AI_PILLARS.map((item) => (
-          <article class="flex h-full flex-col justify-center bg-[#131C2B] p-6 sm:p-7 transition-colors hover:bg-[#172235]">
-            <h3 class="l11-display text-[19px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+          <article class="l11-pillar-card group flex h-full flex-col p-6 sm:p-7">
+            <div class="flex items-baseline justify-between gap-3 border-b border-[#90B2D2]/14 pb-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="h-[2px] w-6 bg-[#0F6197]" aria-hidden="true"></span>
+                <span class="l11-display text-[12px] font-semibold tracking-[0.02em] text-[#90B2D2]">
+                  Eje {item.index}
+                </span>
+              </div>
+              <span class="l11-display text-[11px] font-medium tabular-nums text-[#64748B]">
+                {item.index} / 03
+              </span>
+            </div>
+
+            <h3 class="l11-display mt-5 text-[20px] font-bold tracking-[-0.02em] text-[#F8FAFC]">
               {item.title}
             </h3>
-            <p class="mt-2.5 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+            <p class="mt-2.5 flex-1 text-[13.5px] leading-[1.65] text-[#CBD5E1]">
               {item.description}
             </p>
+
+            <div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#90B2D2]/12 pt-4">
+              {item.capabilities.map((cap) => (
+                <span class="border border-[#4E6981]/50 bg-[#0D111A] px-2.5 py-1 text-[11.5px] font-medium text-[#CBD5E1]">
+                  {cap}
+                </span>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              data-jump-sw-tab="ai"
+              data-jump-ai-track={item.key}
+              class="mt-4 inline-flex w-fit cursor-pointer items-center gap-1.5 text-[12.5px] font-semibold text-[#90B2D2] transition-colors hover:text-white"
+            >
+              <span>Ver alcance en plataforma</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </article>
         ))}
       </div>
     </div>
 
-    <!-- Scroll-driven 4-stage AI workflow (outside data-reveal so GSAP pin has no transform ancestor) -->
-    <AgentDemoShowcase variant="section" rounded={false} />
+    <!-- Flujo operativo automatizado — timeline alternado vinculado al scroll (sin pin vacío) -->
+    <div class="mt-10">
+      <AgentDemoShowcase />
+    </div>
 
-    <!-- Interactive Software Showcase (TruckControl ERP zoom diagram + PVIntegra cloud architecture) -->
-    <div class="mt-8" data-reveal>
+    <!-- Interactive Software Showcase (3 plataformas: TruckControl ERP + PVIntegra + Desarrollos a la Medida e IA) -->
+    <div class="mt-10" data-reveal>
       <SoftwareShowcase theme="dark" idPrefix="l11-sw" />
     </div>
   </div>
 </section>
+
+<script>
+  // Subtle matte pointer spotlight inside architectural pillar grids (throttled via rAF)
+  document.querySelectorAll<HTMLElement>('[data-spotlight-grid]').forEach((grid) => {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.l11-pillar-card'));
+    let rafId = 0;
+
+    grid.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        cards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    });
+  });
+
+  // Jump buttons from pillar / AI cards straight into SoftwareShowcase tabs
+  document.querySelectorAll<HTMLButtonElement>('[data-jump-sw-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.jumpSwTab;
+      const track = btn.dataset.jumpAiTrack;
+      if (!tab) return;
+      document.dispatchEvent(
+        new CustomEvent('ig:open-sw-tab', { detail: { tab, track } })
+      );
+      const showcase = document.querySelector<HTMLElement>('[data-ig-sw="l11-sw"]');
+      showcase?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>

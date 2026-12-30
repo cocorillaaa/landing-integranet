@@ -8,20 +8,33 @@ interface Props {
 
 const { theme = 'dark', compact = false } = Astro.props;
 
-const borderClass =
+const panelClass =
   theme === 'light'
     ? 'border-[#CBD5E1] bg-[#0D111A]'
     : theme === 'slate'
       ? 'border-[#4E6981]/60 bg-[#141D2B]'
-      : 'border-white/20 bg-[#0D111A]';
+      : 'border-[#90B2D2]/25 bg-[#0D111A]';
 
-const captionClass =
-  theme === 'light' ? 'text-[#475569]' : 'text-[#CBD5E1]';
+const captionClass = theme === 'light' ? 'text-[#475569]' : 'text-[#CBD5E1]';
+const hasVideo = Boolean(PROMO_VIDEO.src);
+const slides = PROMO_VIDEO.slides;
+const intervalMs = PROMO_VIDEO.carouselIntervalMs ?? 3000;
 ---
 
-<div class="w-full">
-  <div class:list={['relative aspect-video w-full overflow-hidden border', borderClass]}>
-    {PROMO_VIDEO.src ? (
+<!--
+  Panel editorial del hero.
+  Con archivo de video: reproductor nativo con su ficha.
+  Sin archivo: carrusel de fotografías reales de campo rotando cada 3 segundos
+  con transición suave, barra de progreso por slide y pausa al pasar el cursor.
+-->
+<div
+  class:list={['w-full border p-2.5 sm:p-3', panelClass]}
+  data-hero-carousel={!hasVideo ? 'true' : undefined}
+  data-interval={!hasVideo ? String(intervalMs) : undefined}
+  style={`--hero-slide-duration: ${intervalMs}ms;`}
+>
+  <div class="relative aspect-video w-full overflow-hidden border border-[#90B2D2]/15 bg-[#090D14]">
+    {hasVideo ? (
       <video
         controls
         playsinline
@@ -33,42 +46,295 @@ const captionClass =
         Tu navegador no soporta la reproducción de video HTML5.
       </video>
     ) : (
-      <div class="relative h-full w-full">
-        <img
-          src={PROMO_VIDEO.poster}
-          alt={PROMO_VIDEO.title}
-          loading="eager"
-          decoding="async"
-          class="h-full w-full object-cover opacity-55"
-        />
+      <>
+        {slides.map((slide, idx) => (
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            loading="eager"
+            fetchpriority={idx === 0 ? 'high' : 'auto'}
+            decoding="async"
+            data-carousel-slide={idx}
+            data-active={idx === 0 ? 'true' : 'false'}
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+            class="hero-carousel-img absolute inset-0 h-full w-full object-cover object-center"
+          />
+        ))}
+
+        <!-- Subtle bottom dark scrim so slide counter/controls read clearly -->
         <div
-          class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center"
-          style="background: linear-gradient(180deg, rgba(13,17,26,0.38) 0%, rgba(13,17,26,0.82) 100%);"
-        >
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090D14]/80 via-[#090D14]/30 to-transparent"
+        ></div>
+
+        <!-- Prev / Next architectural buttons (visible on hover/focus or touch) -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-between px-2.5">
           <span
-            class:list={[
-              'flex items-center justify-center border border-white/50 bg-[#0D111A]/80 text-white',
-              compact ? 'h-12 w-12 mb-3' : 'h-14 w-14 mb-4',
-            ]}
-            aria-hidden="true"
+            data-carousel-counter
+            class="pointer-events-auto border border-[#90B2D2]/30 bg-[#0D111A]/88 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-[0.06em] tabular-nums text-[#F8FAFC]"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+            01 / {String(slides.length).padStart(2, '0')}
           </span>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A0C9EE]">
-            {PROMO_VIDEO.statusLabel}
+          <div class="pointer-events-auto flex items-center gap-1">
+            <button
+              type="button"
+              data-carousel-prev
+              aria-label="Imagen anterior"
+              class="flex h-7 w-7 cursor-pointer items-center justify-center border border-[#90B2D2]/30 bg-[#0D111A]/85 text-[#E2E8F0] transition-colors hover:border-[#90B2D2] hover:bg-[#0F6197] hover:text-white"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-carousel-next
+              aria-label="Siguiente imagen"
+              class="flex h-7 w-7 cursor-pointer items-center justify-center border border-[#90B2D2]/30 bg-[#0D111A]/85 text-[#E2E8F0] transition-colors hover:border-[#90B2D2] hover:bg-[#0F6197] hover:text-white"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+
+  <!-- Progress indicator segments (1 per slide) -->
+  {!hasVideo && (
+    <div
+      class="mt-2.5 grid gap-1.5"
+      style={`grid-template-columns: repeat(${slides.length}, minmax(0, 1fr));`}
+      role="tablist"
+      aria-label="Seleccionar fotografía de obra en sitio"
+    >
+      {slides.map((slide, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-label={`Ver imagen ${idx + 1}: ${slide.title}`}
+          data-carousel-dot={idx}
+          class="hero-carousel-bar relative h-[3px] w-full cursor-pointer overflow-hidden bg-[#90B2D2]/18"
+        >
+          <span class="hero-carousel-bar-fill block h-full w-full origin-left bg-[#0F6197]" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="mt-2.5 flex items-start justify-between gap-4 border-t border-[#90B2D2]/15 px-1 pt-2.5">
+    {hasVideo ? (
+      <>
+        <div>
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#90B2D2]">
+            {PROMO_VIDEO.eyebrow}
           </p>
-          <p class:list={['mt-1.5 font-bold text-white', compact ? 'text-base' : 'text-lg sm:text-xl']}>
+          <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">
             {PROMO_VIDEO.title}
           </p>
         </div>
+        <span class="l11-display shrink-0 border border-[#4E6981] bg-[#131C2B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#E2E8F0]">
+          {PROMO_VIDEO.format}
+        </span>
+      </>
+    ) : (
+      <div class="relative min-h-[42px] w-full">
+        {slides.map((slide, idx) => (
+          <div
+            data-carousel-caption={idx}
+            data-active={idx === 0 ? 'true' : 'false'}
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+            class="hero-carousel-caption"
+          >
+            <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] tabular-nums text-[#90B2D2]">
+              {slide.eyebrow}
+            </p>
+            <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">
+              {slide.title}
+            </p>
+          </div>
+        ))}
       </div>
     )}
   </div>
-  {!compact && (
-    <p class:list={['mt-3 text-xs leading-relaxed', captionClass]}>
-      {PROMO_VIDEO.caption}
-    </p>
-  )}
 </div>
+
+{!compact && !hasVideo && (
+  <p class:list={['mt-3 text-xs leading-relaxed', captionClass]}>
+    Fotografías de trabajo en sitio. El perfil corporativo 2026 también está disponible
+    como video de presentación.
+  </p>
+)}
+
+<style>
+  .hero-carousel-img {
+    opacity: 0;
+    transform: scale(1.035);
+    transition: opacity 650ms ease, transform 3200ms ease-out;
+    pointer-events: none;
+  }
+  .hero-carousel-img[data-active='true'] {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
+
+  .hero-carousel-caption {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 320ms ease;
+  }
+  .hero-carousel-caption[data-active='true'] {
+    opacity: 1;
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .hero-carousel-bar-fill {
+    transform: scaleX(0);
+    background-color: #90b2d2;
+  }
+  .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
+    background-color: #0f6197;
+    animation: hero-bar-progress var(--hero-slide-duration, 3000ms) linear forwards;
+  }
+  [data-hero-carousel][data-paused='true'] .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
+    animation-play-state: paused;
+  }
+  .hero-carousel-bar[data-passed='true'] .hero-carousel-bar-fill {
+    transform: scaleX(1);
+    background-color: #4e6981;
+    animation: none;
+  }
+
+  @keyframes hero-bar-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-carousel-img {
+      transition: none;
+      transform: none;
+    }
+    .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
+      animation: none;
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-hero-carousel="true"]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLImageElement>('[data-carousel-slide]'));
+    const captions = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-caption]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+    const counter = root.querySelector<HTMLElement>('[data-carousel-counter]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const intervalMs = Number(root.dataset.interval || '3000');
+
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let remaining = intervalMs;
+    let timerStart = 0;
+    let timerId: number | null = null;
+    let paused = false;
+
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const clearTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    const scheduleNext = (delay: number) => {
+      clearTimer();
+      if (prefersReduced || paused) return;
+      timerStart = performance.now();
+      remaining = delay;
+      timerId = window.setTimeout(() => {
+        show((current + 1) % slides.length);
+      }, delay);
+    };
+
+    const restartBar = (dot: HTMLButtonElement) => {
+      const fill = dot.querySelector<HTMLElement>('.hero-carousel-bar-fill');
+      if (!fill) return;
+      fill.style.animation = 'none';
+      // Force reflow once only on slide switch (every 3s) so bar restarts smoothly
+      void fill.offsetWidth;
+      fill.style.animation = '';
+    };
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((img, i) => {
+        const active = i === current;
+        img.setAttribute('data-active', String(active));
+        img.setAttribute('aria-hidden', String(!active));
+      });
+      captions.forEach((cap, i) => {
+        const active = i === current;
+        cap.setAttribute('data-active', String(active));
+        cap.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.setAttribute('aria-selected', String(active));
+        dot.setAttribute('data-passed', String(i < current));
+        if (active) restartBar(dot);
+      });
+      if (counter) counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+      scheduleNext(intervalMs);
+    };
+
+    const pause = () => {
+      if (paused || prefersReduced) return;
+      paused = true;
+      root.setAttribute('data-paused', 'true');
+      const elapsed = performance.now() - timerStart;
+      remaining = Math.max(200, remaining - elapsed);
+      clearTimer();
+    };
+
+    const resume = () => {
+      if (!paused || prefersReduced) return;
+      paused = false;
+      root.removeAttribute('data-paused');
+      scheduleNext(remaining);
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => show(i));
+    });
+    prevBtn?.addEventListener('click', () => show(current - 1));
+    nextBtn?.addEventListener('click', () => show(current + 1));
+
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', resume);
+    root.addEventListener('focusin', pause);
+    root.addEventListener('focusout', resume);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pause();
+      else resume();
+    });
+
+    if (!prefersReduced) scheduleNext(intervalMs);
+  });
+</script>

@@ -1,5 +1,5 @@
 ---
-import { TRUCKCONTROL_ERP, TRUCKCONTROL_CLIENTS, PV_INTEGRA, PV_INTEGRA_CLIENTS } from '../../data/integranet';
+import { TRUCKCONTROL_ERP, TRUCKCONTROL_CLIENTS, PV_INTEGRA, PV_INTEGRA_CLIENTS, CUSTOM_SOFTWARE_IA, METHODOLOGY_STAGES } from '../../data/integranet';
 import PvIntegraDemoShowcase from './PvIntegraDemoShowcase.astro';
 
 interface Props {
@@ -13,41 +13,41 @@ const palette = {
   dark: {
     wrap: 'border-[#1E293B] bg-[#111722] text-[#F1F5F9]',
     tabBar: 'border-[#1E293B] bg-[#0D111A]',
-    tabActive: 'bg-[#1B2D45] text-[#FFFFFF] border-b-2 border-[#A0C9EE]',
+    tabActive: 'bg-[#1B2D45] text-[#FFFFFF] border-b-2 border-[#90B2D2]',
     tabIdle: 'text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-white/5',
     heading: 'text-[#F8FAFC]',
     muted: 'text-[#CBD5E1]',
     subtle: 'text-[#94A3B8]',
     rule: 'border-[#1E293B]',
-    chip: 'border-[#4E6981]/60 bg-[#0D111A] text-[#A0C9EE]',
+    chip: 'border-[#4E6981]/60 bg-[#0D111A] text-[#90B2D2]',
     node: 'border-[#2B3B52] bg-[#0D111A] text-[#F1F5F9]',
-    btn: 'border-[#A0C9EE]/60 text-[#A0C9EE] hover:bg-[#A0C9EE] hover:text-[#0D111A]',
+    btn: 'border-[#90B2D2]/60 text-[#90B2D2] hover:bg-[#90B2D2] hover:text-[#0D111A]',
     diagramBg: 'bg-white border-[#334155]',
   },
   navy: {
     wrap: 'border-white/20 bg-[#0B1628] text-white',
     tabBar: 'border-white/20 bg-[#07101E]',
-    tabActive: 'bg-[#003463] text-white border-b-2 border-[#A0C9EE]',
+    tabActive: 'bg-[#003463] text-white border-b-2 border-[#90B2D2]',
     tabIdle: 'text-[#CBD5E1]/75 hover:text-white hover:bg-white/5',
     heading: 'text-white',
     muted: 'text-[#E2E8F0]',
-    subtle: 'text-[#A0C9EE]/80',
+    subtle: 'text-[#90B2D2]/80',
     rule: 'border-white/15',
-    chip: 'border-[#A0C9EE]/40 bg-[#003463]/70 text-[#E2E8F0]',
+    chip: 'border-[#90B2D2]/40 bg-[#003463]/70 text-[#E2E8F0]',
     node: 'border-white/15 bg-[#003463]/45 text-white',
-    btn: 'border-[#A0C9EE]/70 text-[#A0C9EE] hover:bg-[#A0C9EE] hover:text-[#0B1320]',
+    btn: 'border-[#90B2D2]/70 text-[#90B2D2] hover:bg-[#90B2D2] hover:text-[#0B1320]',
     diagramBg: 'bg-white border-white/20',
   },
   slate: {
     wrap: 'border-[#4E6981]/50 bg-[#1B2638] text-[#F8FAFC]',
     tabBar: 'border-[#4E6981]/50 bg-[#141D2B]',
-    tabActive: 'bg-[#24344D] text-white border-b-2 border-[#A0C9EE]',
+    tabActive: 'bg-[#24344D] text-white border-b-2 border-[#90B2D2]',
     tabIdle: 'text-[#9FB3C8] hover:text-white hover:bg-white/5',
     heading: 'text-[#F8FAFC]',
     muted: 'text-[#DCE6F2]',
     subtle: 'text-[#9FB3C8]',
     rule: 'border-[#4E6981]/40',
-    chip: 'border-[#4E6981] bg-[#141D2B] text-[#A0C9EE]',
+    chip: 'border-[#4E6981] bg-[#141D2B] text-[#90B2D2]',
     node: 'border-[#4E6981]/60 bg-[#141D2B] text-[#F8FAFC]',
     btn: 'border-white/70 text-white hover:bg-white hover:text-[#1B2638]',
     diagramBg: 'bg-white border-[#4E6981]/60',
@@ -70,11 +70,11 @@ const palette = {
 ---
 
 <div class:list={['ig-sw-root w-full border overflow-hidden', palette.wrap]} data-ig-sw={idPrefix}>
-  <!-- Switcher Tabs -->
+  <!-- Switcher Tabs (3 líneas de software: TruckControl · PVIntegra · Desarrollos a la Medida e IA) -->
   <div
     role="tablist"
-    aria-label="Plataformas propias de software Integranet"
-    class:list={['grid grid-cols-1 sm:grid-cols-2 border-b', palette.tabBar]}
+    aria-label="Plataformas y soluciones de software Integranet"
+    class:list={['grid grid-cols-1 md:grid-cols-3 border-b divide-y md:divide-y-0 md:divide-x divide-[#1E293B]', palette.tabBar]}
   >
     <button
       type="button"
@@ -93,7 +93,7 @@ const palette = {
       <span class="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
         01 · ERP Autotransporte
       </span>
-      <span class="mt-1 text-lg font-bold tracking-tight">TruckControl ERP — Diagrama General</span>
+      <span class="mt-1 text-[16.5px] font-bold tracking-tight leading-snug">TruckControl ERP — Diagrama General</span>
     </button>
 
     <button
@@ -113,7 +113,27 @@ const palette = {
       <span class="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
         02 · Punto de Venta Cloud
       </span>
-      <span class="mt-1 text-lg font-bold tracking-tight">PVIntegra — Arquitectura en la Nube</span>
+      <span class="mt-1 text-[16.5px] font-bold tracking-tight leading-snug">PVIntegra — Arquitectura en la Nube</span>
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${idPrefix}-panel-ai`}
+      id={`${idPrefix}-tab-ai`}
+      data-sw-tab="ai"
+      class:list={[
+        'ig-sw-tab flex flex-col items-start px-5 py-4 text-left transition-colors cursor-pointer',
+        palette.tabIdle,
+      ]}
+      data-active-class={palette.tabActive}
+      data-idle-class={palette.tabIdle}
+    >
+      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
+        03 · Software e IA
+      </span>
+      <span class="mt-1 text-[16.5px] font-bold tracking-tight leading-snug">Desarrollos a la Medida e IA</span>
     </button>
   </div>
 
@@ -237,16 +257,11 @@ const palette = {
     hidden
     class="p-5 sm:p-8"
   >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Stylized Interactive PVIntegra Demo (PortPro pattern, zero raw screenshots) -->
-      <div class="lg:col-span-7">
-        <PvIntegraDemoShowcase theme={theme === 'light' ? 'light' : 'dark'} idPrefix={`${idPrefix}-pv`} rounded={false} />
-      </div>
-
-      <!-- Value Props -->
-      <div class="lg:col-span-5 flex flex-col gap-5">
-        <div>
-          <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+    <div class="flex flex-col gap-6">
+      <!-- Encabezado y 4 pilares en fila superior para dar ancho completo a los indicadores reales -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-5">
+          <p class:list={['text-[11px] font-semibold uppercase tracking-[0.12em]', palette.subtle]}>
             Digitalización para PyMEs
           </p>
           <h3 class:list={['mt-1.5 text-2xl font-bold tracking-tight', palette.heading]}>
@@ -257,15 +272,18 @@ const palette = {
           </p>
         </div>
 
-        <div class:list={['divide-y border-t', palette.rule]}>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
           {PV_INTEGRA.pillars.map((item) => (
-            <div class="py-3">
-              <p class:list={['text-sm font-bold', palette.heading]}>{item.title}</p>
-              <p class:list={['mt-0.5 text-[13px] leading-relaxed', palette.muted]}>{item.text}</p>
+            <div class:list={['border p-3.5', palette.rule, 'bg-[#0D111A]/60']}>
+              <p class:list={['text-[13px] font-bold', palette.heading]}>{item.title}</p>
+              <p class:list={['mt-0.5 text-[12px] leading-relaxed', palette.muted]}>{item.text}</p>
             </div>
           ))}
         </div>
       </div>
+
+      <!-- Demo interactiva a ancho completo con los 5 módulos e indicadores reales -->
+      <PvIntegraDemoShowcase theme={theme === 'light' ? 'light' : 'dark'} idPrefix={`${idPrefix}-pv`} rounded={false} />
     </div>
 
     <!-- 8 Flagship PVIntegra Clients (4x2 Grid, Color Logos) -->
@@ -304,6 +322,147 @@ const palette = {
       </div>
     </div>
   </div>
+
+  <!-- Panel 3: Desarrollos a la Medida e IA -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-ai`}
+    aria-labelledby={`${idPrefix}-tab-ai`}
+    data-sw-panel="ai"
+    hidden
+    class="p-5 sm:p-8"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Interactive Sub-View: 3 AI Axes + Custom Software -->
+      <div class="lg:col-span-7 border border-[#90B2D2]/16 bg-[#0A101B]">
+        <div class="border-b border-[#90B2D2]/14 bg-[#0D1422] px-4 py-3.5 sm:px-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-[12px] font-medium text-[#90B2D2]">
+              Soluciones a la medida &amp; 3 ejes de IA
+            </span>
+            <span class="text-[11px] text-[#8A9BB0]">Integración real</span>
+          </div>
+          <div role="tablist" aria-label="Ejes de desarrollo a la medida e inteligencia artificial" class="flex flex-wrap gap-1.5">
+            {CUSTOM_SOFTWARE_IA.tracks.map((track, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-ai-subtab={track.key}
+                class:list={[
+                  'cursor-pointer whitespace-nowrap border px-3 py-1.5 text-[11.5px] font-medium transition-colors',
+                  idx === 0
+                    ? 'border-[#0F6197] bg-[#0F6197] text-white'
+                    : 'border-[#90B2D2]/18 bg-transparent text-[#8A9BB0] hover:border-[#90B2D2]/40 hover:text-[#CBD5E1]',
+                ]}
+              >
+                {track.tabLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {CUSTOM_SOFTWARE_IA.tracks.map((track, idx) => (
+          <div
+            data-ai-subpanel={track.key}
+            hidden={idx !== 0}
+            class="p-5 sm:p-6"
+          >
+            <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
+              {track.eyebrow}
+            </p>
+            <h4 class="l11-display mt-2 text-xl font-bold tracking-tight text-[#F8FAFC]">
+              {track.title}
+            </h4>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#CBD5E1]">
+              {track.summary}
+            </p>
+
+            <ul class="mt-5 space-y-2.5 border-t border-[#90B2D2]/14 pt-4">
+              {track.deliverables.map((del) => (
+                <li class="flex items-start gap-2.5 text-[13px] leading-snug text-[#CBD5E1]">
+                  <span class="mt-[7px] h-[3px] w-[9px] shrink-0 bg-[#0F6197]" aria-hidden="true"></span>
+                  <span>{del}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#90B2D2]/14 pt-4">
+              <div class="flex flex-wrap gap-1.5">
+                {track.stack.map((tech) => (
+                  <span class:list={['border px-2.5 py-1 text-[10.5px] font-semibold', palette.chip]}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="#l11-contacto"
+                data-prefill-service={track.ctaOption}
+                class="inline-flex items-center gap-1.5 border border-[#0F6197] bg-[#0F6197] px-3.5 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#1475B3]"
+              >
+                <span>Cotizar esta solución</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Right Column: Value Prop + Lifecycle Architecture -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div>
+          <p class:list={['text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+            Ingeniería a la medida + IA aplicada
+          </p>
+          <h3 class:list={['mt-1.5 text-2xl font-bold tracking-tight', palette.heading]}>
+            {CUSTOM_SOFTWARE_IA.title}
+          </h3>
+          <p class:list={['mt-2 text-sm leading-relaxed', palette.muted]}>
+            {CUSTOM_SOFTWARE_IA.description}
+          </p>
+        </div>
+
+        <div class:list={['divide-y border-t', palette.rule]}>
+          <div class="py-3">
+            <p class:list={['text-sm font-bold', palette.heading]}>Soluciones con IA</p>
+            <p class:list={['mt-0.5 text-[13px] leading-relaxed', palette.muted]}>
+              Aplicaciones, asistentes internos y automatización documental hechos para tu operación.
+            </p>
+          </div>
+          <div class="py-3">
+            <p class:list={['text-sm font-bold', palette.heading]}>Integraciones de IA en procesos</p>
+            <p class:list={['mt-0.5 text-[13px] leading-relaxed', palette.muted]}>
+              Conexión directa con tus ERPs, CRMs, bases de datos SQL, APIs y WhatsApp empresarial.
+            </p>
+          </div>
+          <div class="py-3">
+            <p class:list={['text-sm font-bold', palette.heading]}>Creación y gestión de agentes</p>
+            <p class:list={['mt-0.5 text-[13px] leading-relaxed', palette.muted]}>
+              Diseño, despliegue, monitoreo continuo y mejora permanente de agentes 24/7.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Stage Lifecycle Strip inside Custom Software & AI -->
+    <div class:list={['mt-8 border-t pt-6', palette.rule]}>
+      <p class:list={['mb-4 text-[11px] font-semibold uppercase tracking-[0.14em]', palette.subtle]}>
+        Cómo acompañamos cada desarrollo e implementación de IA
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        {METHODOLOGY_STAGES.map((stage) => (
+          <div class="border border-[#90B2D2]/16 bg-[#0D111A] p-4">
+            <span class="l11-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#90B2D2]">
+              {stage.step} · Etapa
+            </span>
+            <p class="mt-1.5 text-[13.5px] font-bold text-[#F8FAFC]">{stage.title}</p>
+            <p class="mt-1 text-[12px] leading-snug text-[#94A3B8]">{stage.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Lightbox Zoom Modal (shared, one per component) -->
@@ -333,20 +492,67 @@ const palette = {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sw-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-sw-panel]'));
 
+    const activateMainTab = (target: string) => {
+      tabs.forEach((t) => {
+        const isMatch = t.dataset.swTab === target;
+        t.setAttribute('aria-selected', String(isMatch));
+        const activeClasses = (t.dataset.activeClass || '').split(' ').filter(Boolean);
+        const idleClasses = (t.dataset.idleClass || '').split(' ').filter(Boolean);
+        t.classList.remove(...activeClasses, ...idleClasses);
+        t.classList.add(...(isMatch ? activeClasses : idleClasses));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.swPanel !== target;
+      });
+    };
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const target = tab.dataset.swTab;
-        tabs.forEach((t) => {
-          const isMatch = t.dataset.swTab === target;
-          t.setAttribute('aria-selected', String(isMatch));
-          const activeClasses = (t.dataset.activeClass || '').split(' ').filter(Boolean);
-          const idleClasses = (t.dataset.idleClass || '').split(' ').filter(Boolean);
-          t.classList.remove(...activeClasses, ...idleClasses);
-          t.classList.add(...(isMatch ? activeClasses : idleClasses));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.dataset.swPanel !== target;
-        });
+        if (tab.dataset.swTab) activateMainTab(tab.dataset.swTab);
+      });
+    });
+
+    // Sub-tabs inside Panel 3 (Desarrollos a la Medida e IA)
+    const aiSubTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ai-subtab]'));
+    const aiSubPanels = Array.from(root.querySelectorAll<HTMLElement>('[data-ai-subpanel]'));
+
+    const activateAiSubTab = (key: string) => {
+      aiSubTabs.forEach((btn) => {
+        const active = btn.dataset.aiSubtab === key;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('border-[#0F6197]', active);
+        btn.classList.toggle('bg-[#0F6197]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-[#90B2D2]/18', !active);
+        btn.classList.toggle('bg-transparent', !active);
+        btn.classList.toggle('text-[#8A9BB0]', !active);
+      });
+      aiSubPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.aiSubpanel !== key;
+      });
+    };
+
+    aiSubTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.aiSubtab) activateAiSubTab(btn.dataset.aiSubtab);
+      });
+    });
+
+    // External jump trigger from SoftwareAI pillar & AI cards
+    document.addEventListener('ig:open-sw-tab', (e) => {
+      const detail = (e as CustomEvent<{ tab?: string; track?: string }>).detail;
+      if (!detail?.tab) return;
+      activateMainTab(detail.tab);
+      if (detail.tab === 'ai' && detail.track) activateAiSubTab(detail.track);
+    });
+
+    // Prefill service dropdown in ContactFooter when clicking CTA inside Panel 3
+    root.querySelectorAll<HTMLAnchorElement>('[data-prefill-service]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const serviceSelect = document.getElementById('l11-service') as HTMLSelectElement | null;
+        if (serviceSelect && link.dataset.prefillService) {
+          serviceSelect.value = link.dataset.prefillService;
+        }
       });
     });
 

@@ -1,380 +1,344 @@
 ---
+/**
+ * Flujo operativo automatizado — 4 etapas con timeline alternado vinculado al scroll.
+ *
+ * - Sin scroll-pin (cero vacío negro y lectura fluida).
+ * - Las 4 etapas alternan izquierda / derecha y se desplazan sutilmente conforme
+ *   el usuario hace scroll (GSAP ScrollTrigger scrub en x, opacity y riel central scaleY).
+ * - Sin datos, folios, tarifas ni porcentajes inventados.
+ * - Esquemas arquitectónicos planos del Perfil Corporativo 2026.
+ */
 interface Props {
-  variant?: 'hero' | 'section';
-  rounded?: boolean;
+  className?: string;
 }
 
-const { variant = 'section', rounded = true } = Astro.props;
-const rShell = rounded ? 'rounded-[20px]' : 'rounded-none';
-const rCard = rounded ? 'rounded-2xl' : 'rounded-none';
-const rInner = rounded ? 'rounded-xl' : 'rounded-none';
-const rPill = rounded ? 'rounded-lg' : 'rounded-none';
+const { className = '' } = Astro.props;
 
 const stages = [
-  { key: 'recepcion', num: '01', label: 'Recepción' },
-  { key: 'despacho', num: '02', label: 'Despacho' },
-  { key: 'validacion', num: '03', label: 'Validación' },
-  { key: 'cierre', num: '04', label: 'Cierre' },
+  {
+    num: '01',
+    key: 'recepcion',
+    label: 'Recepción',
+    eyebrow: 'Etapa 01 · Entrada documental',
+    summary: 'Documentos entrantes convertidos en registros estructurados.',
+    detail:
+      'El agente lee el correo y los documentos adjuntos, extrae los campos que tu operación necesita y los carga como registros en el sistema, sin captura manual.',
+    points: [
+      'Lectura de correo, PDFs y formatos de cliente',
+      'Extracción de los campos clave de cada documento',
+      'Alta directa en el ERP, sin doble captura',
+    ],
+  },
+  {
+    num: '02',
+    key: 'despacho',
+    label: 'Despacho',
+    eyebrow: 'Etapa 02 · Asignación operativa',
+    summary: 'Asignación de unidades y operadores según tus reglas.',
+    detail:
+      'Con los registros ya validados, el agente propone la asignación de unidad, operador y horario aplicando las reglas de negocio de tu empresa y la disponibilidad real de la flota.',
+    points: [
+      'Asignación con base en tus reglas de negocio',
+      'Control de ventanas horarias y tiempos de traslado',
+      'Aprovechamiento de capacidad y menos viajes en vacío',
+    ],
+  },
+  {
+    num: '03',
+    key: 'validacion',
+    label: 'Validación',
+    eyebrow: 'Etapa 03 · Control preventivo',
+    summary: 'Revisiones previas al viaje, antes de liberar la unidad.',
+    detail:
+      'Antes de que el operador salga, el agente revisa las condiciones habilitantes del viaje y detiene cualquier registro que no cumpla, dejando el motivo documentado.',
+    points: [
+      'Disponibilidad del operador y compatibilidad del equipo',
+      'Vigencia de citas, permisos y documentación',
+      'Cumplimiento normativo con registro del motivo de rechazo',
+    ],
+  },
+  {
+    num: '04',
+    key: 'cierre',
+    label: 'Cierre',
+    eyebrow: 'Etapa 04 · Conciliación y ERP',
+    summary: 'Conciliación de importes y sincronización con contabilidad.',
+    detail:
+      'Al terminar el servicio, el agente integra tarifas, maniobras y consumos, cuadra el expediente y lo entrega al ERP listo para su facturación.',
+    points: [
+      'Conciliación de ingresos y costos del servicio',
+      'Sincronización con el módulo contable del ERP',
+      'Expediente completo y trazable para facturar',
+    ],
+  },
 ];
 ---
 
-{variant === 'hero' ? (
-  <div
-    class="relative mx-auto w-full max-w-[492px] py-4 sm:py-6"
-    aria-label="Demostración de despacho y margen operativo"
-  >
-    <!-- Tall matte master card with smooth bottom fade -->
+<section
+  data-agent-workflow
+  class:list={['l11-flow border border-[#90B2D2]/18 bg-[#0B1017]', className]}
+  aria-label="Flujo operativo automatizado en cuatro etapas"
+>
+  <!-- Cabecera con accesos rápidos a cada etapa -->
+  <div class="flex flex-col gap-5 border-b border-[#90B2D2]/14 bg-[#0D1422] p-6 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+    <div class="max-w-2xl">
+      <p class="l11-eyebrow">
+        <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+        <span>Agentes de IA en operación · Desplazamiento interactivo</span>
+      </p>
+      <h3
+        class="l11-display mt-3 text-[clamp(1.4rem,2.3vw,1.95rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#F8FAFC]"
+      >
+        Del documento entrante al ERP, <span class="l11-hl">sin captura manual</span>
+      </h3>
+      <p class="mt-3 text-[14px] leading-[1.6] text-[#94A3B8]">
+        Desliza para recorrer las cuatro etapas alternadas de un flujo real: diseñamos las reglas, las integramos a tus sistemas y monitoreamos cada agente de forma permanente.
+      </p>
+    </div>
+
+    <nav aria-label="Ir a etapa del flujo" class="flex flex-wrap gap-1.5">
+      {stages.map((stage, idx) => (
+        <a
+          href={`#l11-flow-stage-${stage.key}`}
+          data-flow-jump={idx}
+          class:list={[
+            'flow-jump-pill l11-mono inline-flex items-center gap-1.5 border px-3 py-1.5 text-[11px] font-medium transition-colors',
+            idx === 0
+              ? 'border-[#0F6197] bg-[#0F6197] text-white'
+              : 'border-[#90B2D2]/20 bg-[#0D111A] text-[#94A3B8] hover:border-[#90B2D2]/50 hover:text-white',
+          ]}
+        >
+          <span>{stage.num}</span>
+          <span class="hidden sm:inline">{stage.label}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- Timeline alternado con riel central animado por scroll -->
+  <div class="relative px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+    <!-- Riel vertical base (izquierda en móvil, centrado en escritorio) -->
     <div
-      class:list={[
-        'relative mx-auto w-full overflow-hidden border border-white/14 bg-[#111B2D] p-5 pb-28 sm:w-[84%] sm:pb-36',
-        rCard,
-      ]}
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-10 left-[30px] top-10 w-[2px] bg-[#90B2D2]/16 sm:left-[42px] lg:left-1/2 lg:-translate-x-1/2"
     >
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#F8FAFC]">TRIP-NJ-10411</p>
-          <p class="mt-0.5 text-[11.5px] text-[#8A9BB0]">
-            Operador M. Rivera · 40' HC
-          </p>
-        </div>
-        <div class="text-right text-[11px]">
-          <p class="font-medium text-[#74B99B]">Asignada</p>
-          <p class="tabular-nums text-[#8A9BB0]">Hoy 14:30</p>
-        </div>
-      </div>
-
-      <p class="mt-5 text-[11px] font-medium text-[#8A9BB0]">Ruta programada</p>
-
-      <div class="mt-2.5 space-y-3 text-[12px]">
-        <div class="flex items-start gap-2.5 border-l border-[#A0C9EE]/30 pl-3">
-          <div class="min-w-0 flex-1">
-            <p class="font-medium text-[#F8FAFC]">Port Liberty — Terminal</p>
-            <p class="text-[11px] text-[#8A9BB0]">Enganche · 14:30 h</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5 border-l border-white/15 pl-3">
-          <div class="min-w-0 flex-1">
-            <p class="font-medium text-[#CBD5E1]">Vanguard DC — Entrega</p>
-            <p class="text-[11px] tabular-nums text-[#8A9BB0]">4.9 mi en vacío</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5 border-l border-white/10 pl-3">
-          <div class="min-w-0 flex-1">
-            <p class="font-medium text-[#8A9BB0]">Chasis PTCH120103</p>
-            <p class="text-[11px] tabular-nums text-[#8A9BB0]">Ventana 14:30–16:00</p>
-          </div>
-        </div>
-      </div>
-
       <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090D14] via-[#090D14]/85 to-transparent"
+        data-flow-rail-fill
+        class="h-full w-full origin-top bg-[#0F6197]"
+        style="transform: scaleY(0.15);"
       ></div>
     </div>
 
-    <!-- Top-right matte financial popover -->
-    <div
-      class:list={[
-        'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:-right-2 sm:top-[74px] sm:mt-0 sm:w-[66%]',
-        rInner,
-      ]}
-    >
-      <div class="space-y-2 text-[12px]">
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-[#CBD5E1]">Flete base</span>
-          <span class="font-medium tabular-nums text-[#F8FAFC]">$1,950.00</span>
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-[#CBD5E1]">Maniobras y extras</span>
-          <span class="font-medium tabular-nums text-[#F8FAFC]">$600.00</span>
-        </div>
-      </div>
-      <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-2.5 text-[12.5px]">
-        <span class="font-semibold text-[#F8FAFC]">Total ingresos</span>
-        <span class="font-semibold tabular-nums text-[#74B99B]">+$2,550.00</span>
-      </div>
-    </div>
-
-    <!-- Bottom-left matte margin popover -->
-    <div
-      class:list={[
-        'relative z-20 mt-3 border border-[#A0C9EE]/30 bg-[#162238] p-4 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.72)] sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[64%]',
-        rInner,
-      ]}
-    >
-      <p class="text-[12px] font-semibold text-[#F8FAFC]">Resumen y utilidad</p>
-      <div class="mt-2.5 space-y-1.5 text-[11.5px]">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[#8A9BB0]">Pago operador</span>
-          <span class="font-medium tabular-nums text-[#D98B82]">-$940.00</span>
-        </div>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[#8A9BB0]">Millas en vacío</span>
-          <span class="font-medium tabular-nums text-[#CBD5E1]">4.9 mi</span>
-        </div>
-      </div>
-      <div class="mt-2.5 space-y-1.5 border-t border-white/10 pt-2.5 text-[12px]">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-medium text-[#F8FAFC]">Utilidad neta</span>
-          <span class="font-semibold tabular-nums text-[#74B99B]">+$1,610.00</span>
-        </div>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[#8A9BB0]">Margen</span>
-          <span class:list={['bg-[#74B99B]/15 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#74B99B]', rPill]}>
-            63.1%
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-) : (
-  <div
-    data-agent-workflow-pin
-    class="mt-8"
-  >
-    <div
-      data-agent-workflow
-      class:list={['border border-white/10 bg-[#0A101B] px-4 py-7 sm:px-7 sm:py-9', rShell]}
-      aria-label="Flujo automatizado de 4 etapas recorrido con scroll"
-    >
-      <!-- Header -->
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h4 class="text-[clamp(1.25rem,2.2vw,1.65rem)] font-semibold tracking-[-0.02em] text-[#F8FAFC]">
-            Automatiza todo tu flujo operativo
-          </h4>
-          <p class="mt-1 text-[14px] text-[#A0C9EE]">
-            De la recepción del correo al cierre en ERP
-          </p>
-        </div>
-        <p class="hidden text-[12px] text-[#A8B9CC] lg:block">
-          Desplaza para recorrer el flujo
-        </p>
-      </div>
-
-      <!-- Horizontal Scroll-Scrubbed Viewport (desktop/tablet) / Vertical Stack (mobile) -->
-      <div
-        data-wf-viewport
-        class="relative mt-7 overflow-hidden py-2"
-      >
-        <!-- Left & right matte edge fade masks (desktop/tablet only) -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-6 bg-gradient-to-r from-[#0A101B] to-transparent md:block lg:w-10"
-        ></div>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-6 bg-gradient-to-l from-[#0A101B] to-transparent md:block lg:w-10"
-        ></div>
-
-        <!-- Track -->
-        <div
-          data-wf-track
-          class="grid grid-cols-1 gap-4 md:flex md:w-max md:flex-nowrap md:items-stretch md:gap-6 md:will-change-transform"
-        >
-        <!-- Stage 0: Recepción -->
-        <div
-          data-wf-card="0"
-          data-wf-active="true"
-          role="button"
-          tabindex="0"
-          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
-        >
-          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
-            <p class="text-[11.5px] font-medium text-[#A8B9CC]">01 · Recepción</p>
-            <p class="mt-1">18 órdenes creadas desde correos y PDFs entrantes en 15 segundos.</p>
-          </div>
-          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
-            <div class:list={['border border-white/14 bg-[#1D2D47] p-3.5', rInner]}>
-              <p class="truncate text-[12px] text-[#A8B9CC]">trafico@naviera-demo.mx</p>
-              <p class="mt-1 text-[13.5px] font-semibold text-white">Embarque MSCU4839201</p>
-              <span class:list={['mt-2 inline-block bg-[#86CEB0]/18 px-2.5 py-0.5 text-[11.5px] font-medium text-[#86CEB0]', rPill]}>
-                Extraído
-              </span>
-            </div>
-            <div class="mt-3 space-y-2">
-              {[
-                { name: 'pedimento-2481.pdf', size: '248 KB' },
-                { name: 'packing-list.pdf', size: '184 KB' },
-                { name: 'booking-40hc.pdf', size: '96 KB' },
-              ].map((file) => (
-                <div class:list={['flex items-center justify-between gap-2 border border-white/14 bg-[#1D2D47] px-3 py-2 text-[12px]', rPill]}>
-                  <span class="truncate text-[#E2E8F0]">{file.name}</span>
-                  <span class="shrink-0 tabular-nums text-[#A8B9CC]">{file.size}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <!-- Stage 1: Despacho -->
-        <div
-          data-wf-card="1"
-          data-wf-active="false"
-          role="button"
-          tabindex="0"
-          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
-        >
-          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
-            <p class="text-[11.5px] font-medium text-[#A8B9CC]">02 · Despacho</p>
-            <p class="mt-1">Plan de despacho armado en minutos: -10% en vacío y +20% de ocupación.</p>
-          </div>
-          <div class:list={['wf-panel flex flex-1 flex-col justify-center gap-3 border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
-            {[
-              { id: 'TRIP-NJ-10411', driver: 'M. Rivera · 18TR', route: 'Port Liberty → Vanguard DC', empty: '4.9 mi vacío', profit: '+$1,610' },
-              { id: 'ERP-FTL-8820', driver: 'E. Vance · 42TR', route: 'Apex Hub → Apex Plant', empty: '6.2 mi vacío', profit: '+$1,240' },
-            ].map((trip) => (
-              <div class:list={['border border-white/14 bg-[#1D2D47] p-3.5', rInner]}>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[13.5px] font-semibold text-white">{trip.id}</span>
-                  <span class="text-[13px] font-semibold tabular-nums text-[#86CEB0]">{trip.profit}</span>
-                </div>
-                <p class="mt-1 text-[12px] text-[#A8B9CC]">{trip.driver}</p>
-                <p class="mt-1.5 text-[12.5px] text-[#E2E8F0]">{trip.route}</p>
-                <p class="mt-1 text-[11.5px] tabular-nums text-[#A8B9CC]">{trip.empty}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Stage 2: Validación -->
-        <div
-          data-wf-card="2"
-          data-wf-active="false"
-          role="button"
-          tabindex="0"
-          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
-        >
-          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
-            <p class="text-[11.5px] font-medium text-[#A8B9CC]">03 · Validación</p>
-            <p class="mt-1">Operador disponible, chasis compatible y citas vigentes confirmados.</p>
-          </div>
-          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
-            <div class="space-y-2.5">
-              {[
-                { label: 'Operador en turno', val: '5h 49m' },
-                { label: "Chasis 40' HC", val: 'PTCH120103' },
-                { label: 'Ventana cita', val: '14:30–16:00' },
-                { label: 'Cumplimiento', val: 'C-TPAT' },
-              ].map((row) => (
-                <div class:list={['flex items-center justify-between gap-2 border border-white/14 bg-[#1D2D47] px-3 py-2.5 text-[12px]', rPill]}>
-                  <span class="flex min-w-0 items-center gap-2 text-[#E2E8F0]">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#86CEB0" stroke-width="1.9" class="shrink-0" aria-hidden="true">
-                      <path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span class="truncate">{row.label}</span>
-                  </span>
-                  <span class="shrink-0 font-medium tabular-nums text-white">{row.val}</span>
-                </div>
-              ))}
-            </div>
-            <p class="mt-3 text-[12px] text-[#A8B9CC]">4 de 4 controles verificados</p>
-          </div>
-        </div>
-
-        <!-- Stage 3: Cierre -->
-        <div
-          data-wf-card="3"
-          data-wf-active="false"
-          role="button"
-          tabindex="0"
-          class="wf-card flex flex-col cursor-pointer select-none md:w-[380px] lg:w-[440px] shrink-0 transition-[opacity,transform] duration-300"
-        >
-          <div class:list={['wf-bubble mb-3 min-h-[84px] border border-white/14 bg-[#131F33] p-4 text-[13.5px] leading-[1.45] text-[#E2E8F0] transition-[border-color,background-color] duration-300', rInner]}>
-            <p class="text-[11.5px] font-medium text-[#A8B9CC]">04 · Cierre</p>
-            <p class="mt-1">Tarifas, maniobras y utilidad sincronizadas con el ERP, listas para facturar.</p>
-          </div>
-          <div class:list={['wf-panel flex flex-1 flex-col justify-between border border-white/14 bg-[#111B2D] p-4 transition-[border-color,background-color] duration-300', rCard]}>
-            <div>
-              <div class:list={['border border-white/14 bg-[#1D2D47] px-3.5 py-3', rInner]}>
-                <p class="text-[11.5px] text-[#A8B9CC]">Total facturable</p>
-                <p class="mt-0.5 text-[24px] font-semibold tabular-nums text-white">$2,550.00</p>
-              </div>
-              <div class="mt-3 divide-y divide-white/12 text-[12.5px]">
-                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Flete base</span><span class="font-medium tabular-nums text-[#E2E8F0]">$1,950.00</span></div>
-                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Maniobras</span><span class="font-medium tabular-nums text-[#E2E8F0]">$350.00</span></div>
-                <div class="flex justify-between py-2"><span class="text-[#A8B9CC]">Combustible</span><span class="font-medium tabular-nums text-[#E2E8F0]">$250.00</span></div>
-              </div>
-            </div>
-            <div class="mt-3 flex items-center justify-between border-t border-white/14 pt-2.5 text-[12px]">
-              <span class="text-[#A8B9CC]">Sincronizado con CONTPAQi</span>
-              <span class="font-semibold tabular-nums text-[#86CEB0]">63.1%</span>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-
-      <!-- Bottom Timeline Rail with Live Scroll-Scrubbed Progress Bar -->
-      <div class="mt-7">
-        <div class="h-[2px] w-full overflow-hidden bg-white/10">
+    <div class="relative space-y-10 lg:space-y-14">
+      {stages.map((stage, idx) => {
+        const isEven = idx % 2 === 1;
+        return (
           <div
-            data-wf-progress
-            class="h-full w-full origin-left bg-[#A0C9EE]"
-            style="transform: scaleX(0.02);"
-          ></div>
-        </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {stages.map((s, idx) => (
-            <button
-              type="button"
-              data-wf-pill={idx}
-              data-wf-active={idx === 0 ? 'true' : 'false'}
+            id={`l11-flow-stage-${stage.key}`}
+            data-flow-step={idx}
+            data-side={isEven ? 'even' : 'odd'}
+            class="flow-step relative grid grid-cols-1 items-center gap-5 pl-10 sm:pl-12 lg:grid-cols-12 lg:gap-10 lg:pl-0"
+          >
+            <!-- Nodo arquitectónico sobre el riel -->
+            <div
+              data-flow-node
+              aria-hidden="true"
               class:list={[
-                'wf-pill flex cursor-pointer items-center justify-center gap-2 border px-3 py-2 text-[12px] font-medium transition-[border-color,background-color,color] duration-200',
-                rPill,
+                'flow-node absolute left-[4px] top-5 z-10 flex h-[22px] w-[22px] items-center justify-center border border-[#4E6981] bg-[#0B1017] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2',
+                idx === 0 && 'is-active',
               ]}
             >
-              <span class="tabular-nums text-[11px] opacity-70">{s.num}</span>
-              <span>{s.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+              <span class="h-2 w-2 bg-[#4E6981] transition-colors"></span>
+            </div>
+
+            <!-- Columna de contenido editorial (alterna izquierda / derecha en escritorio) -->
+            <article
+              data-flow-card={isEven ? 'right' : 'left'}
+              class:list={[
+                'border border-[#90B2D2]/16 bg-[#111927] p-6 sm:p-7 transition-colors hover:border-[#90B2D2]/35 lg:col-span-5',
+                isEven ? 'lg:col-start-8 lg:row-start-1' : 'lg:col-start-1 lg:row-start-1',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-3">
+                <span class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#90B2D2]">
+                  {stage.eyebrow}
+                </span>
+                <span class="l11-mono text-[11px] text-[#4E6981]">{stage.num} / 04</span>
+              </div>
+
+              <h4 class="l11-display mt-3 text-[21px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
+                {stage.label}
+              </h4>
+              <p class="mt-1.5 text-[13.5px] font-medium text-[#90B2D2]">
+                {stage.summary}
+              </p>
+              <p class="mt-3 text-[13.5px] leading-[1.65] text-[#CBD5E1]">
+                {stage.detail}
+              </p>
+
+              <ul class="mt-5 space-y-2 border-t border-[#90B2D2]/12 pt-4">
+                {stage.points.map((point) => (
+                  <li class="flex items-start gap-2.5 text-[12.5px] leading-[1.5] text-[#A8B9CC]">
+                    <span class="mt-[7px] h-[3px] w-[9px] shrink-0 bg-[#0F6197]" aria-hidden="true"></span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <!-- Columna de esquema arquitectónico (lado opuesto) -->
+            <div
+              data-flow-card={isEven ? 'left' : 'right'}
+              class:list={[
+                'border border-[#90B2D2]/18 bg-[#0E1523] p-5 sm:p-6 lg:col-span-5',
+                isEven ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-start-8 lg:row-start-1',
+              ]}
+            >
+              <div class="mb-4 flex items-center justify-between border-b border-[#90B2D2]/12 pb-2.5">
+                <span class="l11-mono text-[10px] uppercase tracking-[0.14em] text-[#90B2D2]">
+                  Esquema operativo · {stage.num}
+                </span>
+                <span class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B]">
+                  Flujo real
+                </span>
+              </div>
+
+              {stage.key === 'recepcion' && (
+                <div class="space-y-3">
+                  <div class="grid grid-cols-3 gap-2">
+                    {['Correo', 'PDF adjunto', 'Formato'].map((src) => (
+                      <div class="border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2 text-center">
+                        <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#CBD5E1]">{src}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="flex items-center justify-center gap-2 text-[#0F6197]" aria-hidden="true">
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Lectura y extracción</span>
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                  </div>
+                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
+                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Motor documental IA</p>
+                    <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Estandarización de campos clave y validación de formato</p>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 text-[#90B2D2]" aria-hidden="true">
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em]">↓ Registro estructurado en ERP</span>
+                  </div>
+                  <div class="flex items-center justify-between border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
+                    <span class="text-[12px] text-[#E2E8F0]">Alta automática sin doble captura</span>
+                    <span class="l11-mono text-[10px] uppercase text-[#86CEB0]">Listo</span>
+                  </div>
+                </div>
+              )}
+
+              {stage.key === 'despacho' && (
+                <div class="space-y-3">
+                  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div class="border border-[#90B2D2]/18 bg-[#131C2B] p-3">
+                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Reglas de negocio</p>
+                      <p class="mt-1 text-[12px] text-[#CBD5E1]">Prioridad, tipo de equipo y restricciones</p>
+                    </div>
+                    <div class="border border-[#90B2D2]/18 bg-[#131C2B] p-3">
+                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Disponibilidad</p>
+                      <p class="mt-1 text-[12px] text-[#CBD5E1]">Flota, operadores y ventanas horarias</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-center gap-2" aria-hidden="true">
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Evaluación</span>
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                  </div>
+                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[12.5px] font-semibold text-[#F8FAFC]">Asignación propuesta</span>
+                      <span class="l11-mono text-[10px] uppercase text-[#90B2D2]">Unidad + Operador</span>
+                    </div>
+                    <div class="mt-2.5 flex items-center gap-2">
+                      <span class="h-2 w-2 bg-[#0F6197]" aria-hidden="true"></span>
+                      <span class="h-[2px] flex-1 bg-[#90B2D2]/40" aria-hidden="true"></span>
+                      <span class="l11-mono text-[10px] text-[#CBD5E1]">Ruta optimizada</span>
+                      <span class="h-[2px] flex-1 bg-[#90B2D2]/40" aria-hidden="true"></span>
+                      <span class="h-2 w-2 bg-[#86CEB0]" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <div class="border border-[#90B2D2]/14 bg-[#0D111A] px-3.5 py-2.5 text-[12px] text-[#CBD5E1]">
+                    Menor traslado en vacío y control de tiempos desde salida
+                  </div>
+                </div>
+              )}
+
+              {stage.key === 'validacion' && (
+                <div class="space-y-2.5">
+                  {[
+                    { label: 'Disponibilidad del operador', state: 'Verificado', tone: 'text-[#86CEB0] border-[#86CEB0]/35' },
+                    { label: 'Compatibilidad del equipo', state: 'Verificado', tone: 'text-[#86CEB0] border-[#86CEB0]/35' },
+                    { label: 'Vigencia de citas y permisos', state: 'Control', tone: 'text-[#D6B472] border-[#D6B472]/35' },
+                    { label: 'Cumplimiento documental', state: 'Bitácora', tone: 'text-[#90B2D2] border-[#90B2D2]/35' },
+                  ].map((row) => (
+                    <div class="flex items-center justify-between gap-3 border border-[#90B2D2]/14 bg-[#131C2B] px-3.5 py-2.5">
+                      <span class="text-[12px] text-[#E2E8F0]">{row.label}</span>
+                      <span class:list={['l11-mono shrink-0 border px-2 py-0.5 text-[9.5px] uppercase tracking-[0.08em]', row.tone]}>
+                        {row.state}
+                      </span>
+                    </div>
+                  ))}
+                  <div class="mt-1 grid grid-cols-2 gap-2 pt-1">
+                    <div class="border border-[#86CEB0]/40 bg-[#0D111A] px-3 py-2 text-center">
+                      <p class="l11-mono text-[10px] uppercase text-[#86CEB0]">Cumple → Liberar</p>
+                    </div>
+                    <div class="border border-[#D98B82]/40 bg-[#0D111A] px-3 py-2 text-center">
+                      <p class="l11-mono text-[10px] uppercase text-[#D98B82]">Alerta → Documentar</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {stage.key === 'cierre' && (
+                <div class="space-y-3">
+                  <div class="grid grid-cols-3 gap-2">
+                    {['Tarifas', 'Maniobras', 'Consumos'].map((item) => (
+                      <div class="border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2.5 text-center">
+                        <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#CBD5E1]">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="flex items-center justify-center gap-2" aria-hidden="true">
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Conciliación</span>
+                    <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
+                  </div>
+                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
+                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Expediente trazable</p>
+                    <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Integración de ingresos, costos y soportes del servicio</p>
+                  </div>
+                  <div class="flex items-center justify-between border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
+                    <span class="text-[12px] text-[#E2E8F0]">Sincronizado al módulo contable</span>
+                    <span class="l11-mono text-[10px] uppercase text-[#86CEB0]">Para facturar</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
-)}
+</section>
 
 <style>
-  .wf-card[data-wf-active='false'] {
-    opacity: 0.64;
+  .flow-node {
+    transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
   }
-  .wf-card[data-wf-active='false']:hover {
-    opacity: 0.88;
+  .flow-node span {
+    transition: background-color 220ms ease, transform 220ms ease;
   }
-  .wf-card[data-wf-active='true'] {
-    opacity: 1;
+  .flow-node.is-active {
+    border-color: #90b2d2;
+    background-color: #0f6197;
   }
-  @media (min-width: 768px) {
-    .wf-card[data-wf-active='false'] {
-      transform: scale(0.95);
-    }
-    .wf-card[data-wf-active='true'] {
-      transform: scale(1);
-    }
-  }
-  .wf-card[data-wf-active='true'] .wf-bubble {
-    border-color: rgba(160, 201, 238, 0.4);
-    background-color: #1b2b44;
-    color: #ffffff;
-  }
-  .wf-card[data-wf-active='true'] .wf-panel {
-    border-color: rgba(160, 201, 238, 0.45);
-    background-color: #162338;
-  }
-  .wf-pill[data-wf-active='true'] {
-    border-color: rgba(160, 201, 238, 0.55);
-    background-color: #1b2b44;
-    color: #ffffff;
-  }
-  .wf-pill[data-wf-active='false'] {
-    border-color: rgba(255, 255, 255, 0.14);
-    background-color: transparent;
-    color: #a8b9cc;
-  }
-  .wf-pill[data-wf-active='false']:hover {
-    border-color: rgba(160, 201, 238, 0.34);
-    color: #e2e8f0;
+  .flow-node.is-active span {
+    background-color: #f8fafc;
+    transform: scale(1.15);
   }
 </style>
 
@@ -384,122 +348,121 @@ const stages = [
 
   gsap.registerPlugin(ScrollTrigger);
 
-  document.querySelectorAll<HTMLElement>('[data-agent-workflow-pin]').forEach((pinWrap) => {
-    const root = pinWrap.querySelector<HTMLElement>('[data-agent-workflow]');
-    const viewport = pinWrap.querySelector<HTMLElement>('[data-wf-viewport]');
-    const track = pinWrap.querySelector<HTMLElement>('[data-wf-track]');
-    if (!root || !viewport || !track) return;
+  document.querySelectorAll<HTMLElement>('[data-agent-workflow]').forEach((root) => {
+    const railFill = root.querySelector<HTMLElement>('[data-flow-rail-fill]');
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-flow-step]'));
+    const jumps = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-flow-jump]'));
 
-    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-wf-card]'));
-    const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-wf-pill]'));
-    const progressBar = root.querySelector<HTMLElement>('[data-wf-progress]');
-    if (!cards.length) return;
-
-    let current = 0;
-
-    const setActive = (idx: number) => {
-      const clamped = Math.max(0, Math.min(cards.length - 1, idx));
-      if (clamped === current && cards[clamped].getAttribute('data-wf-active') === 'true') return;
-      current = clamped;
-      cards.forEach((c, i) => c.setAttribute('data-wf-active', String(i === current)));
-      pills.forEach((p, i) => p.setAttribute('data-wf-active', String(i === current)));
+    const setActiveJump = (activeIdx: number) => {
+      jumps.forEach((pill, i) => {
+        const active = i === activeIdx;
+        pill.classList.toggle('border-[#0F6197]', active);
+        pill.classList.toggle('bg-[#0F6197]', active);
+        pill.classList.toggle('text-white', active);
+        pill.classList.toggle('border-[#90B2D2]/20', !active);
+        pill.classList.toggle('bg-[#0D111A]', !active);
+        pill.classList.toggle('text-[#94A3B8]', !active);
+      });
     };
 
-    const setBar = (ratio: number) => {
-      if (!progressBar) return;
-      const clamped = Math.max(0.02, Math.min(1, ratio));
-      gsap.set(progressBar, { scaleX: clamped });
-    };
-
-    const getCenterX = (idx: number) => {
-      const c = cards[idx];
-      return Math.round((viewport.clientWidth - c.offsetWidth) / 2 - c.offsetLeft);
-    };
-
-    let activeTrigger: ScrollTrigger | null = null;
     const mm = gsap.matchMedia();
 
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      gsap.set(track, { x: getCenterX(0) });
-
-      const tween = gsap.fromTo(
-        track,
-        { x: () => getCenterX(0) },
-        {
-          x: () => getCenterX(cards.length - 1),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinWrap,
-            start: 'top 88px',
-            end: () => {
-              const travel = Math.abs(getCenterX(cards.length - 1) - getCenterX(0));
-              return `+=${Math.max(1200, Math.round(travel * 1.15))}`;
-            },
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.45,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              setBar(self.progress);
-              const idx = Math.min(cards.length - 1, Math.round(self.progress * (cards.length - 1)));
-              setActive(idx);
-            },
-          },
-        }
-      );
-
-      activeTrigger = tween.scrollTrigger ?? null;
-
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        activeTrigger = null;
-        gsap.set(track, { clearProps: 'transform' });
-      };
-    });
-
-    // Reduced-motion desktop fallback: center selected card smoothly on click
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: reduce)', () => {
-      gsap.set(track, { x: getCenterX(0) });
-      return () => {
-        gsap.set(track, { clearProps: 'transform' });
-      };
-    });
-
-    const handleSelect = (idx: number) => {
-      if (activeTrigger) {
-        const range = activeTrigger.end - activeTrigger.start;
-        const targetProgress = idx / (cards.length - 1);
-        const targetY = activeTrigger.start + range * targetProgress;
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      } else {
-        setActive(idx);
-        setBar((idx + 1) / cards.length);
-        if (window.innerWidth >= 768) {
-          gsap.to(track, { x: getCenterX(idx), duration: 0.4, ease: 'power2.out' });
-        }
-      }
-    };
-
-    cards.forEach((card, i) => {
-      card.addEventListener('click', () => handleSelect(i));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleSelect(i);
-        }
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      if (railFill) gsap.set(railFill, { scaleY: 1 });
+      steps.forEach((step) => {
+        step.querySelector('[data-flow-node]')?.classList.add('is-active');
       });
     });
 
-    pills.forEach((pill, i) => {
-      pill.addEventListener('click', () => handleSelect(i));
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Scrubbed central vertical progress beam tied directly to scroll
+      if (railFill) {
+        gsap.fromTo(
+          railFill,
+          { scaleY: 0.08 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 68%',
+              end: 'bottom 78%',
+              scrub: 0.35,
+            },
+          }
+        );
+      }
+
+      // Alternating horizontal glide synced with scroll direction & progress
+      steps.forEach((step, idx) => {
+        const node = step.querySelector<HTMLElement>('[data-flow-node]');
+        const leftCard = step.querySelector<HTMLElement>('[data-flow-card="left"]');
+        const rightCard = step.querySelector<HTMLElement>('[data-flow-card="right"]');
+
+        if (leftCard) {
+          gsap.fromTo(
+            leftCard,
+            { x: -24, opacity: 0.45 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: step,
+                start: 'top 92%',
+                end: 'top 56%',
+                scrub: 0.4,
+              },
+            }
+          );
+        }
+
+        if (rightCard) {
+          gsap.fromTo(
+            rightCard,
+            { x: 24, opacity: 0.45 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: step,
+                start: 'top 92%',
+                end: 'top 56%',
+                scrub: 0.4,
+              },
+            }
+          );
+        }
+
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 62%',
+          end: 'bottom 42%',
+          onEnter: () => {
+            node?.classList.add('is-active');
+            setActiveJump(idx);
+          },
+          onEnterBack: () => {
+            node?.classList.add('is-active');
+            setActiveJump(idx);
+          },
+          onLeaveBack: () => {
+            if (idx > 0) node?.classList.remove('is-active');
+          },
+        });
+      });
     });
 
-    const refreshAll = () => ScrollTrigger.refresh();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(refreshAll);
-    }
-    window.addEventListener('load', refreshAll, { once: true });
+    // Smooth jump buttons
+    jumps.forEach((pill, i) => {
+      pill.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = steps[i];
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setActiveJump(i);
+      });
+    });
   });
 </script>

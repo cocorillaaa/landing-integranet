@@ -11,19 +11,27 @@
   --l11-surface-alt: #172235;
   --l11-steel: #4e6981;
   --l11-steel-deep: #374f64;
-  --l11-ice: #a0c9ee;
-  --l11-ice-hover: #b8d8f4;
+  /* Corporate blues sampled directly from the 2026 Perfil Corporativo PDF:
+     the highlight bars, tinted panels and imagery ink are deep navy blue, not pastel. */
+  --l11-blue: #0f6197;
+  --l11-blue-hover: #1475b3;
+  --l11-blue-deep: #15486d;
+  --l11-blue-deepest: #0d3353;
+  /* PDF light blue — restricted to small text accents and hairlines. */
+  --l11-ice: #90b2d2;
+  --l11-ice-hover: #a8c6e0;
   --l11-corp: #003463;
   --l11-ink: #e2e8f0;
   --l11-ink-strong: #f8fafc;
   --l11-ink-soft: #cbd5e1;
   --l11-muted: #94a3b8;
-  --l11-rule: rgba(160, 201, 238, 0.16);
-  --l11-rule-strong: rgba(160, 201, 238, 0.34);
+  --l11-rule: rgba(144, 178, 210, 0.16);
+  --l11-rule-strong: rgba(144, 178, 210, 0.34);
 
   --l11-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --l11-font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --l11-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Switched away from monospace per user preference: crisp geometric sans with tabular numbers */
+  --l11-font-mono: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 
   background-color: var(--l11-canvas);
   color: var(--l11-ink);
@@ -39,6 +47,8 @@
 
 .landing-11 .l11-mono {
   font-family: var(--l11-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 /* Solid accent inside SplitText headlines — never gradient text */
@@ -57,17 +67,17 @@
   position: absolute;
   inset: 0;
   background-image: var(--l11-bg-triangles);
-  background-size: 164px 164px;
+  background-size: 92px 92px;
   background-position: right top;
   background-repeat: repeat;
-  opacity: 0.78;
+  opacity: 0.5;
   pointer-events: none;
   z-index: 0;
 }
 
 @media (min-width: 768px) {
   .landing-11 .l11-triangles-band::before {
-    background-size: 196px 196px;
+    background-size: 112px 112px;
   }
 }
 
@@ -90,9 +100,9 @@
   z-index: 1;
 }
 
-/* Marquee / Contact variant: crisp visible tiles framed by gentle horizontal vignette */
+/* Marquee variant: crisp visible tiles framed by gentle horizontal vignette */
 .landing-11 .l11-triangles-subtle::before {
-  opacity: 0.62;
+  opacity: 0.4;
   background-position: center top;
 }
 
@@ -107,7 +117,7 @@
 
 /* Methodology divider variant: restrained architectural relief behind editorial text */
 .landing-11 .l11-triangles-soft::before {
-  opacity: 0.5;
+  opacity: 0.32;
   background-position: left top;
 }
 
@@ -132,7 +142,7 @@
   inset: 0;
   background-image: var(--l11-hero-art);
   background-size: cover;
-  background-position: 72% 45%;
+  background-position: 58% 56%;
   background-repeat: no-repeat;
   opacity: 0.56;
   pointer-events: none;
@@ -165,10 +175,10 @@
   position: absolute;
   inset: 0;
   background-image: var(--l11-bg-triangles);
-  background-size: 196px 196px;
+  background-size: 112px 112px;
   background-position: left bottom;
   background-repeat: repeat;
-  opacity: 0.36;
+  opacity: 0.26;
   pointer-events: none;
   z-index: -3;
 }
@@ -190,9 +200,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--l11-font-mono);
-  font-size: 0.625rem;
-  font-weight: 500;
+  font-family: var(--l11-font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--l11-ice);
@@ -201,9 +211,9 @@
 
 @media (min-width: 640px) {
   .landing-11 .l11-eyebrow {
-    gap: 0.625rem;
+    gap: 0.6rem;
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.09em;
   }
 }
 
@@ -227,19 +237,20 @@
   color: var(--l11-ink-strong);
 }
 
-/* Buttons — crisp 2px architectural radius, solid flat tones */
+/* Buttons — crisp 2px architectural radius, solid flat tones.
+   Primary CTA reproduces the deep corporate blue highlight bars of the 2026 PDF. */
 .landing-11 .l11-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--l11-ice);
-  color: #0d111a;
+  background-color: var(--l11-blue);
+  color: #f8fafc;
   font-family: var(--l11-font-display);
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.01em;
-  border: 1px solid var(--l11-ice);
+  border: 1px solid var(--l11-blue);
   border-radius: 2px;
   padding: 0.78rem 1.35rem;
   transition: background-color 160ms ease, border-color 160ms ease;
@@ -247,8 +258,17 @@
 }
 
 .landing-11 .l11-btn-primary:hover {
-  background-color: var(--l11-ice-hover);
-  border-color: var(--l11-ice-hover);
+  background-color: var(--l11-blue-hover);
+  border-color: var(--l11-blue-hover);
+}
+
+/* PDF-style highlight bar: white bold copy set inside a solid corporate blue bar */
+.landing-11 .l11-hl {
+  background-color: var(--l11-blue);
+  color: #f8fafc;
+  padding: 0.06em 0.34em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .landing-11 .l11-btn-secondary {
@@ -269,20 +289,82 @@
 }
 
 .landing-11 .l11-btn-secondary:hover {
-  border-color: var(--l11-ice);
-  background-color: rgba(78, 105, 129, 0.25);
+  border-color: var(--l11-blue);
+  background-color: rgba(15, 97, 151, 0.28);
 }
 
-/* Marquee edge mask */
-.landing-11 .l11-marquee-mask {
-  mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+/* Architectural pillar cards with top corporate-blue rule & subtle matte spotlight */
+.landing-11 .l11-pillar-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #131c2b;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.landing-11 .l11-pillar-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background-color: var(--l11-blue);
+  transform: scaleX(0.18);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.landing-11 .l11-pillar-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(144, 178, 210, 0.085),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-11 .l11-pillar-card:hover {
+  background-color: #172235;
+}
+
+.landing-11 .l11-pillar-card:hover::before {
+  transform: scaleX(1);
+  background-color: var(--l11-ice);
+}
+
+.landing-11 .l11-pillar-card:hover::after {
+  opacity: 1;
+}
+
+.landing-11 .l11-pillar-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Giant architectural footer wordmark (matte, zero neon, zero stroke artifacts) */
+.landing-11 .l11-footer-wordmark {
+  font-family: var(--l11-font-display);
+  font-weight: 800;
+  font-size: clamp(3.3rem, 17.6vw, 15.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.048em;
+  color: rgba(144, 178, 210, 0.17);
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 /* Partner tiles — uniform dark housing so Hikvision, Fortinet & red-bg Lenovo align cleanly */
 .landing-11 .l11-partner-tile {
   background-color: #0d111a;
-  border: 1px solid rgba(160, 201, 238, 0.16);
+  border: 1px solid rgba(144, 178, 210, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -293,7 +375,7 @@
 }
 
 .landing-11 .l11-partner-tile:hover {
-  border-color: rgba(160, 201, 238, 0.42);
+  border-color: rgba(144, 178, 210, 0.42);
 }
 
 /* Optical sizing calibrated to each PNG's natural aspect ratio & transparent padding */
@@ -361,7 +443,7 @@
 .landing-11 .l11-input {
   width: 100%;
   background-color: #0d111a;
-  border: 1px solid rgba(160, 201, 238, 0.22);
+  border: 1px solid rgba(144, 178, 210, 0.22);
   border-radius: 2px;
   color: #f8fafc;
   font-family: var(--l11-font-body);
@@ -385,7 +467,7 @@
 
 /* Align SoftwareShowcase inside L11 typography seamlessly */
 .landing-11 .ig-sw-root {
-  border-color: rgba(160, 201, 238, 0.2);
+  border-color: rgba(144, 178, 210, 0.2);
   background-color: #111927;
 }
 

@@ -1,35 +1,49 @@
 ---
 name: landing-11-corporativo-2026
-description: Faithful visual adaptation of Integranet's 2026 Corporate Presentation PDF (dark geometric triangle background, blue wireframe cover artwork, #4E6981 steel panels, >>>> chevrons, 01-04 index) leading with AI Agents, TruckControl ERP, PVIntegra, and Promo Video from the very first fold — zero cheesy neon glows.
+description: Canonical design and engineering guide for Integranet's single corporate Landing Page (/). Faithful matte adaptation of the 2026 Corporate Presentation PDF with seamless folded-triangle vector texture (facet-triangles.svg), blue wireframe hero art, #4E6981 steel panel, >>>> chevrons, 01–04 index, 53 client logos, TruckControl ERP, PVIntegra Cloud, 3 official AI axes, scroll-scrubbed 4-stage AI workflow, and Cloudflare Pages deployment — strictly zero neon and zero AI slop.
 ---
-# Landing 11 — Corporativo 2026 · Tech & IA
+# Integranet Landing Page — Corporativo 2026
 
 ## Aesthetic Direction
-Built directly from the **actual visual assets and design language of the Integranet Perfil Corporativo 2026 PDF**, elevated with modern editorial hierarchy and crisp spacing (no generic AI neon glows, no rainbow gradients, no glassmorphism bubbles):
-- Uses the **real dark geometric triangle background** (`withBase('/assets/pdf/bg-triangles-dark.jpg')`) tiled/covered subtly beneath dark sections.
-- Uses the **real blue wireframe cover artwork** (`withBase('/assets/photos/hero-abstract-blue.jpg')`) inside the Hero with a disciplined dark `#0D111A` editorial scrim so text is crystal clear.
-- Echoes the PDF's **top-right geometric triangle mosaic** (`#A0C9EE` and `#4E6981` crisp SVG triangles), **`>>>>` chevron cues**, **`01`–`04` section indices**, and **solid `#4E6981` steel-blue contact panel** (mirroring page 9 of the PDF).
-- **AI & Software FIRST**: Unlike earlier demos that open solely on networking, Landing 11 puts **Agentes de IA, TruckControl ERP, PVIntegra e Infraestructura Certificada** front and center in the Hero, paired directly with the **Promo Video 2026** slot (`<PromoVideoSlot theme="dark" compact />`) right in the initial desktop fold.
+Single-page corporate site served directly at `/` (`src/pages/index.astro`), derived from **Integranet — Grupo JFTI Soluciones S.A. de C.V. Perfil Corporativo 2026 PDF** with matte anti-slop craft:
+- **Seamless folded-triangle texture** (`withBase('/assets/pdf/facet-triangles.svg')`, `180×180` vector tile) replicating the dark obsidian / slate-blue faceted panels from the PDF across:
+  - Hero undertone (`.l11-hero-texture`)
+  - Client marquee (`.l11-triangles-band.l11-triangles-subtle`)
+  - Methodology divider (`.l11-triangles-band.l11-triangles-soft`)
+  - Infrastructure band (`.l11-triangles-band`)
+  - Contact section (`.l11-triangles-band.l11-triangles-subtle`)
+  - *Keep `SoftwareAI`, `OfficesCerts`, and `<footer>` on calm solid dark surfaces so interactive demos and photography breathe.*
+- **Hero cover artwork** (`withBase('/assets/photos/hero-abstract-blue.jpg')`) with disciplined dark `#0D111A` scrim and top-right geometric SVG mosaic (`#A0C9EE` / `#4E6981`).
+- **PDF motifs**: `>>>>` chevrons, `01`–`04` mono section indices, and solid `#4E6981` steel-blue contact panel (honoring page 9 of the PDF).
+- **Zero AI slop**: No neon blues/greens, no purple gradients, no glowing shadows, no gradient text (`bg-clip-text`), no boxed sparkle/robot icons, no fake skeleton bars, no `transition-all`.
 
 ## Palette & Typography
-- Primary Canvas: `#0D111A` (with subtle `bg-triangles-dark.jpg` texture overlay at ~28–35% opacity).
-- Elevated Surface / Card: `#131C2B` (`border: 1px solid rgba(160, 201, 238, 0.16)`).
-- Official PDF Steel Panel: `#4E6981` (for the contact metadata card and subtle accents).
-- Primary Ice Headline Accent: `#A0C9EE` (solid color — NO `bg-clip-text` gradient text!).
-- Body Text: `#E2E8F0` / `#CBD5E1`, Muted: `#94A3B8`.
-- Fonts: `Plus Jakarta Sans` (display 700/800) + `IBM Plex Sans` (body 400/500/600) + `IBM Plex Mono` (strictly for `01`–`04` section indices & crisp PDF labels).
+- Primary Canvas: `#0D111A` (`--l11-canvas`) / Deep: `#090D14` (`--l11-canvas-deep`).
+- Elevated Surface / Card: `#131C2B` / Alt: `#172235` (`border: 1px solid rgba(160, 201, 238, 0.16)`).
+- Official PDF Steel Panel: `#4E6981` (`--l11-steel`).
+- Primary Ice Accent: `#A0C9EE` (solid ink/CTA, `#0D111A` text on filled buttons).
+- Matte Semantic Ink (UI demos): muted sage `#86CEB0`, muted ochre `#D6B472`, muted terracotta `#D98B82`.
+- Demo Surface Ramp (`AgentDemoShowcase` / `PvIntegraDemoShowcase`): `#0A101B` → `#111B2D` → `#131F33` → `#162338` → `#1B2B44` → `#1D2D47` with `border-white/14` hairlines and `#E2E8F0` / `#A8B9CC` copy.
+- Fonts: `Plus Jakarta Sans` (display 600/700/800) + `IBM Plex Sans` (body 400/500/600) + `IBM Plex Mono` (strictly for indices & technical labels).
 
-## Section Architecture (Clean, Cohesive, PDF-Order)
-1. **Header**: Sticky `#0D111A/95` hairline bar with white Integranet logo, clean links (`Software e IA`, `Infraestructura`, `Oficinas`, `Contacto`), rectangular `#A0C9EE` CTA (`#0D111A` ink), and mobile drawer (CTA hidden on `< md` mobile via wrapper `<span>`).
-2. **Hero Tech + IA + Video (Above the fold at 1440×900)**: Full-width dark backdrop combining `hero-abstract-blue.jpg` (subtle, darkened) + SVG corner triangle mosaic (`#A0C9EE` / `#4E6981`). Left (7 cols): `>>>> GRUPO JFTI SOLUCIONES · ENSENADA, B.C.`, bold `Plus Jakarta Sans` `<h1>` (`data-blur-hero`) highlighting **agentes de IA**, concise value prop mentioning TruckControl ERP, PVIntegra e Infraestructura certificada, 2 clean actions. Right (5 cols): `<PromoVideoSlot theme="dark" compact />` framed crisply with subtle caption underneath. Clean inline credentials strip below (`15+ años · 21+ clientes · REPSE STPS · Fluke Networks`).
-3. **Client Marquee**: Subtle dark band over `bg-triangles-dark.jpg` displaying all 21 white client logos natively (`loading="eager"`).
-4. **01 · Desarrollo, ERP y Agentes de IA**: The 3 real pillars (`TruckControl ERP`, `PVIntegra`, `Desarrollos a la Medida e IA`) in crisp hairline cards followed immediately by `<SoftwareShowcase theme="dark" idPrefix="l11-sw" />` (interactive real TruckControl ERP diagram with zoom + PVIntegra cloud architecture).
-5. **02 · Infraestructura Certificada (3 áreas)**: Clean 3-column layout with real PDF photos (`infra-fluke-panduit.jpg`, `infra-acceso-hikvision.jpg`, `infra-rack-team.jpg`), crisp bullets, and all 8 official partners inside uniform dark `#0D111A` tiles (with optical sizing so Hikvision, Cisco, Panduit, AWS, UniFi, Fortinet, Dell, and red-bg Lenovo look balanced).
-6. **03 · Oficinas, Equipo y Certificaciones**: Real Ensenada exterior photo, real 15 aniversario team photo, interior reference placeholder (tagged `Referencia visual`), and the 8 official certifications list (`CERTIFICATIONS`).
-7. **04 · Contacto Corporativo (PDF Page 9 homage) & Footer**: Left steel-blue panel (`#4E6981`) directly honoring page 9 of the PDF (`646 206 03 13`, WhatsApp `646 193 41 05`, `contacto@integranetsoluciones.com` with copy button, `SolucionesIntegranet`, Ensenada address + embedded Google Maps); right clean dark validated contact form. Crisp footer (`Grupo JFTI Soluciones S.A. de C.V.`) with bottom mobile clearance (`pb-24 md:pb-10`), `<DemoSwitcher current={11} />`, and `<FloatingContact />`.
+## Section Architecture (`/`)
+1. **Header** (`Header.astro`): Sticky `#0D111A/95` hairline bar with white Integranet logo, links (`Software e IA`, `Infraestructura`, `Oficinas`, `Contacto`), rectangular `#A0C9EE` CTA, and mobile drawer.
+2. **Hero Tech + IA + Video** (`Hero.astro`): Left (7 cols): `>>>> GRUPO JFTI SOLUCIONES · ENSENADA, B.C.`, bold `<h1>` (`data-blur-hero`) highlighting **agentes de IA**, value prop (`TruckControl ERP`, `PVIntegra Cloud`, desarrollo a la medida, infraestructura certificada), 2 CTAs. Right (5 cols): `<PromoVideoSlot theme="dark" compact />` (`MP4 · 16:9`, controlled by `PROMO_VIDEO.src` in `src/data/integranet.ts`). Inline credentials strip below.
+3. **Client Marquee** (`ClientMarquee.astro`): Seamless white PNG marquee of all **53 client logos** (21 Infraestructura + 18 TruckControl + 14 PVIntegra interleaved in `CLIENTS`) over the faceted triangle band.
+4. **01 · Desarrollo, ERP y Agentes de IA** (`SoftwareAI.astro`):
+   - Balanced 3-column grid (`TruckControl ERP`, `PVIntegra`, `Desarrollos a la Medida e IA`).
+   - 3 official AI axes (`Soluciones con IA`, `Integraciones de IA en procesos`, `Creación y gestión de agentes`).
+   - **`<AgentDemoShowcase variant="section" rounded={false} />`** placed **outside `[data-reveal]`** so GSAP `ScrollTrigger` `pin: true` has no transformed ancestor. Horizontal scroll-scrubbed 4-stage track (`01 Recepción`, `02 Despacho`, `03 Validación`, `04 Cierre`) with `ease: 'none'`, `scrub: 0.45`, immediate `gsap.set(track, { x: getCenterX(0) })` centering, inactive opacity `0.64`, narrow edge masks (`w-6 lg:w-10`).
+   - **`<SoftwareShowcase theme="dark" idPrefix="l11-sw" />`**: Interactive **TruckControl ERP** diagram with zoom + 18 transport logos (`6×3`), plus **`<PvIntegraDemoShowcase />`** (3 stylized PortPro-style views, zero raw screenshots) + 14 PVIntegra logos (`7×2`).
+5. **Metodología** (`MethodologyStrip.astro` with `className="l11-triangles-band l11-triangles-soft"`): 4-step lifecycle (*Resolvemos la problemática → Diseñamos la solución → Implementamos con rigor → Seguimiento y consultoría permanente*).
+6. **02 · Infraestructura Certificada** (`Infrastructure.astro`): 3 sub-areas backed by real high-res field photos (Reportics gallery) + **8 official partner logos** in uniform `#0D111A` tiles with optical sizing.
+7. **03 · Oficinas, Equipo y Certificaciones** (`OfficesCerts.astro`): Ensenada exterior photo, 15 aniversario team photo, interior reference placeholder (`Referencia visual`), 8 certifications, Mission & Vision.
+8. **04 · Contacto Corporativo & Footer** (`ContactFooter.astro`): Left `#4E6981` steel panel (`646 206 03 13`, WhatsApp `646 193 41 05`, `contacto@integranetsoluciones.com` with copy button, `SolucionesIntegranet`, Ensenada address + Google Maps embed); right validated contact form with WhatsApp prefill. Deep `#090D14` footer with `pb-24 md:pb-10` clearance for `<FloatingContact />`.
 
 ## CRITICAL Technical Rules
-- ALWAYS wrap every `/assets/...` path with `withBase()` from `../utils/url` so GitHub Pages subpath (`/landing-integranet/`) works cleanly.
-- Set `loading="eager" decoding="async"` on all `<img>` tags.
-- Call `initMotion(document, { headlineEffect: 'masked-words-slide' })`.
-- Strictly NO React / Next.js. Zero neon glows, zero gradient text.
+- **Stack**: Strictly **Astro 5 + Tailwind CSS v4 + GSAP 3.15.1 + vanilla TypeScript**. NEVER add React or Next.js.
+- **No `DemoSwitcher`**: Single production landing page at `/`.
+- **GSAP Pin Safety**: Never wrap a `pin: true` `ScrollTrigger` element (`AgentDemoShowcase`) inside an ancestor with CSS `transform` (such as `[data-reveal]`). `overflow-x: clip` is safe; `overflow: hidden` breaks pinning.
+- **Paths & Media**: Wrap `/assets/...` paths with `withBase()` from `src/utils/url.ts`. Use `loading="eager" decoding="async"` on above-the-fold and marquee/grid `<img>` tags.
+- **Deployment**: Hosted on **Cloudflare Pages** (`https://landing-page-integranet.pages.dev`, `site: 'https://landing-page-integranet.pages.dev'`, `base: '/'`). Do NOT auto-deploy unless explicitly requested by the user.
+- **Motion**: Call `initMotion(document, { headlineEffect: 'masked-words-slide' })`. Keep transitions explicit (e.g., `transition-[opacity,transform]`, `transition-colors`).

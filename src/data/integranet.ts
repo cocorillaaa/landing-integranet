@@ -11,6 +11,8 @@ export interface PartnerLogo {
   name: string;
   role: string;
   src: string;
+  width: number;
+  height: number;
   isMonochromeWhite: boolean;
   hasColorBg?: boolean;
 }
@@ -25,6 +27,8 @@ export interface InfraArea {
   services: string[];
   partners: string[];
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
   metric: { value: string; label: string };
 }
@@ -56,6 +60,8 @@ export interface RoleSolution {
 
 export interface OfficePhoto {
   src: string;
+  width: number;
+  height: number;
   title: string;
   caption: string;
   isPlaceholder: boolean;
@@ -150,6 +156,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     ],
     partners: ['Panduit', 'Cisco', 'UniFi'],
     image: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+    imageWidth: 1600,
+    imageHeight: 901,
     imageAlt: 'Rack Panduit con cableado estructurado Cat6 etiquetado y equipo Hikvision instalado por Integranet',
     metric: { value: 'Fluke', label: 'Certificación en cada nodo' },
   },
@@ -169,6 +177,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     ],
     partners: ['Hikvision', 'Fortinet'],
     image: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+    imageWidth: 1600,
+    imageHeight: 744,
     imageAlt: 'Centro de monitoreo CCTV industrial con pantallas de videovigilancia implementado por Integranet',
     metric: { value: 'VASP', label: 'Partner certificado Hikvision' },
   },
@@ -188,6 +198,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     ],
     partners: ['AWS', 'Dell Technologies', 'Lenovo', 'Fortinet'],
     image: withBase('/assets/photos/infra-rack-team.jpg'),
+    imageWidth: 530,
+    imageHeight: 353,
     imageAlt: 'Equipo técnico de Integranet configurando servidores en rack empresarial',
     metric: { value: '24/7', label: 'Seguimiento permanente' },
   },
@@ -432,36 +444,48 @@ export const PROMO_VIDEO = {
   slides: [
     {
       src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+      width: 1600,
+      height: 901,
       alt: 'Rack Panduit con cableado estructurado azul instalado por personal de Integranet',
       eyebrow: 'Trabajo en sitio · 01',
       title: 'Cableado estructurado Panduit y grabación Hikvision',
     },
     {
       src: withBase('/assets/photos/infra-fibra-charola-hd.jpg'),
+      width: 1600,
+      height: 1200,
       alt: 'Charola de fusión y empalme de fibra óptica realizada por Integranet',
       eyebrow: 'Fibra óptica · 02',
       title: 'Fusión, empalme y ordenamiento profesional de fibra óptica',
     },
     {
       src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
+      width: 1440,
+      height: 1080,
       alt: 'Equipo Fluke Networks Versiv 2 certificando enlaces con resultado aprobatorio',
       eyebrow: 'Certificación · 03',
       title: 'Validación de cada nodo con equipo Fluke Networks Versiv 2',
     },
     {
       src: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
+      width: 1600,
+      height: 744,
       alt: 'Centro de monitoreo CCTV industrial implementado por Integranet',
       eyebrow: 'Seguridad electrónica · 04',
       title: 'Centros de monitoreo CCTV y videovigilancia empresarial',
     },
     {
       src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
+      width: 1280,
+      height: 960,
       alt: 'Peinado de cableado estructurado Cat6 con velcro Panduit en site empresarial',
       eyebrow: 'Redes empresariales · 05',
       title: 'Peinado y etiquetado Cat6 bajo estándares internacionales',
     },
     {
       src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
+      width: 1280,
+      height: 960,
       alt: 'Instalación de enlaces satelitales e inalámbricos en sitio por equipo de Integranet',
       eyebrow: 'Conectividad · 06',
       title: 'Enlaces satelitales e inalámbricos de alta disponibilidad',
@@ -582,53 +606,53 @@ export const STATS = [
   { value: '100%', label: 'Redes certificadas', detail: 'Pruebas Fluke y garantía' },
 ];
 
-export const TRUCKCONTROL_CLIENTS: { name: string; sector: string; src: string; darkTile?: boolean }[] = [
-  { name: 'Tecma Group', sector: 'Shelter y Transporte', src: withBase('/assets/clients-truck/tecma.png') },
-  { name: 'Transportes Santa Lucía', sector: 'Carga Federal', src: withBase('/assets/clients-truck/santa-lucia.png') },
-  { name: 'Carolina Trucking Inc.', sector: 'Drayage Fronterizo', src: withBase('/assets/clients-truck/carolina-trucking.png') },
-  { name: 'DLR Autotransportes', sector: 'Autotransporte', src: withBase('/assets/clients-truck/dlr.png') },
-  { name: 'Duran Freight Corp', sector: 'Carga Binacional', src: withBase('/assets/clients-truck/duran-freight.png') },
-  { name: 'In Ramírez Logistics', sector: 'Logística', src: withBase('/assets/clients-truck/in-ramirez.png'), darkTile: true },
-  { name: 'Ensenada Transport Logistic', sector: 'Transporte Refrigerado', src: withBase('/assets/clients-truck/etl.png') },
-  { name: 'BC Logistics', sector: 'C-TPAT / OEA', src: withBase('/assets/clients-truck/bcl.png') },
-  { name: 'ALPI Logistics', sector: 'Logística Binacional', src: withBase('/assets/clients-truck/alpi.png') },
-  { name: 'NexGen Transportation', sector: 'Drayage y Patios', src: withBase('/assets/clients-truck/nexgen.png') },
-  { name: 'LU Cargo Transportes', sector: 'Carga Terrestre', src: withBase('/assets/clients-truck/lu-cargo.png') },
-  { name: 'LTI Logistics Group', sector: 'Comercio Exterior', src: withBase('/assets/clients-truck/lti.png') },
-  { name: 'Loras Trucking', sector: 'Autotransporte', src: withBase('/assets/clients-truck/loras-trucking.png') },
-  { name: 'Grupo H Transportes', sector: 'Contenedores', src: withBase('/assets/clients-truck/grupo-h.png') },
-  { name: 'Transportes HARF', sector: 'Carga Especializada', src: withBase('/assets/clients-truck/harf.png') },
-  { name: 'ABBA Logistic', sector: 'Almacenaje y Carga', src: withBase('/assets/clients-truck/abba-logistic.png') },
-  { name: 'Factory1', sector: 'Fulfillment', src: withBase('/assets/clients-truck/factory1.png'), darkTile: true },
-  { name: 'Plextyren', sector: 'Industria', src: withBase('/assets/clients-truck/plextyren.png') },
+export const TRUCKCONTROL_CLIENTS: { name: string; sector: string; src: string; width: number; height: number; darkTile?: boolean }[] = [
+  { name: 'Tecma Group', sector: 'Shelter y Transporte', src: withBase('/assets/clients-truck/tecma.png'), width: 440, height: 136 },
+  { name: 'Transportes Santa Lucía', sector: 'Carga Federal', src: withBase('/assets/clients-truck/santa-lucia.png'), width: 229, height: 200 },
+  { name: 'Carolina Trucking Inc.', sector: 'Drayage Fronterizo', src: withBase('/assets/clients-truck/carolina-trucking.png'), width: 440, height: 160 },
+  { name: 'DLR Autotransportes', sector: 'Autotransporte', src: withBase('/assets/clients-truck/dlr.png'), width: 440, height: 191 },
+  { name: 'Duran Freight Corp', sector: 'Carga Binacional', src: withBase('/assets/clients-truck/duran-freight.png'), width: 330, height: 200 },
+  { name: 'In Ramírez Logistics', sector: 'Logística', src: withBase('/assets/clients-truck/in-ramirez.png'), width: 306, height: 86, darkTile: true },
+  { name: 'Ensenada Transport Logistic', sector: 'Transporte Refrigerado', src: withBase('/assets/clients-truck/etl.png'), width: 385, height: 200 },
+  { name: 'BC Logistics', sector: 'C-TPAT / OEA', src: withBase('/assets/clients-truck/bcl.png'), width: 440, height: 160 },
+  { name: 'ALPI Logistics', sector: 'Logística Binacional', src: withBase('/assets/clients-truck/alpi.png'), width: 302, height: 200 },
+  { name: 'NexGen Transportation', sector: 'Drayage y Patios', src: withBase('/assets/clients-truck/nexgen.png'), width: 440, height: 145 },
+  { name: 'LU Cargo Transportes', sector: 'Carga Terrestre', src: withBase('/assets/clients-truck/lu-cargo.png'), width: 440, height: 124 },
+  { name: 'LTI Logistics Group', sector: 'Comercio Exterior', src: withBase('/assets/clients-truck/lti.png'), width: 440, height: 128 },
+  { name: 'Loras Trucking', sector: 'Autotransporte', src: withBase('/assets/clients-truck/loras-trucking.png'), width: 200, height: 200 },
+  { name: 'Grupo H Transportes', sector: 'Contenedores', src: withBase('/assets/clients-truck/grupo-h.png'), width: 440, height: 129 },
+  { name: 'Transportes HARF', sector: 'Carga Especializada', src: withBase('/assets/clients-truck/harf.png'), width: 440, height: 89 },
+  { name: 'ABBA Logistic', sector: 'Almacenaje y Carga', src: withBase('/assets/clients-truck/abba-logistic.png'), width: 440, height: 179 },
+  { name: 'Factory1', sector: 'Fulfillment', src: withBase('/assets/clients-truck/factory1.png'), width: 440, height: 110, darkTile: true },
+  { name: 'Plextyren', sector: 'Industria', src: withBase('/assets/clients-truck/plextyren.png'), width: 440, height: 105 },
 ];
 
-export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; darkTile?: boolean }[] = [
-  { name: 'Comex', sector: 'Retail', src: withBase('/assets/clients-pv/comex.png') },
-  { name: 'El Mejor Pan de Tecate', sector: 'Panadería', src: withBase('/assets/clients-pv/el-mejor-pan-tecate.png') },
-  { name: 'Café la Churrería', sector: 'Alimentos', src: withBase('/assets/clients-pv/cafe-la-churreria.png') },
-  { name: 'Steel Materiales', sector: 'Construcción', src: withBase('/assets/clients-pv/steel-materiales.png') },
-  { name: "D'Volada Café & Smoothies", sector: 'Bebidas', src: withBase('/assets/clients-pv/dvolada.png'), darkTile: true },
-  { name: 'AD Baños Portátiles', sector: 'Servicios', src: withBase('/assets/clients-pv/ad-banos-portatiles.png') },
-  { name: 'Phone Center', sector: 'Tecnología', src: withBase('/assets/clients-pv/phone-center.png'), darkTile: true },
-  { name: 'Pacífico Padel Club', sector: 'Deportes', src: withBase('/assets/clients-pv/pacifico-padel-club.png') },
-  { name: 'Bimba', sector: 'Comercio', src: withBase('/assets/clients-pv/bimba.png') },
-  { name: 'Camalu Produce', sector: 'Agroindustria', src: withBase('/assets/clients-pv/camalu-produce.png') },
-  { name: 'El Trailero Taquería', sector: 'Restaurantes', src: withBase('/assets/clients-pv/el-trailero-taqueria.png') },
-  { name: 'Distribuidora JC', sector: 'Distribución', src: withBase('/assets/clients-pv/distribuidora-jc.png') },
-  { name: 'Depósito Baja', sector: 'Bebidas', src: withBase('/assets/clients-pv/deposito-baja.png') },
-  { name: "Mariela's Cake Shop", sector: 'Repostería', src: withBase('/assets/clients-pv/marielas-cake-shop.png') },
+export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; width: number; height: number; darkTile?: boolean }[] = [
+  { name: 'Comex', sector: 'Retail', src: withBase('/assets/clients-pv/comex.png'), width: 320, height: 114 },
+  { name: 'El Mejor Pan de Tecate', sector: 'Panadería', src: withBase('/assets/clients-pv/el-mejor-pan-tecate.png'), width: 320, height: 95 },
+  { name: 'Café la Churrería', sector: 'Alimentos', src: withBase('/assets/clients-pv/cafe-la-churreria.png'), width: 320, height: 168 },
+  { name: 'Steel Materiales', sector: 'Construcción', src: withBase('/assets/clients-pv/steel-materiales.png'), width: 320, height: 121 },
+  { name: "D'Volada Café & Smoothies", sector: 'Bebidas', src: withBase('/assets/clients-pv/dvolada.png'), width: 220, height: 220, darkTile: true },
+  { name: 'AD Baños Portátiles', sector: 'Servicios', src: withBase('/assets/clients-pv/ad-banos-portatiles.png'), width: 282, height: 220 },
+  { name: 'Phone Center', sector: 'Tecnología', src: withBase('/assets/clients-pv/phone-center.png'), width: 220, height: 220, darkTile: true },
+  { name: 'Pacífico Padel Club', sector: 'Deportes', src: withBase('/assets/clients-pv/pacifico-padel-club.png'), width: 218, height: 220 },
+  { name: 'Bimba', sector: 'Comercio', src: withBase('/assets/clients-pv/bimba.png'), width: 182, height: 220 },
+  { name: 'Camalu Produce', sector: 'Agroindustria', src: withBase('/assets/clients-pv/camalu-produce.png'), width: 320, height: 211 },
+  { name: 'El Trailero Taquería', sector: 'Restaurantes', src: withBase('/assets/clients-pv/el-trailero-taqueria.png'), width: 320, height: 132 },
+  { name: 'Distribuidora JC', sector: 'Distribución', src: withBase('/assets/clients-pv/distribuidora-jc.png'), width: 265, height: 220 },
+  { name: 'Depósito Baja', sector: 'Bebidas', src: withBase('/assets/clients-pv/deposito-baja.png'), width: 212, height: 220 },
+  { name: "Mariela's Cake Shop", sector: 'Repostería', src: withBase('/assets/clients-pv/marielas-cake-shop.png'), width: 172, height: 220 },
 ];
 
 export const PARTNERS: PartnerLogo[] = [
-  { name: 'Hikvision', role: 'VASP Partner & Hik-Central', src: withBase('/assets/partners/hikvision.png'), isMonochromeWhite: false },
-  { name: 'Cisco', role: 'Redes y Seguridad', src: withBase('/assets/partners/cisco.png'), isMonochromeWhite: true },
-  { name: 'Panduit', role: 'Infraestructura Certificada', src: withBase('/assets/partners/panduit.png'), isMonochromeWhite: true },
-  { name: 'AWS', role: 'Cloud Infrastructure', src: withBase('/assets/partners/aws.png'), isMonochromeWhite: true },
-  { name: 'UniFi', role: 'UFSP & UEWA Certified', src: withBase('/assets/partners/unifi.png'), isMonochromeWhite: true },
-  { name: 'Fortinet', role: 'Ciberseguridad', src: withBase('/assets/partners/fortinet.png'), isMonochromeWhite: false },
-  { name: 'Dell Technologies', role: 'Servidores y Cómputo', src: withBase('/assets/partners/dell.png'), isMonochromeWhite: true },
-  { name: 'Lenovo', role: 'Cómputo Empresarial', src: withBase('/assets/partners/lenovo.png'), isMonochromeWhite: false, hasColorBg: true },
+  { name: 'Hikvision', role: 'VASP Partner & Hik-Central', src: withBase('/assets/partners/hikvision.png'), width: 240, height: 217, isMonochromeWhite: false },
+  { name: 'Cisco', role: 'Redes y Seguridad', src: withBase('/assets/partners/cisco.png'), width: 210, height: 204, isMonochromeWhite: true },
+  { name: 'Panduit', role: 'Infraestructura Certificada', src: withBase('/assets/partners/panduit.png'), width: 240, height: 71, isMonochromeWhite: true },
+  { name: 'AWS', role: 'Cloud Infrastructure', src: withBase('/assets/partners/aws.png'), width: 160, height: 96, isMonochromeWhite: true },
+  { name: 'UniFi', role: 'UFSP & UEWA Certified', src: withBase('/assets/partners/unifi.png'), width: 120, height: 120, isMonochromeWhite: true },
+  { name: 'Fortinet', role: 'Ciberseguridad', src: withBase('/assets/partners/fortinet.png'), width: 240, height: 66, isMonochromeWhite: false },
+  { name: 'Dell Technologies', role: 'Servidores y Cómputo', src: withBase('/assets/partners/dell.png'), width: 150, height: 44, isMonochromeWhite: true },
+  { name: 'Lenovo', role: 'Cómputo Empresarial', src: withBase('/assets/partners/lenovo.png'), width: 160, height: 54, isMonochromeWhite: false, hasColorBg: true },
 ];
 
 export const INDUSTRIES = [
@@ -700,12 +724,16 @@ export const PROCESS_STEPS = [
 export const OFFICE_GALLERY: OfficePhoto[] = [
   {
     src: withBase('/assets/photos/office-exterior.jpg'),
+    width: 640,
+    height: 385,
     title: 'Oficinas Integranet · Ensenada',
     caption: 'Isla Santa Catalina 198, Nueva Ensenada, B.C.',
     isPlaceholder: false,
   },
   {
     src: withBase('/assets/photos/team-aniversario.jpg'),
+    width: 720,
+    height: 405,
     title: 'Nuestro Equipo · 15 Aniversario',
     caption: 'Ingenieros, técnicos certificados y especialistas en desarrollo.',
     isPlaceholder: false,
@@ -715,31 +743,43 @@ export const OFFICE_GALLERY: OfficePhoto[] = [
 export const INFRA_GALLERY = [
   {
     src: withBase('/assets/photos/infra-fibra-charola-hd.jpg'),
+    width: 1600,
+    height: 1200,
     title: 'Fusión y empalme',
     tag: 'Fibra óptica',
   },
   {
     src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
+    width: 1440,
+    height: 1080,
     title: 'Fluke Versiv 2',
     tag: 'Certificación',
   },
   {
     src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
+    width: 1280,
+    height: 960,
     title: 'Peinado Panduit',
     tag: 'Cableado Cat6',
   },
   {
     src: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
+    width: 400,
+    height: 391,
     title: 'Accesos Hikvision',
     tag: 'Control de acceso',
   },
   {
     src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
+    width: 1280,
+    height: 960,
     title: 'Enlaces Starlink',
     tag: 'Conectividad',
   },
   {
     src: withBase('/assets/photos/infra-cuadrilla-campo.jpg'),
+    width: 420,
+    height: 560,
     title: 'Cuadrilla certificada',
     tag: 'Trabajo en sitio',
   },

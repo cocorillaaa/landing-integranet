@@ -85,7 +85,7 @@ const overviewMeta: Record<string, { label: string; tag: string; keywords: strin
                   <img
                     src={TRUCKCONTROL_ERP.logo}
                     alt={TRUCKCONTROL_ERP.logoAlt}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     width="34"
                     height="34"
@@ -119,14 +119,18 @@ const overviewMeta: Record<string, { label: string; tag: string; keywords: strin
         );
       })}
     </div>
+  </div>
 
-    <!-- Flujo operativo automatizado — timeline alternado vinculado al scroll (sin transform padre) -->
-    <div class="mt-10">
+  <!-- Flujo operativo automatizado — banda completa con textura geométrica de triángulos (sin transform padre) -->
+  <div class="l11-triangles-band my-10 border-y border-[#90B2D2]/15 py-10 sm:py-12">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
       <AgentDemoShowcase />
     </div>
+  </div>
 
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <!-- Tres bloques abiertos (TruckControl ERP · PVIntegra Bento Grid · Desarrollos a la Medida e IA) -->
-    <div class="mt-10" data-reveal>
+    <div data-reveal>
       <SoftwareShowcase theme="dark" idPrefix="l11-sw" />
     </div>
   </div>

@@ -26,6 +26,7 @@ const {
 const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://landing-page-integranet.pages.dev';
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+const ogImageAlt = 'Integranet — Infraestructura TI, Software ERP y Agentes de IA en Ensenada, B.C.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -136,15 +137,17 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Integranet — Infraestructura TI, Software ERP y Agentes de IA en Ensenada, B.C." />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Geo tags (Ensenada, Baja California) -->
     <meta name="geo.region" content="MX-BCN" />

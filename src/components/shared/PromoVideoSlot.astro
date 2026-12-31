@@ -89,6 +89,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <img
                   src={slide.src}
                   alt={slide.alt}
+                  width={slide.width}
+                  height={slide.height}
                   loading="eager"
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
@@ -123,6 +125,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <img
                   src={slide.src}
                   alt=""
+                  width={slide.width}
+                  height={slide.height}
                   loading="eager"
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
@@ -161,6 +165,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <img
                   src={slide.src}
                   alt={slide.alt}
+                  width={slide.width}
+                  height={slide.height}
                   loading="eager"
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
@@ -195,6 +201,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <img
                   src={slide.src}
                   alt=""
+                  width={slide.width}
+                  height={slide.height}
                   loading="eager"
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
@@ -284,6 +292,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
               data-wall-modal-img
               src={slides[0].src}
               alt={slides[0].alt}
+              width={slides[0].width}
+              height={slides[0].height}
+              loading="lazy"
+              decoding="async"
               class="max-h-[72vh] w-auto max-w-full rounded-lg object-contain"
             />
             <button
@@ -322,7 +334,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     : 'border-[#90B2D2]/22 opacity-55 hover:opacity-90',
                 ]}
               >
-                <img src={slide.src} alt="" class="h-full w-full object-cover" />
+                <img src={slide.src} alt="" width={slide.width} height={slide.height} loading="lazy" decoding="async" class="h-full w-full object-cover" />
               </button>
             ))}
           </div>

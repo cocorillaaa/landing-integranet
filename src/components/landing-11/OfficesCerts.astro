@@ -51,7 +51,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <img
                 src={photo.src}
                 alt={photo.title}
-                loading="eager"
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
                 decoding="async"
                 class:list={[
                   'h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]',
@@ -142,6 +144,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
               data-office-modal-img
               src={OFFICE_GALLERY[0].src}
               alt={OFFICE_GALLERY[0].title}
+              width={OFFICE_GALLERY[0].width}
+              height={OFFICE_GALLERY[0].height}
+              loading="lazy"
+              decoding="async"
               data-zoomed="false"
               class="m-auto block max-h-[74vh] w-auto max-w-full cursor-zoom-in rounded-lg object-contain transition-[width,max-width] duration-200"
             />

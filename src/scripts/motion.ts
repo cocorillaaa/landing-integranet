@@ -37,9 +37,10 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
   const run = () => {
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const targets = root.querySelectorAll<HTMLElement>(
-        '[data-blur-hero], [data-blur-reveal], [data-pixzelle-fade], [data-reveal], [data-clip-reveal], [data-stagger] > *'
+        '[data-hero-eyebrow], [data-blur-hero], [data-blur-reveal], [data-pixzelle-fade], [data-reveal], [data-clip-reveal], [data-stagger] > *'
       );
       gsap.set(targets, { opacity: 1, filter: 'none', clearProps: 'transform,clipPath,letterSpacing' });
+      document.documentElement.classList.remove('ig-motion-pending');
     });
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -381,6 +382,23 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
         }
       };
 
+      // Hero eyebrow entrance (immediate on load, prevents static-to-animated blink)
+      root.querySelectorAll<HTMLElement>('[data-hero-eyebrow]').forEach((el) => {
+        if (el.dataset.motionReady === 'true') return;
+        el.dataset.motionReady = 'true';
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.48,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+
       // Hero headlines (animate immediately on load)
       root.querySelectorAll<HTMLElement>('[data-blur-hero]').forEach((el) => {
         animateHeadline(el, true);
@@ -448,6 +466,7 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
 
       // Subtle vertical reveal
       root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        el.dataset.revealReady = 'true';
         gsap.fromTo(
           el,
           { opacity: 0, y: 18 },
@@ -508,16 +527,28 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
           }
         );
       });
+
+      // All hero entrance initial hidden states are set synchronously above; reveal cleanly now
+      document.documentElement.classList.remove('ig-motion-pending');
     });
   };
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      run();
-      ScrollTrigger.refresh();
-    });
-  } else {
+  let started = false;
+  const startOnce = () => {
+    if (started) return;
+    started = true;
     run();
+    ScrollTrigger.refresh();
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([
+      document.fonts.ready,
+      new Promise<void>((resolve) => window.setTimeout(resolve, 900)),
+    ]).then(startOnce);
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  } else {
+    startOnce();
   }
 
   return () => mm.revert();

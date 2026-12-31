@@ -158,6 +158,16 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fontsHref} />
+
+    <!-- Prevent FOUC before GSAP SplitText & fonts initialize hero entrance animations -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('ig-motion-pending');
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('ig-motion-pending');
+        }, 1500);
+      }
+    </script>
   </head>
   <body class={bodyClass}>
     <slot />

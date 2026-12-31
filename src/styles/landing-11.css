@@ -589,3 +589,12 @@
 .landing-11 [data-pixzelle-fade] {
   text-wrap: wrap;
 }
+
+/* Prevent FOUC on hero elements before GSAP SplitText & fonts are ready */
+html.ig-motion-pending .landing-11 [data-hero-eyebrow]:not([data-motion-ready='true']),
+html.ig-motion-pending .landing-11 [data-blur-hero]:not([data-split-ready='true']),
+html.ig-motion-pending .landing-11 [data-pixzelle-fade='hero']:not([data-pixzelle-ready='true']),
+html.ig-motion-pending .landing-11 #l11-top [data-reveal]:not([data-reveal-ready='true']) {
+  opacity: 0;
+  visibility: hidden;
+}

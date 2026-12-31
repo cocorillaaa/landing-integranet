@@ -42,10 +42,18 @@ import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 
         <p
           data-pixzelle-fade="hero"
-          class="mt-5 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#CBD5E1] sm:text-[16.5px]"
+          class="mt-5 max-w-[54ch] text-[15.5px] leading-[1.6] text-[#CBD5E1] sm:text-[16.5px]"
         >
-          Resolvemos tu problemática tecnológica desde el diagnóstico hasta la operación: diseñamos, implementamos y brindamos seguimiento y consultoría permanente en <strong class="font-semibold text-[#F8FAFC]">TruckControl ERP</strong>, <strong class="font-semibold text-[#F8FAFC]">PVIntegra</strong>, desarrollos a la medida e <strong class="font-semibold text-[#F8FAFC]">inteligencia artificial</strong>, además de infraestructura TI certificada.
+          Diagnóstico, implementación y consultoría permanente en Baja California.
         </p>
+
+        <div class="mt-4 flex flex-wrap gap-2" aria-label="Soluciones principales">
+          {['TruckControl ERP', 'PVIntegra Cloud', 'Agentes de IA', 'Infraestructura Certificada'].map((chip) => (
+            <span class="rounded-md border border-[#90B2D2]/28 bg-[#151F2E]/90 px-2.5 py-1 text-[12px] font-semibold text-[#E2E8F0]">
+              {chip}
+            </span>
+          ))}
+        </div>
 
         <div data-reveal class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href="#l11-contacto" class="l11-btn-primary">

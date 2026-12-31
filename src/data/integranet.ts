@@ -82,11 +82,11 @@ export const COMPANY = {
     'Cuando sabes trabajar, ¡se nota!',
   ],
   aboutShort:
-    'Desde agosto de 2010 en Ensenada, Baja California, acompañamos a empresas e instituciones con ingeniería en infraestructura certificada, plataformas ERP/POS y soluciones con IA.',
+    'Ensenada, B.C. · Desde 2010 · Infraestructura certificada, ERP/POS e IA.',
   vision:
-    'Aspiramos a ser la empresa insignia en tecnología en la frontera norte, ofreciendo servicios de manera binacional y soluciones integrales de última generación en infraestructura y software.',
+    'Ser la firma referente en tecnología binacional de infraestructura y software en la frontera norte.',
   mission:
-    'Liderar la innovación tecnológica ofreciendo soluciones avanzadas en infraestructura física y en la nube, elevando la competitividad, seguridad y eficiencia operativa de nuestros clientes.',
+    'Innovación tecnológica en infraestructura y nube para impulsar seguridad y eficiencia operativa.',
 };
 
 export const CONTACT = {
@@ -108,27 +108,27 @@ export const CONTACT = {
 export const METHODOLOGY_STAGES = [
   {
     step: '01',
-    title: 'Resolvemos la problemática',
-    summary:
-      'Diagnóstico técnico y operativo para detectar cuellos de botella, riesgos de continuidad y oportunidades de automatización reales.',
+    title: 'Diagnóstico',
+    summary: 'Auditoría técnica y operativa.',
+    keywords: ['Auditoría técnica', 'Cuellos de botella', 'Plan de acción'],
   },
   {
     step: '02',
-    title: 'Diseñamos la solución',
-    summary:
-      'Arquitectura a la medida integrando infraestructura certificada, ERP/POS o agentes de IA alineados a tus objetivos de negocio.',
+    title: 'Diseño',
+    summary: 'Arquitectura a la medida.',
+    keywords: ['Arquitectura', 'ERP · POS · IA', 'A la medida'],
   },
   {
     step: '03',
-    title: 'Implementamos con rigor',
-    summary:
-      'Ejecución en sitio o nube con personal certificado (Fluke, REPSE, DC3), pruebas de desempeño y capacitación directa a tu equipo.',
+    title: 'Implementación',
+    summary: 'Ejecución certificada en sitio y nube.',
+    keywords: ['En sitio y nube', 'Fluke · REPSE · DC3', 'Capacitación'],
   },
   {
     step: '04',
-    title: 'Seguimiento y consultoría permanente',
-    summary:
-      'Acompañamiento continuo, monitoreo preventivo, soporte proactivo y asesoría estratégica para que la tecnología evolucione contigo.',
+    title: 'Seguimiento',
+    summary: 'Monitoreo y consultoría permanente.',
+    keywords: ['Monitoreo 24/7', 'Soporte proactivo', 'Consultoría'],
   },
 ];
 
@@ -138,15 +138,15 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '01',
     shortTitle: 'Conectividad y Fibra',
     title: 'Conectividad, Redes y Fibra Óptica',
-    tagline: 'Diagnosticamos, diseñamos e implementamos redes certificadas con seguimiento continuo.',
+    tagline: 'Redes certificadas con seguimiento continuo.',
     description:
       'Diseñamos, instalamos y certificamos redes de voz, datos y fibra óptica bajo estándares internacionales. Cada enlace se entrega validado con pruebas Fluke Networks y consultoría permanente para garantizar continuidad.',
     services: [
-      'Proyectos integrales de voz, datos y CCTV',
-      'Fusión, tendido y certificación de fibra óptica',
-      'Certificación y mantenimiento de cableado estructurado',
-      'Redes inalámbricas empresariales y soluciones WiFi (UniFi / Cisco)',
-      'Telefonía IP y comunicaciones unificadas',
+      'Voz, datos y CCTV',
+      'Fusión y fibra óptica',
+      'Cableado estructurado',
+      'WiFi UniFi / Cisco',
+      'Telefonía IP',
     ],
     partners: ['Panduit', 'Cisco', 'UniFi'],
     image: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
@@ -158,14 +158,14 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '02',
     shortTitle: 'Seguridad y Automatización',
     title: 'Seguridad Electrónica, Energía y Automatización',
-    tagline: 'Resolvemos riesgos perimetrales con diseño integral, implementación y soporte permanente.',
+    tagline: 'Seguridad integral y soporte permanente.',
     description:
       'Protegemos instalaciones críticas, plantas de manufactura y complejos corporativos combinando videovigilancia avanzada, controles de acceso, energía confiable y automatización industrial con acompañamiento continuo.',
     services: [
-      'CCTV empresarial y centros de monitoreo (Hik-Central)',
-      'Controles de acceso y arcos detectores de metales',
-      'Soluciones de energía y respaldo eléctrico',
-      'Automatización industrial y convergencia IT / OT',
+      'CCTV y Hik-Central',
+      'Control de acceso',
+      'Energía y respaldo',
+      'Automatización IT / OT',
     ],
     partners: ['Hikvision', 'Fortinet'],
     image: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
@@ -177,14 +177,14 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     index: '03',
     shortTitle: 'Servidores, Nube y Soporte',
     title: 'Servidores, Nube y Soporte TI Especializado',
-    tagline: 'Cómputo escalable on-premise y cloud con seguimiento y consultoría permanente.',
+    tagline: 'Cómputo on-premise y cloud.',
     description:
       'Consolidamos la operación tecnológica de tu empresa desde el centro de datos físico hasta la nube pública, sumando licenciamiento oficial, arrendamiento de equipo y consultoría TI preventiva y correctiva.',
     services: [
-      'Servidores On-Premise y arquitectura en la Nube (AWS)',
-      'Licenciamiento de software empresarial',
-      'Arrendamiento y venta de equipo de cómputo',
-      'Soporte técnico especializado y consultoría TI',
+      'Servidores On-Prem y AWS',
+      'Licenciamiento oficial',
+      'Venta y arrendamiento',
+      'Soporte y consultoría TI',
     ],
     partners: ['AWS', 'Dell Technologies', 'Lenovo', 'Fortinet'],
     image: withBase('/assets/photos/infra-rack-team.jpg'),
@@ -294,10 +294,10 @@ export const CUSTOM_SOFTWARE_IA = {
       summary:
         'Creamos herramientas y aplicaciones con inteligencia artificial enfocadas en resolver cuellos de botella concretos de lectura documental, atención interna y análisis de datos.',
       deliverables: [
-        'Asistentes internos entrenados con documentación, políticas y manuales de tu empresa',
-        'Extracción estructurada de correos, PDFs, órdenes de compra y formatos operativos',
-        'Tableros y consultas en lenguaje natural sobre información del negocio',
-        'Portales y aplicaciones web a la medida con capas de IA integradas',
+        'Asistentes internos con tus manuales',
+        'Extracción de correos y PDFs',
+        'Consultas en lenguaje natural',
+        'Portales web con IA',
       ],
       stack: ['Modelos LLM', 'APIs privadas', 'Portales Web', 'Control de acceso'],
       ctaOption: 'Integración con Agentes de IA',
@@ -310,10 +310,10 @@ export const CUSTOM_SOFTWARE_IA = {
       summary:
         'Conectamos IA directamente a los ERPs, CRMs, bases de datos y canales que tu equipo ya utiliza para eliminar doble captura y acelerar decisiones sin cambiar de plataforma.',
       deliverables: [
-        'Sincronización bidireccional con TruckControl ERP, PVIntegra, CONTPAQi y QuickBooks',
-        'Automatización de flujos en WhatsApp Business, correo corporativo y formularios web',
-        'Conexión segura a bases de datos SQL, microservicios y APIs de terceros',
-        'Validaciones automáticas y alertas ante excepciones o registros incompletos',
+        'Enlace TruckControl · PVIntegra · CONTPAQi',
+        'Flujos WhatsApp, correo y formularios',
+        'Conexión segura SQL y APIs',
+        'Validaciones y alertas automáticas',
       ],
       stack: ['ERPs & CRMs', 'SQL / DBA', 'Webhooks & APIs', 'WhatsApp Business'],
       ctaOption: 'Integración con Agentes de IA',
@@ -326,10 +326,10 @@ export const CUSTOM_SOFTWARE_IA = {
       summary:
         'Diseñamos, desplegamos, monitoreamos y optimizamos agentes de IA de principio a fin, con trazabilidad, reglas de negocio claras y consultoría permanente.',
       deliverables: [
-        'Agentes de atención, cotización y seguimiento comercial activos 24/7',
-        'Agentes operativos para recepción documental, despacho, validación y cierre',
-        'Gobierno, supervisión de calidad y actualización continua de instrucciones',
-        'Soporte técnico y evolución permanente conforme crecen tus procesos',
+        'Atención y cotización 24/7',
+        'Recepción, despacho y cierre',
+        'Supervisión y ajuste de reglas',
+        'Soporte y mejora continua',
       ],
       stack: ['Despliegue 24/7', 'Trazabilidad', 'Guardrails', 'Consultoría continua'],
       ctaOption: 'Integración con Agentes de IA',
@@ -342,10 +342,10 @@ export const CUSTOM_SOFTWARE_IA = {
       summary:
         'Desarrollamos sistemas robustos en nube o servidor propio cuando el software comercial no cubre tus reglas de negocio, integrándolos con toda tu infraestructura TI.',
       deliverables: [
-        'Plataformas web corporativas, portales de clientes, proveedores y operación',
-        'Aplicaciones móviles operativas integradas en tiempo real a tu núcleo central',
-        'Diseño, optimización y administración de bases de datos (DBA)',
-        'Mantenimiento evolutivo, seguridad y acompañamiento técnico permanente',
+        'Portales web y clientes',
+        'Apps móviles en tiempo real',
+        'Administración de bases SQL (DBA)',
+        'Mantenimiento y seguridad continua',
       ],
       stack: ['Web Apps', 'Apps móviles', 'Cloud AWS / On-Prem', 'DBA & APIs'],
       ctaOption: 'Desarrollo de Software a la Medida',
@@ -390,19 +390,19 @@ export const PV_INTEGRA = {
   pillars: [
     {
       title: 'Modernización del servicio',
-      text: 'Pedidos en línea, pagos digitales inmediatos y experiencia profesional que diferencia tu negocio.',
+      text: 'Pedidos en línea y pagos digitales.',
     },
     {
       title: 'Entregas con geolocalización',
-      text: 'El cliente comparte ubicación exacta, el sistema asigna al repartidor más cercano y envía seguimiento.',
+      text: 'Asignación GPS al repartidor cercano.',
     },
     {
       title: 'Control multi-sucursal en vivo',
-      text: 'Inventarios en línea, ventas por sucursal, cortes de caja digitales, mermas y KPIs desde cualquier lugar.',
+      text: 'Ventas, inventario, cortes y mermas.',
     },
     {
       title: 'Beneficio directo para PyMEs',
-      text: 'Bajo costo en nube sin infraestructura cara; más ingresos, menos logística manual y mayor recompra.',
+      text: 'Bajo costo cloud sin servidores propios.',
     },
   ],
   cloudNodes: [
@@ -659,14 +659,14 @@ export const INDUSTRIES = [
 ];
 
 export const CERTIFICATIONS = [
-  'Miembro de la red CI Baja — reconocidos como Centro de Innovación del Estado',
-  'Miembro de CANIETI Noroeste y parte de la mesa directiva',
-  'Miembro del programa TALENTO BC',
-  'HIKVISION VASP Partner & Certificación HIK-CENTRAL',
-  'UniFi Full Stack Professional (UFSP) y UEWA',
-  'Partner oficial: Cisco, Dell, Fortinet, Panduit, AWS y Lenovo',
-  'Registro REPSE ante la STPS',
-  'Certificaciones DC3: trabajos en alturas y plataformas de elevación',
+  'CI Baja · Centro de Innovación del Estado',
+  'CANIETI Noroeste · Mesa directiva',
+  'Programa TALENTO BC',
+  'Hikvision VASP Partner & Hik-Central',
+  'UniFi UFSP & UEWA',
+  'Partners: Cisco · Dell · Fortinet · Panduit · AWS · Lenovo',
+  'Registro REPSE · STPS',
+  'Certificaciones DC3 · Alturas y plataformas',
 ];
 
 export const PROCESS_STEPS = [
@@ -715,33 +715,33 @@ export const OFFICE_GALLERY: OfficePhoto[] = [
 export const INFRA_GALLERY = [
   {
     src: withBase('/assets/photos/infra-fibra-charola-hd.jpg'),
-    title: 'Fusión y Empalme de Fibra Óptica',
-    tag: 'Fibra Óptica',
+    title: 'Fusión y empalme',
+    tag: 'Fibra óptica',
   },
   {
     src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
-    title: 'Certificación Fluke Networks Versiv 2',
+    title: 'Fluke Versiv 2',
     tag: 'Certificación',
   },
   {
     src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
-    title: 'Peinado Cat6 con Velcro Panduit',
-    tag: 'Cableado Estructurado',
+    title: 'Peinado Panduit',
+    tag: 'Cableado Cat6',
   },
   {
-    src: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
-    title: 'Centro de Monitoreo CCTV Industrial',
-    tag: 'CCTV',
-  },
-  {
-    src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
-    title: 'Site Panduit y Grabación Hikvision',
-    tag: 'Seguridad y Red',
+    src: withBase('/assets/photos/infra-acceso-hikvision.jpg'),
+    title: 'Accesos Hikvision',
+    tag: 'Control de acceso',
   },
   {
     src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
-    title: 'Enlaces Satelitales e Inalámbricos',
+    title: 'Enlaces Starlink',
     tag: 'Conectividad',
+  },
+  {
+    src: withBase('/assets/photos/infra-cuadrilla-campo.jpg'),
+    title: 'Cuadrilla certificada',
+    tag: 'Trabajo en sitio',
   },
 ];
 

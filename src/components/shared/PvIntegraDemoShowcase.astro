@@ -37,9 +37,9 @@ const dailyBars = [
 
 const circ = 251.33;
 const paymentMethods = [
-  { label: 'Tarjeta', pct: 51.8, color: '#0F6197' },
+  { label: 'Tarjeta', pct: 51.8, color: '#467CA8' },
   { label: 'Efectivo', pct: 47.1, color: '#90B2D2' },
-  { label: 'Otros', pct: 1.2, color: '#D6B472' },
+  { label: 'Otros', pct: 1.2, color: '#4E6981' },
 ];
 let dashOffset = 0;
 const donutSegments = paymentMethods.map((m) => {
@@ -71,22 +71,22 @@ const apMonths = [
     <span class="l11-display text-[12px] font-semibold text-[#90B2D2]">
       Vista consolidada · 5 módulos en vivo
     </span>
-    <span class="text-[11px] font-medium text-[#64748B]">Datos ilustrativos anonimizados</span>
+    <span class="text-[11px] font-medium text-[#A8B9CC]">Datos ilustrativos anonimizados</span>
   </div>
 
   <!-- 5-Tile Asymmetric Dribbble Bento Grid -->
   <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
     <!-- TILE 1 (7 cols): Focal Corporate-Blue Hero Tile — Resumen financiero + 18-bar chart -->
     <div
-      class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#90B2D2]/28 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-6 lg:col-span-7"
-      style="background: linear-gradient(155deg, rgba(15, 97, 151, 0.34) 0%, #0E1726 62%, #0B111C 100%);"
+      class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#90B2D2]/38 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_28px_-14px_rgba(0,0,0,0.6)] sm:p-6 lg:col-span-7"
+      style="background: linear-gradient(155deg, rgba(43, 100, 144, 0.24) 0%, #1F2E43 58%, #192638 100%);"
     >
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="l11-display text-[12px] font-semibold text-[#CBD5E1]">
+          <span class="l11-display text-[12px] font-semibold text-[#E2E8F0]">
             Resumen financiero · Mes en curso
           </span>
-          <span class="rounded-lg border border-[#90B2D2]/28 bg-[#0D1626]/80 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]">
+          <span class="rounded-lg border border-[#90B2D2]/32 bg-[#111A28] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#F8FAFC]">
             Cobrado $4.27M
           </span>
         </div>
@@ -96,9 +96,9 @@ const apMonths = [
             $4,226,494
           </p>
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold tabular-nums">
-            <span class="rounded-md border border-[#90B2D2]/20 bg-[#0A111D]/80 px-2 py-1 text-[#E2E8F0]">21,080 tickets</span>
-            <span class="rounded-md border border-[#90B2D2]/20 bg-[#0A111D]/80 px-2 py-1 text-[#CBD5E1]">$200.50 prom.</span>
-            <span class="rounded-md border border-[#86CEB0]/30 bg-[#86CEB0]/10 px-2 py-1 text-[#86CEB0]">13.9% margen</span>
+            <span class="rounded-md border border-[#90B2D2]/32 bg-[#111A28] px-2 py-1 text-[#F8FAFC]">21,080 tickets</span>
+            <span class="rounded-md border border-[#90B2D2]/32 bg-[#111A28] px-2 py-1 text-[#F8FAFC]">$200.50 prom.</span>
+            <span class="rounded-md border border-[#90B2D2]/40 bg-[#2B6490]/35 px-2 py-1 text-[#F8FAFC]">13.9% margen</span>
           </div>
         </div>
       </div>
@@ -106,9 +106,9 @@ const apMonths = [
       <!-- 18-bar chart over faint horizontal hairline gridlines -->
       <div class="relative mt-6">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col justify-between pb-[1px]">
-          <span class="h-px w-full bg-white/[0.06]"></span>
-          <span class="h-px w-full bg-white/[0.05]"></span>
-          <span class="h-px w-full bg-white/[0.06]"></span>
+          <span class="h-px w-full bg-[#90B2D2]/14"></span>
+          <span class="h-px w-full bg-[#90B2D2]/14"></span>
+          <span class="h-px w-full bg-[#90B2D2]/14"></span>
         </div>
         <div
           class="relative flex h-[112px] items-end gap-1.5 sm:gap-2"
@@ -120,7 +120,7 @@ const apMonths = [
               <div
                 class:list={[
                   'w-full rounded-t-[3px] transition-colors',
-                  bar.peak ? 'bg-[#90B2D2]' : 'bg-[#0F6197]/85 hover:bg-[#1475B3]',
+                  bar.peak ? 'bg-[#90B2D2]' : 'bg-[#467CA8] hover:bg-[#5A90BC]',
                 ]}
                 style={`height: ${bar.h}%;`}
               ></div>
@@ -129,24 +129,24 @@ const apMonths = [
         </div>
       </div>
 
-      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 text-[11px]">
-        <span class="text-[#94A3B8]">Ventas por día · Picos en azul hielo</span>
-        <span class="text-[#D6B472]">Alertas automáticas: devoluciones ($2,018) y artículos sin costo</span>
+      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#90B2D2]/18 pt-3 text-[11px]">
+        <span class="text-[#CBD5E1]">Ventas diarias · Picos destacados</span>
+        <span class="text-[#90B2D2]">Alertas: devoluciones y sin costo</span>
       </div>
     </div>
 
     <!-- TILE 2 (5 cols): Métodos de pago (donut) + Sucursales -->
-    <div class="flex flex-col justify-between rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-6 lg:col-span-5">
+    <div class="flex flex-col justify-between rounded-2xl border border-[#90B2D2]/28 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_28px_-14px_rgba(0,0,0,0.55)] sm:p-6 lg:col-span-5">
       <div>
         <div class="flex items-center justify-between gap-2">
           <p class="l11-display text-[13px] font-bold text-[#F8FAFC]">Métodos de pago</p>
-          <span class="text-[11px] font-medium text-[#64748B]">Conciliado</span>
+          <span class="text-[11px] font-medium text-[#A8B9CC]">Conciliado</span>
         </div>
 
         <div class="mt-4 flex items-center gap-5">
           <div class="relative h-[96px] w-[96px] shrink-0">
             <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" aria-label="Tarjeta 51.8%, Efectivo 47.1%, Otros 1.2%">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#182338" stroke-width="14" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#111A28" stroke-width="14" />
               {donutSegments.map((seg) => (
                 <circle
                   cx="50"
@@ -168,7 +168,7 @@ const apMonths = [
           <ul class="flex-1 space-y-2 text-[12px]">
             {paymentMethods.map((m) => (
               <li class="flex items-center justify-between gap-2">
-                <span class="flex items-center gap-2 text-[#CBD5E1]">
+                <span class="flex items-center gap-2 text-[#E2E8F0]">
                   <span class="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={`background-color: ${m.color};`} aria-hidden="true"></span>
                   {m.label}
                 </span>
@@ -179,17 +179,20 @@ const apMonths = [
         </div>
       </div>
 
-      <div class="mt-5 border-t border-[#90B2D2]/12 pt-4">
+      <div class="mt-5 border-t border-[#90B2D2]/18 pt-4">
         <p class="text-[11.5px] font-semibold text-[#90B2D2]">Participación por sucursal</p>
         <div class="mt-3 space-y-2.5">
-          {branches.map((b) => (
+          {branches.map((b, i) => (
             <div>
               <div class="flex justify-between text-[11.5px]">
-                <span class="text-[#CBD5E1]">{b.name}</span>
+                <span class="text-[#E2E8F0]">{b.name}</span>
                 <span class="font-semibold tabular-nums text-[#F8FAFC]">{b.pct}%</span>
               </div>
-              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#182338]">
-                <div class="h-full rounded-full bg-[#0F6197]" style={`width: ${Math.max(b.pct, 5)}%;`}></div>
+              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#111A28]">
+                <div
+                  class:list={['h-full rounded-full', i === 0 ? 'bg-[#467CA8]' : 'bg-[#90B2D2]']}
+                  style={`width: ${Math.max(b.pct, 5)}%;`}
+                ></div>
               </div>
             </div>
           ))}
@@ -198,55 +201,55 @@ const apMonths = [
     </div>
 
     <!-- TILE 3 (4 cols): Punto de venta táctil -->
-    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
-      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/28 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-colors hover:border-[#90B2D2]/55 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/24 bg-[#111A28] p-3.5">
         <div class="space-y-2 text-[11.5px]">
-          <div class="flex items-center justify-between text-[#CBD5E1]">
+          <div class="flex items-center justify-between text-[#E2E8F0]">
             <span>Aceite 5W-30</span>
             <span class="font-medium tabular-nums text-[#F8FAFC]">$650</span>
           </div>
-          <div class="flex items-center justify-between text-[#CBD5E1]">
+          <div class="flex items-center justify-between text-[#E2E8F0]">
             <span>Filtro de aceite</span>
             <span class="font-medium tabular-nums text-[#F8FAFC]">$210</span>
           </div>
-          <div class="flex items-center justify-between text-[#CBD5E1]">
+          <div class="flex items-center justify-between text-[#E2E8F0]">
             <span>Juego de bujías</span>
             <span class="font-medium tabular-nums text-[#F8FAFC]">$390</span>
           </div>
         </div>
-        <div class="mt-3.5 flex items-center justify-between rounded-lg border border-[#0F6197]/60 bg-[#0F6197]/22 px-3 py-2 text-[10.5px] font-semibold tabular-nums">
-          <span class="text-[#CBD5E1]">Subtotal $1,078 · IVA $172</span>
-          <span class="text-[#86CEB0]">$1,250</span>
+        <div class="mt-3.5 flex items-center justify-between rounded-lg border border-[#467CA8]/65 bg-[#2B6490]/28 px-3 py-2 text-[10.5px] font-semibold tabular-nums">
+          <span class="text-[#E2E8F0]">Subtotal $1,078 · IVA $172</span>
+          <span class="font-bold text-white">$1,250</span>
         </div>
       </div>
 
       <div class="mt-4">
         <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Punto de venta</h4>
-        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
-          Catálogo táctil, inventario en vivo y autofactura.
+        <p class="mt-1 text-[12px] leading-snug text-[#CBD5E1]">
+          Catálogo táctil · Inventario · Autofactura
         </p>
       </div>
     </div>
 
     <!-- TILE 4 (4 cols): Cuentas por cobrar -->
-    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
-      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/28 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-colors hover:border-[#90B2D2]/55 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/24 bg-[#111A28] p-3.5">
         <div class="flex items-center justify-between gap-2">
           <span class="l11-display text-[12.5px] font-bold tabular-nums text-[#F8FAFC]">$275k por cobrar</span>
-          <span class="rounded-md border border-[#86CEB0]/30 bg-[#86CEB0]/10 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[#86CEB0]">
+          <span class="rounded-md border border-[#90B2D2]/40 bg-[#2B6490]/35 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[#F8FAFC]">
             84.6%
           </span>
         </div>
         <div class="mt-3 space-y-2 text-[11px]">
-          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/12 bg-[#0E1522] px-2.5 py-2">
-            <span class="truncate text-[#E2E8F0]">#031 Cliente A · 43 d</span>
-            <span class="shrink-0 rounded-md border border-[#D98B82]/35 bg-[#D98B82]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#D98B82]">
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-2">
+            <span class="truncate text-[#F8FAFC]">#031 Cliente A · 43 d</span>
+            <span class="shrink-0 rounded-md border border-[#90B2D2]/55 bg-[#263850] px-1.5 py-0.5 text-[10px] font-semibold text-[#F8FAFC]">
               Crítico
             </span>
           </div>
-          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/12 bg-[#0E1522] px-2.5 py-2">
-            <span class="truncate text-[#E2E8F0]">#043 Cliente B · 30 d</span>
-            <span class="shrink-0 rounded-md border border-[#D6B472]/35 bg-[#D6B472]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#D6B472]">
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-2">
+            <span class="truncate text-[#F8FAFC]">#043 Cliente B · 30 d</span>
+            <span class="shrink-0 rounded-md border border-[#4E6981]/70 bg-[#151F2E] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">
               Vencido
             </span>
           </div>
@@ -255,35 +258,35 @@ const apMonths = [
 
       <div class="mt-4">
         <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Cuentas por cobrar</h4>
-        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
-          Antigüedad de saldos, agentes y exportación Excel.
+        <p class="mt-1 text-[12px] leading-snug text-[#CBD5E1]">
+          Saldos · Agentes · Exportación Excel
         </p>
       </div>
     </div>
 
     <!-- TILE 5 (4 cols): Cuentas por pagar y tendencia -->
-    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
-      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/28 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-colors hover:border-[#90B2D2]/55 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/24 bg-[#111A28] p-3.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold text-[#86CEB0]">▼ Deuda -$8.2M</span>
-          <span class="text-[10.5px] tabular-nums text-[#8A9BB0]">6 meses</span>
+          <span class="text-[11px] font-semibold text-[#90B2D2]">▼ Deuda -$8.2M</span>
+          <span class="text-[10.5px] tabular-nums text-[#A8B9CC]">6 meses</span>
         </div>
 
         <div class="mt-2 grid grid-cols-12 items-end gap-2">
           <svg viewBox="0 0 180 68" class="col-span-7 h-[68px] w-full" aria-label="Tendencia descendente de saldo por pagar">
-            <line x1="4" y1="16" x2="176" y2="16" stroke="#FFFFFF" stroke-opacity="0.06" />
-            <line x1="4" y1="38" x2="176" y2="38" stroke="#FFFFFF" stroke-opacity="0.05" />
-            <line x1="4" y1="60" x2="176" y2="60" stroke="#FFFFFF" stroke-opacity="0.06" />
-            <polygon points="6,18 40,12 74,24 108,35 142,48 172,53 172,62 6,62" fill="#0F6197" fill-opacity="0.22" />
+            <line x1="4" y1="16" x2="176" y2="16" stroke="#90B2D2" stroke-opacity="0.14" />
+            <line x1="4" y1="38" x2="176" y2="38" stroke="#90B2D2" stroke-opacity="0.14" />
+            <line x1="4" y1="60" x2="176" y2="60" stroke="#90B2D2" stroke-opacity="0.14" />
+            <polygon points="6,18 40,12 74,24 108,35 142,48 172,53 172,62 6,62" fill="#467CA8" fill-opacity="0.24" />
             <polyline points="6,18 40,12 74,24 108,35 142,48 172,53" fill="none" stroke="#90B2D2" stroke-width="2" stroke-linejoin="round" />
-            <circle cx="172" cy="53" r="3" fill="#86CEB0" />
+            <circle cx="172" cy="53" r="3" fill="#90B2D2" />
             <text x="134" y="45" fill="#F8FAFC" font-size="9" font-weight="700">$3.8M</text>
           </svg>
 
-          <div class="col-span-5 flex h-[54px] items-end justify-between gap-1 border-b border-white/[0.06]">
+          <div class="col-span-5 flex h-[54px] items-end justify-between gap-1 border-b border-[#90B2D2]/14">
             {apMonths.map((item) => (
               <div class="flex h-full flex-1 items-end justify-center gap-[1.5px]">
-                <div class="w-1 rounded-t-[2px] bg-[#0F6197]" style={`height: ${item.billed}%;`}></div>
+                <div class="w-1 rounded-t-[2px] bg-[#467CA8]" style={`height: ${item.billed}%;`}></div>
                 <div class="w-1 rounded-t-[2px] bg-[#90B2D2]" style={`height: ${item.paid}%;`}></div>
               </div>
             ))}
@@ -293,8 +296,8 @@ const apMonths = [
 
       <div class="mt-4">
         <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Cuentas por pagar</h4>
-        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
-          Control de proveedores, vencimientos y flujo mensual.
+        <p class="mt-1 text-[12px] leading-snug text-[#CBD5E1]">
+          Proveedores · Vencimientos · Flujo
         </p>
       </div>
     </div>

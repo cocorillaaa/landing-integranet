@@ -68,11 +68,11 @@ const palette = {
           &gt;&gt;&gt;&gt; Acompañamiento integral · De principio a fin
         </p>
         <h3 data-blur-reveal class:list={['l11-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
-          No solo entregamos tecnología: resolvemos, diseñamos, implementamos y te acompañamos de forma permanente.
+          Diagnóstico, diseño, implementación y seguimiento.
         </h3>
       </div>
       <p data-pixzelle-fade class:list={['text-sm leading-relaxed lg:col-span-5 lg:text-right lg:ml-auto lg:max-w-[44ch]', palette.lead]}>
-        Cada proyecto de infraestructura, software ERP/POS o agentes de IA sigue un ciclo claro con seguimiento y consultoría continua.
+        4 fases claras en infraestructura, software e IA.
       </p>
     </div>
 
@@ -83,10 +83,10 @@ const palette = {
       {METHODOLOGY_STAGES.map((stage, idx) => {
         const pct = Math.round(((idx + 1) / METHODOLOGY_STAGES.length) * 100);
         return (
-          <article class="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/16 bg-[#111927] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-colors hover:border-[#90B2D2]/34 hover:bg-[#162133]">
+          <article class="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/24 bg-[#1A2536] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/46 hover:bg-[#223147]">
             <!-- Progressive top phase bar (25% / 50% / 75% / 100%) -->
             <div class:list={['absolute inset-x-0 top-0 h-[3px]', palette.track]} aria-hidden="true">
-              <div class="h-full bg-[#0F6197]" style={`width: ${pct}%;`}></div>
+              <div class="h-full bg-[#467CA8]" style={`width: ${pct}%;`}></div>
             </div>
 
             <!-- Subtle background watermark number -->
@@ -108,11 +108,15 @@ const palette = {
             <h4 class:list={['l11-display relative z-10 mt-4 text-[17px] font-bold leading-snug', palette.title]}>
               {stage.title}
             </h4>
-            <p class:list={['relative z-10 mt-2.5 flex-1 text-[13.5px] leading-relaxed', palette.body]}>
-              {stage.summary}
-            </p>
-            <div class="relative z-10 mt-5 flex items-center gap-2 border-t border-[#90B2D2]/12 pt-3">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#0F6197]" aria-hidden="true"></span>
+            <div class="relative z-10 mt-3.5 flex flex-1 flex-wrap content-start gap-1.5">
+              {stage.keywords.map((kw) => (
+                <span class="rounded-md border border-[#90B2D2]/24 bg-[#111A28] px-2 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
+                  {kw}
+                </span>
+              ))}
+            </div>
+            <div class="relative z-10 mt-5 flex items-center gap-2 border-t border-[#90B2D2]/18 pt-3">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#467CA8]" aria-hidden="true"></span>
               <span class:list={['l11-mono text-[10px] uppercase tracking-[0.1em] opacity-80', palette.num]}>
                 {idx === METHODOLOGY_STAGES.length - 1 ? 'Ciclo permanente' : `Paso ${stage.step} → ${String(idx + 2).padStart(2, '0')}`}
               </span>

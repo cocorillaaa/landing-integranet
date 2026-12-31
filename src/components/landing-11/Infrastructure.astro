@@ -1,5 +1,5 @@
 ---
-import { INFRASTRUCTURE_AREAS, PARTNERS } from '../../data/integranet';
+import { INFRASTRUCTURE_AREAS, INFRA_GALLERY, PARTNERS } from '../../data/integranet';
 
 const partnerSizeClass: Record<string, string> = {
   Hikvision: 'l11-partner-img-hikvision',
@@ -34,7 +34,7 @@ const partnerSizeClass: Record<string, string> = {
       </div>
       <div class="lg:col-span-4 lg:text-right">
         <p data-pixzelle-fade class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[40ch]">
-          Diagnosticamos, diseñamos e implementamos con certificación Fluke Networks y seguimiento técnico permanente respaldado por fabricantes líderes.
+          Certificación Fluke Networks · Respaldo de fabricantes líderes.
         </p>
       </div>
     </div>
@@ -65,11 +65,8 @@ const partnerSizeClass: Record<string, string> = {
             <h3 class="l11-display text-[20px] font-bold leading-snug tracking-[-0.015em] text-[#F8FAFC]">
               {area.title}
             </h3>
-            <p class="mt-2.5 text-[14px] leading-[1.6] text-[#CBD5E1]">
-              {area.tagline}
-            </p>
 
-            <ul class="mt-5 flex-1 space-y-2 border-t border-[#90B2D2]/12 pt-4 text-[13.5px] leading-snug text-[#CBD5E1]">
+            <ul class="mt-4 flex-1 space-y-2 border-t border-[#90B2D2]/18 pt-4 text-[13.5px] leading-snug text-[#CBD5E1]">
               {area.services.map((service) => (
                 <li class="flex items-start gap-2.5">
                   <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#4E6981]" aria-hidden="true"></span>
@@ -90,6 +87,45 @@ const partnerSizeClass: Record<string, string> = {
       ))}
     </div>
 
+    <!-- Evidencia en campo: 6 real photos strip -->
+    <div class="mt-9 border-t border-[#90B2D2]/20 pt-7" data-reveal>
+      <div class="mb-4 flex items-end justify-between gap-2">
+        <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#90B2D2]">
+          Evidencia en campo
+        </p>
+        <span class="l11-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B9CC]">
+          {INFRA_GALLERY.length} proyectos en sitio
+        </span>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {INFRA_GALLERY.map((photo) => (
+          <figure class="group relative overflow-hidden rounded-xl border border-[#90B2D2]/22 bg-[#151F2E]">
+            <div class="relative aspect-[4/3] w-full overflow-hidden">
+              <img
+                src={photo.src}
+                alt={`${photo.title} — ${photo.tag}`}
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D111A]/92 via-[#0D111A]/55 to-transparent"
+              ></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-2.5">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                  {photo.tag}
+                </p>
+                <p class="text-[12px] font-semibold leading-tight text-white">
+                  {photo.title}
+                </p>
+              </figcaption>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </div>
+
     <!-- 8 Official Partners inside uniform dark #0D111A tiles -->
     <div class="mt-10 border-t border-[#90B2D2]/18 pt-8" data-reveal>
       <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -98,7 +134,7 @@ const partnerSizeClass: Record<string, string> = {
             Alianzas y fabricantes oficiales
           </p>
           <p class="mt-1 text-[14px] text-[#CBD5E1]">
-            Respaldo directo de 8 marcas globales en infraestructura, ciberseguridad, nube y cómputo.
+            8 marcas globales certificadas.
           </p>
         </div>
         <span class="l11-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">

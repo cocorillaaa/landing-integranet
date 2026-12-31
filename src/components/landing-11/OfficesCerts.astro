@@ -40,7 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         const objectPos = idx === 1 ? 'object-top' : 'object-center';
 
         return (
-          <figure class="group flex flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/16 bg-[#101724] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/44 md:col-span-6">
+          <figure class="group flex flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/26 bg-[#1A2536] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/50 md:col-span-6">
             <button
               type="button"
               data-office-open={idx}
@@ -70,15 +70,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 Ampliar ↗
               </span>
             </button>
-            <figcaption class="flex items-center justify-between gap-4 border-t border-[#90B2D2]/12 px-5 py-4">
+            <figcaption class="flex items-center justify-between gap-4 border-t border-[#90B2D2]/18 px-5 py-4">
               <div class="min-w-0">
                 <p class="l11-display text-[14.5px] font-bold text-[#F8FAFC]">{photo.title}</p>
-                <p class="mt-0.5 text-[12.5px] leading-snug text-[#94A3B8]">{photo.caption}</p>
+                <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">{photo.caption}</p>
               </div>
               <button
                 type="button"
                 data-office-open={idx}
-                class="shrink-0 cursor-pointer rounded-lg border border-[#90B2D2]/24 bg-[#0B1019] px-3 py-1.5 text-[11.5px] font-semibold text-[#90B2D2] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] hover:text-white"
+                class="shrink-0 cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#111A28] px-3 py-1.5 text-[11.5px] font-semibold text-[#90B2D2] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] hover:text-white"
               >
                 Ampliar ↗
               </button>
@@ -111,7 +111,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               type="button"
               data-office-zoom-toggle
               aria-pressed="false"
-              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#131C2B] px-3 py-1.5 text-[11.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197]"
+              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#151F2E] px-3 py-1.5 text-[11.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490]"
             >
               Zoom 1.75x
             </button>
@@ -125,7 +125,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               type="button"
               data-office-close
               aria-label="Cerrar imagen ampliada"
-              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#131C2B] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197]"
+              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#151F2E] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490]"
             >
               Cerrar ✕
             </button>
@@ -150,7 +150,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             type="button"
             data-office-prev
             aria-label="Foto anterior"
-            class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:left-4"
+            class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:left-4"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
@@ -160,7 +160,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             type="button"
             data-office-next
             aria-label="Siguiente foto"
-            class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:right-4"
+            class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:right-4"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M9 18l6-6-6-6" />

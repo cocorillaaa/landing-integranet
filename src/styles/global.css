@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --ig-void: #0D111A;
-  --ig-navy-deep: #10131E;
-  --ig-midnight: #181D31;
+  --ig-void: #1C293C;
+  --ig-navy-deep: #131C2B;
+  --ig-midnight: #25354C;
   --ig-blue-corp: #003463;
-  --ig-blue-deep: #213C71;
+  --ig-blue-deep: #2B6490;
   --ig-steel: #4E6981;
-  --ig-sky: #90B2D2;
+  --ig-sky: #9BC0E2;
   --ig-teal: #059EAF;
   --ig-cyan: #4DC4CE;
   --ig-ice: #F4F8FC;
@@ -93,8 +93,8 @@ body {
 .ig-marquee-viewport .ig-marquee-item:hover {
   opacity: 1;
   transform: translateY(-4px) scale(1.16);
-  background-color: rgba(19, 28, 43, 0.9);
-  border-color: rgba(144, 178, 210, 0.42);
+  background-color: rgba(37, 53, 76, 0.92);
+  border-color: rgba(155, 192, 226, 0.48);
   z-index: 20;
 }
 

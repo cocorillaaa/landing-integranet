@@ -4,19 +4,20 @@ import { PROMO_VIDEO } from '../../data/integranet';
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
   compact?: boolean;
+  mode?: 'auto' | 'video' | 'wall';
 }
 
-const { theme = 'dark', compact = false } = Astro.props;
+const { theme = 'dark', compact = false, mode = 'auto' } = Astro.props;
 
 const panelClass =
   theme === 'light'
-    ? 'border-[#CBD5E1] bg-[#0D111A]'
+    ? 'border-[#D1DCE8] bg-[#1C293C]'
     : theme === 'slate'
       ? 'border-[#4E6981]/60 bg-[#141D2B]'
-      : 'border-[#90B2D2]/26 bg-[#151F2E] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]';
+      : 'border-[#9BC0E2]/28 bg-[#25354C] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]';
 
-const captionClass = theme === 'light' ? 'text-[#475569]' : 'text-[#CBD5E1]';
-const hasVideo = Boolean(PROMO_VIDEO.src);
+const captionClass = theme === 'light' ? 'text-[#475569]' : 'text-[#D1DCE8]';
+const hasVideo = mode === 'video' ? Boolean(PROMO_VIDEO.src) : mode === 'wall' ? false : Boolean(PROMO_VIDEO.src);
 const slides = PROMO_VIDEO.slides;
 
 // Split into 2 balanced columns (3 real field photos each) for vertical opposite scrolling
@@ -37,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 >
   {hasVideo ? (
     <>
-      <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[#90B2D2]/15 bg-[#090D14]">
+      <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[#9BC0E2]/15 bg-[#131C2B]">
         <video
           controls
           playsinline
@@ -49,12 +50,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
           Tu navegador no soporta la reproducción de video HTML5.
         </video>
       </div>
-      <div class="mt-3 flex items-start justify-between gap-4 border-t border-[#90B2D2]/15 px-1 pt-2.5">
+      <div class="mt-3 flex items-start justify-between gap-4 border-t border-[#9BC0E2]/15 px-1 pt-2.5">
         <div>
-          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#90B2D2]">
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9BC0E2]">
             {PROMO_VIDEO.eyebrow}
           </p>
-          <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">
+          <p class="mt-0.5 text-[12.5px] leading-snug text-[#D1DCE8]">
             {PROMO_VIDEO.title}
           </p>
         </div>
@@ -65,15 +66,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </>
   ) : (
     <>
-      <div class="hero-wall-frame relative grid h-[300px] grid-cols-2 gap-2.5 overflow-hidden rounded-xl bg-[#090D14] p-2 sm:h-[380px] lg:h-[416px]">
+      <div class="hero-wall-frame relative grid h-[300px] grid-cols-2 gap-2.5 overflow-hidden rounded-xl bg-[#131C2B] p-2 sm:h-[380px] lg:h-[416px]">
         <!-- Subtle top/bottom fade scrims (zero mask-image GPU pass) -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#090D14] via-[#090D14]/65 to-transparent"
+          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#131C2B] via-[#131C2B]/65 to-transparent"
         ></div>
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-[#090D14] via-[#090D14]/65 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-[#131C2B] via-[#131C2B]/65 to-transparent"
         ></div>
 
         <!-- Column 1: Scrolls UP -->
@@ -84,7 +85,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 type="button"
                 data-wall-open={slide.origIndex}
                 aria-label={`Ampliar fotografía: ${slide.title}`}
-                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#9BC0E2]/18 bg-[#1C293C] text-left"
               >
                 <img
                   src={slide.src}
@@ -95,15 +96,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
                 />
-                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
-                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#131C2B]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#9BC0E2]/40 bg-[#1C293C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     Ampliar
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                     </svg>
                   </span>
-                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                  <span class="translate-y-2 rounded-md border border-[#9BC0E2]/20 bg-[#131C2B]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]">
                       {slide.eyebrow}
                     </span>
                     <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
@@ -120,7 +121,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 type="button"
                 tabindex="-1"
                 data-wall-open={slide.origIndex}
-                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#9BC0E2]/18 bg-[#1C293C] text-left"
               >
                 <img
                   src={slide.src}
@@ -131,15 +132,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
                 />
-                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
-                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#131C2B]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#9BC0E2]/40 bg-[#1C293C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     Ampliar
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                     </svg>
                   </span>
-                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                  <span class="translate-y-2 rounded-md border border-[#9BC0E2]/20 bg-[#131C2B]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]">
                       {slide.eyebrow}
                     </span>
                     <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
@@ -160,7 +161,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 type="button"
                 data-wall-open={slide.origIndex}
                 aria-label={`Ampliar fotografía: ${slide.title}`}
-                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#9BC0E2]/18 bg-[#1C293C] text-left"
               >
                 <img
                   src={slide.src}
@@ -171,15 +172,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
                 />
-                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
-                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#131C2B]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#9BC0E2]/40 bg-[#1C293C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     Ampliar
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                     </svg>
                   </span>
-                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                  <span class="translate-y-2 rounded-md border border-[#9BC0E2]/20 bg-[#131C2B]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]">
                       {slide.eyebrow}
                     </span>
                     <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
@@ -196,7 +197,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 type="button"
                 tabindex="-1"
                 data-wall-open={slide.origIndex}
-                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#9BC0E2]/18 bg-[#1C293C] text-left"
               >
                 <img
                   src={slide.src}
@@ -207,15 +208,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   decoding="async"
                   class="hero-wall-img h-full w-full object-cover object-center"
                 />
-                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
-                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#131C2B]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#9BC0E2]/40 bg-[#1C293C]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     Ampliar
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                     </svg>
                   </span>
-                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                  <span class="translate-y-2 rounded-md border border-[#9BC0E2]/20 bg-[#131C2B]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]">
                       {slide.eyebrow}
                     </span>
                     <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
@@ -230,19 +231,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
 
       <!-- Compact footer caption -->
-      <div class="mt-2.5 flex items-center justify-between gap-3 border-t border-[#90B2D2]/15 px-1 pt-2.5">
+      <div class="mt-2.5 flex items-center justify-between gap-3 border-t border-[#9BC0E2]/15 px-1 pt-2.5">
         <div>
-          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#90B2D2]">
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#9BC0E2]">
             Evidencias en sitio
           </p>
-          <p class="mt-0.5 text-[12px] text-[#CBD5E1]">
-            {slides.length} instalaciones · Clic para ampliar
+          <p class="mt-0.5 text-[12px] text-[#D1DCE8]">
+            Clic en cada imagen para ampliar
           </p>
         </div>
         <button
           type="button"
           data-wall-open="0"
-          class="shrink-0 cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#1F2E43] px-3 py-1.5 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] hover:text-white"
+          class="shrink-0 cursor-pointer rounded-lg border border-[#9BC0E2]/28 bg-[#2E415C] px-3 py-1.5 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] hover:text-white"
         >
           Ver galería
         </button>
@@ -255,13 +256,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
         aria-modal="true"
         aria-label="Galería de fotografías en pantalla completa"
         data-slides={JSON.stringify(slides)}
-        class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#070B12]/94 p-4 sm:p-8"
+        class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#0F1724]/94 p-4 sm:p-8"
       >
-        <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/22 bg-[#0D111A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#9BC0E2]/22 bg-[#1C293C] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <!-- Modal Header -->
-          <div class="flex items-center justify-between gap-4 border-b border-[#90B2D2]/15 px-4 py-3 sm:px-5">
+          <div class="flex items-center justify-between gap-4 border-b border-[#9BC0E2]/15 px-4 py-3 sm:px-5">
             <div class="min-w-0">
-              <p data-wall-modal-eyebrow class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#90B2D2]">
+              <p data-wall-modal-eyebrow class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#9BC0E2]">
                 {slides[0].eyebrow}
               </p>
               <p data-wall-modal-title class="mt-0.5 truncate text-[13.5px] font-semibold text-[#F8FAFC]">
@@ -271,7 +272,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div class="flex shrink-0 items-center gap-2.5">
               <span
                 data-wall-modal-counter
-                class="l11-display rounded-lg border border-[#90B2D2]/25 bg-[#131C2B] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]"
+                class="l11-display rounded-lg border border-[#9BC0E2]/25 bg-[#131C2B] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]"
               >
                 01 / {pad(slides.length)}
               </span>
@@ -279,7 +280,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 type="button"
                 data-wall-close
                 aria-label="Cerrar galería"
-                class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#151F2E] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490]"
+                class="cursor-pointer rounded-lg border border-[#9BC0E2]/28 bg-[#25354C] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490]"
               >
                 Cerrar ✕
               </button>
@@ -287,7 +288,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
 
           <!-- Modal Image Stage -->
-          <div class="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-[#070B12] p-2 sm:p-4">
+          <div class="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-[#0F1724] p-2 sm:p-4">
             <img
               data-wall-modal-img
               src={slides[0].src}
@@ -302,7 +303,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               type="button"
               data-wall-prev
               aria-label="Fotografía anterior"
-              class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:left-4"
+              class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#9BC0E2]/35 bg-[#1C293C]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:left-4"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
@@ -312,7 +313,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               type="button"
               data-wall-next
               aria-label="Siguiente fotografía"
-              class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:right-4"
+              class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#9BC0E2]/35 bg-[#1C293C]/90 text-[#F8FAFC] transition-colors hover:border-[#2B6490] hover:bg-[#2B6490] sm:right-4"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M9 18l6-6-6-6" />
@@ -321,7 +322,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
 
           <!-- Modal Thumbnails Strip -->
-          <div class="grid grid-cols-6 gap-1.5 border-t border-[#90B2D2]/15 bg-[#090D14] p-2.5 sm:gap-2 sm:p-3">
+          <div class="grid grid-cols-6 gap-1.5 border-t border-[#9BC0E2]/15 bg-[#131C2B] p-2.5 sm:gap-2 sm:p-3">
             {slides.map((slide, idx) => (
               <button
                 type="button"
@@ -331,7 +332,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   'relative aspect-[16/10] cursor-pointer overflow-hidden rounded-md border transition-[border-color,opacity]',
                   idx === 0
                     ? 'border-[#2B6490] opacity-100'
-                    : 'border-[#90B2D2]/22 opacity-55 hover:opacity-90',
+                    : 'border-[#9BC0E2]/22 opacity-55 hover:opacity-90',
                 ]}
               >
                 <img src={slide.src} alt="" width={slide.width} height={slide.height} loading="lazy" decoding="async" class="h-full w-full object-cover" />
@@ -409,7 +410,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .hero-wall-card:hover {
-    border-color: rgba(144, 178, 210, 0.72);
+    border-color: rgba(155, 192, 226, 0.72);
     z-index: 2;
   }
 
@@ -418,7 +419,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .hero-wall-card:hover .hero-wall-overlay {
-    background-color: rgba(9, 13, 20, 0.25);
+    background-color: rgba(19, 28, 43, 0.25);
   }
 
   .hero-wall-overlay {
@@ -475,7 +476,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         const active = i === current;
         t.classList.toggle('border-[#2B6490]', active);
         t.classList.toggle('opacity-100', active);
-        t.classList.toggle('border-[#90B2D2]/22', !active);
+        t.classList.toggle('border-[#9BC0E2]/22', !active);
         t.classList.toggle('opacity-55', !active);
       });
     };

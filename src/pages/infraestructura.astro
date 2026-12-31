@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DivisionHero from '../components/landing-11/DivisionHero.astro';
+import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
+import Infrastructure from '../components/landing-11/Infrastructure.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
+import OfficesCerts from '../components/landing-11/OfficesCerts.astro';
+import OtherDivisions from '../components/landing-11/OtherDivisions.astro';
+---
+
+<SiteLayout
+  title="Infraestructura TI Certificada — Integranet"
+  description="Cableado estructurado Panduit, fibra óptica certificada Fluke Networks, CCTV Hikvision, control de acceso, energía, servidores on-premise y AWS en Baja California."
+  active="infraestructura"
+  defaultService="Conectividad, Fibra Óptica y Certificación Fluke"
+  contactEyebrow="Cotizar Infraestructura"
+>
+  <DivisionHero
+    breadcrumb="Infraestructura"
+    eyebrow="01 · Infraestructura TI Certificada"
+    titleLead="Redes, seguridad electrónica y nube"
+    titleAccent="certificadas"
+    titleTail="de extremo a extremo."
+    summary="Nos encargamos de todo para que tu operación no se detenga: diseño, instalación, pruebas Fluke Networks, soporte permanente y cumplimiento REPSE / DC-3."
+    chips={['Fluke Networks', 'Panduit', 'Hikvision VASP', 'Cisco · Fortinet · AWS', 'REPSE · DC-3']}
+    primaryCtaLabel="Solicitar levantamiento"
+    secondaryCtaLabel="Ver áreas y evidencias"
+    secondaryCtaHref="#contenido"
+  >
+    <PromoVideoSlot slot="media" theme="dark" compact mode="video" />
+  </DivisionHero>
+
+  <div id="contenido" class="scroll-mt-20">
+    <Infrastructure eyebrowLabel="01 · Tres divisiones físicas y nube" />
+  </div>
+
+  <MethodologyStrip theme="dark" className="l11-triangles-band l11-triangles-soft" />
+  <OfficesCerts />
+  <OtherDivisions current="infraestructura" />
+</SiteLayout>

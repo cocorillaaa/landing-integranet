@@ -5,30 +5,31 @@
  */
 
 .landing-11 {
-  --l11-canvas: #0d111a;
-  --l11-canvas-deep: #090d14;
-  --l11-surface: #151f2e;
-  --l11-surface-elevated: #1f2e43;
-  --l11-surface-alt: #263850;
+  --l11-canvas: #1c293c;
+  --l11-canvas-deep: #131c2b;
+  --l11-inset: #172334;
+  --l11-surface: #25354c;
+  --l11-surface-elevated: #2e415c;
+  --l11-surface-alt: #374d6b;
   --l11-steel: #4e6981;
-  --l11-steel-deep: #374f64;
+  --l11-steel-deep: #3e566c;
   /* Corporate blues sampled directly from the 2026 Perfil Corporativo PDF:
-     the highlight bars, tinted panels and imagery ink are deep navy blue, not pastel. */
+     strict 3-color system (slate-navy surfaces, corporate/steel blue, crisp neutral ink). */
   --l11-blue: #2b6490;
   --l11-blue-hover: #3674a3;
-  --l11-blue-chart: #467ca8;
-  --l11-blue-deep: #15486d;
-  --l11-blue-deepest: #0d3353;
+  --l11-blue-chart: #4a83b0;
+  --l11-blue-deep: #1b5079;
+  --l11-blue-deepest: #133b5c;
   /* PDF light blue — restricted to small text accents and hairlines. */
-  --l11-ice: #90b2d2;
-  --l11-ice-hover: #a8c6e0;
+  --l11-ice: #9bc0e2;
+  --l11-ice-hover: #b4d2ec;
   --l11-corp: #003463;
   --l11-ink: #e2e8f0;
   --l11-ink-strong: #f8fafc;
-  --l11-ink-soft: #cbd5e1;
-  --l11-muted: #a8b9cc;
-  --l11-rule: rgba(144, 178, 210, 0.24);
-  --l11-rule-strong: rgba(144, 178, 210, 0.44);
+  --l11-ink-soft: #d1dce8;
+  --l11-muted: #b4c5d8;
+  --l11-rule: rgba(155, 192, 226, 0.28);
+  --l11-rule-strong: rgba(155, 192, 226, 0.5);
 
   --l11-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --l11-font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
@@ -89,9 +90,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(13, 17, 26, 0.52) 0%,
-    rgba(13, 17, 26, 0.28) 48%,
-    rgba(13, 17, 26, 0.56) 100%
+    rgba(28, 41, 60, 0.52) 0%,
+    rgba(28, 41, 60, 0.28) 48%,
+    rgba(28, 41, 60, 0.56) 100%
   );
   pointer-events: none;
   z-index: 0;
@@ -104,35 +105,35 @@
 
 /* Marquee variant: crisp visible tiles framed by gentle horizontal vignette */
 .landing-11 .l11-triangles-subtle::before {
-  opacity: 0.4;
+  opacity: 0.42;
   background-position: center top;
 }
 
 .landing-11 .l11-triangles-subtle::after {
   background: linear-gradient(
     90deg,
-    rgba(13, 17, 26, 0.42) 0%,
-    rgba(13, 17, 26, 0.18) 50%,
-    rgba(13, 17, 26, 0.42) 100%
+    rgba(28, 41, 60, 0.44) 0%,
+    rgba(28, 41, 60, 0.16) 50%,
+    rgba(28, 41, 60, 0.44) 100%
   );
 }
 
 /* Methodology divider variant: restrained architectural relief behind editorial text */
 .landing-11 .l11-triangles-soft::before {
-  opacity: 0.32;
+  opacity: 0.34;
   background-position: left top;
 }
 
 .landing-11 .l11-triangles-soft::after {
   background: linear-gradient(
     180deg,
-    rgba(13, 17, 26, 0.62) 0%,
-    rgba(13, 17, 26, 0.4) 50%,
-    rgba(13, 17, 26, 0.62) 100%
+    rgba(28, 41, 60, 0.6) 0%,
+    rgba(28, 41, 60, 0.36) 50%,
+    rgba(28, 41, 60, 0.6) 100%
   );
 }
 
-/* Hero real blue wireframe cover artwork from the PDF with disciplined dark scrim */
+/* Hero real blue wireframe cover artwork from the PDF with disciplined lighter slate scrim */
 .landing-11 .l11-hero {
   position: relative;
   background-color: var(--l11-canvas-deep);
@@ -146,7 +147,7 @@
   background-size: cover;
   background-position: 58% 56%;
   background-repeat: no-repeat;
-  opacity: 0.56;
+  opacity: 0.6;
   pointer-events: none;
   z-index: -2;
 }
@@ -157,16 +158,16 @@
   background:
     linear-gradient(
       90deg,
-      rgba(13, 17, 26, 0.95) 0%,
-      rgba(13, 17, 26, 0.84) 44%,
-      rgba(13, 17, 26, 0.62) 76%,
-      rgba(13, 17, 26, 0.82) 100%
+      rgba(22, 33, 49, 0.92) 0%,
+      rgba(28, 41, 60, 0.78) 44%,
+      rgba(28, 41, 60, 0.56) 76%,
+      rgba(28, 41, 60, 0.74) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(13, 17, 26, 0.55) 0%,
-      rgba(13, 17, 26, 0.15) 45%,
-      rgba(13, 17, 26, 0.98) 100%
+      rgba(22, 33, 49, 0.45) 0%,
+      rgba(28, 41, 60, 0.14) 45%,
+      rgba(28, 41, 60, 0.96) 100%
     );
   pointer-events: none;
   z-index: -1;
@@ -289,7 +290,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: rgba(13, 17, 26, 0.55);
+  background-color: rgba(23, 35, 52, 0.62);
   color: var(--l11-ink-strong);
   font-family: var(--l11-font-display);
   font-weight: 600;
@@ -336,7 +337,7 @@
   inset: 0;
   background: radial-gradient(
     420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgba(144, 178, 210, 0.085),
+    rgba(155, 192, 226, 0.095),
     transparent 65%
   );
   opacity: 0;
@@ -372,7 +373,7 @@
   font-size: clamp(3.3rem, 17.6vw, 15.2rem);
   line-height: 0.96;
   letter-spacing: -0.048em;
-  color: rgba(144, 178, 210, 0.17);
+  color: rgba(155, 192, 226, 0.22);
   text-align: center;
   user-select: none;
   pointer-events: none;
@@ -556,8 +557,8 @@
 /* Form controls */
 .landing-11 .l11-input {
   width: 100%;
-  background-color: #0d111a;
-  border: 1px solid rgba(144, 178, 210, 0.3);
+  background-color: var(--l11-inset);
+  border: 1px solid rgba(155, 192, 226, 0.34);
   border-radius: 8px;
   color: #f8fafc;
   font-family: var(--l11-font-body);
@@ -567,7 +568,7 @@
 }
 
 .landing-11 .l11-input::placeholder {
-  color: #8fa4bc;
+  color: #9db2c9;
 }
 
 .landing-11 .l11-input:focus {

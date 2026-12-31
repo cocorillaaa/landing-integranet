@@ -1,0 +1,53 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/landing-11.css';
+import { withBase } from '../utils/url';
+import type { DivisionItem } from '../data/integranet';
+import Header from '../components/landing-11/Header.astro';
+import ContactSection from '../components/landing-11/ContactSection.astro';
+import SiteFooter from '../components/landing-11/SiteFooter.astro';
+import FloatingContact from '../components/shared/FloatingContact.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  active: 'home' | DivisionItem['id'];
+  defaultService?: string;
+  contactEyebrow?: string;
+}
+
+const {
+  title,
+  description,
+  active,
+  defaultService = '',
+  contactEyebrow = 'Contacto Corporativo',
+} = Astro.props;
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+
+const bgVars = `--l11-bg-triangles: url('${withBase('/assets/pdf/facet-triangles.svg')}'); --l11-hero-art: url('${withBase('/assets/photos/hero-puerto-ensenada.jpg')}');`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  fontsHref={fontsHref}
+  bodyClass="bg-[#1C293C]"
+>
+  <div class="landing-11" style={bgVars}>
+    <Header active={active} />
+    <main>
+      <slot />
+      <ContactSection defaultService={defaultService} eyebrow={contactEyebrow} />
+    </main>
+    <SiteFooter />
+    <FloatingContact />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initMotion } from '../scripts/motion';
+  initMotion(document, { headlineEffect: 'masked-words-slide' });
+</script>

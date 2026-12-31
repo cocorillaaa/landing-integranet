@@ -1,0 +1,73 @@
+---
+import { COMPANY, CONTACT, DIVISIONS } from '../../data/integranet';
+import { withBase } from '../../utils/url';
+---
+
+<footer class="relative overflow-hidden bg-[#131C2B] pt-12 text-[#B4C5D8]">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="flex flex-col gap-8 border-b border-[#9BC0E2]/18 pb-8 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <a href={withBase('/')} aria-label="Integranet — Inicio">
+          <img
+            src={COMPANY.logoWhite}
+            alt="Integranet"
+            loading="lazy"
+            decoding="async"
+            width="140"
+            height="88"
+            class="h-11 w-auto object-contain"
+          />
+        </a>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#D1DCE8]">
+          {COMPANY.slogans[1]}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 text-[13px] sm:gap-12">
+        <div>
+          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#9BC0E2]">
+            Soluciones
+          </p>
+          <ul class="mt-3 space-y-2">
+            <li><a href={withBase('/')} class="transition-colors hover:text-[#F8FAFC]">Inicio</a></li>
+            {DIVISIONS.map((div) => (
+              <li>
+                <a href={withBase(div.href)} class="transition-colors hover:text-[#F8FAFC]">
+                  {div.navLabel}
+                </a>
+              </li>
+            ))}
+            <li><a href="#contacto" class="transition-colors hover:text-[#F8FAFC]">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#9BC0E2]">
+            Corporativo
+          </p>
+          <ul class="mt-3 space-y-2">
+            <li><a href={CONTACT.phoneHref} class="transition-colors hover:text-[#F8FAFC]">{CONTACT.phoneDisplay}</a></li>
+            <li><a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#F8FAFC]">WA {CONTACT.whatsappDisplay}</a></li>
+            <li><a href={CONTACT.emailHref} class="break-all transition-colors hover:text-[#F8FAFC]">{CONTACT.email}</a></li>
+            <li class="text-[#B4C5D8]">Ensenada, B.C., México</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-2 pr-0 text-[12px] text-[#9BC0E2]/70 sm:flex-row sm:items-center sm:justify-between md:pr-20">
+      <p>© 2026 {COMPANY.legalName} — Todos los derechos reservados.</p>
+      <p class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9BC0E2]/65">
+        integranetsoluciones.com
+      </p>
+    </div>
+  </div>
+
+  <!-- Oversized edge-to-edge brand wordmark -->
+  <div class="relative mt-8 w-full overflow-hidden px-2 pt-2 pb-16 sm:mt-10 sm:pb-6 md:pt-4" aria-hidden="true">
+    <p class="l11-footer-wordmark">Integranet</p>
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#131C2B] via-[#131C2B]/45 to-transparent sm:h-12"
+    ></div>
+  </div>
+</footer>

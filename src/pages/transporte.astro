@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DivisionHero from '../components/landing-11/DivisionHero.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
+import OtherDivisions from '../components/landing-11/OtherDivisions.astro';
+import { TRUCKCONTROL_ERP } from '../data/integranet';
+---
+
+<SiteLayout
+  title="Transporte · TruckControl ERP — Integranet"
+  description="Más de 10 años automatizando flotas y autotransporte de carga binacional con tráfico GPS, taller, Carta Porte, e-Manifest y C-TPAT."
+  active="transporte"
+  defaultService="TruckControl ERP (Autotransporte)"
+  contactEyebrow="Solicitar Demo · TruckControl ERP"
+>
+  <DivisionHero
+    breadcrumb="Transporte"
+    eyebrow="02 · ERP para Autotransporte"
+    titleLead="Control total de flotas con"
+    titleAccent="TruckControl ERP"
+    summary="Plataforma modular que centraliza tráfico GPS, taller, refacciones, costeo por unidad, Carta Porte, e-Manifest y cumplimiento fronterizo C-TPAT."
+    chips={['+10 años', 'Binacional', 'Carta Porte', 'CONTPAQi · QuickBooks']}
+    primaryCtaLabel="Agendar demo"
+    secondaryCtaLabel="Ver diagrama y módulos"
+    secondaryCtaHref="#contenido"
+  >
+    <div slot="media" class="rounded-2xl border border-[#9BC0E2]/28 bg-[#25354C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-6">
+      <div class="flex items-center gap-4 border-b border-[#9BC0E2]/20 pb-4">
+        <img
+          src={TRUCKCONTROL_ERP.logo}
+          alt={TRUCKCONTROL_ERP.logoAlt}
+          width="56"
+          height="56"
+          loading="eager"
+          decoding="async"
+          class="h-14 w-14 shrink-0 object-contain"
+        />
+        <div>
+          <p class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#9BC0E2]">
+            Plataforma propia
+          </p>
+          <p class="l11-display text-xl font-bold text-[#F8FAFC]">{TRUCKCONTROL_ERP.title}</p>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5 text-center">
+        <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3">
+          <p class="l11-display text-xl font-extrabold tabular-nums text-[#F8FAFC]">+10</p>
+          <p class="mt-0.5 text-[11px] text-[#B4C5D8]">Años de experiencia</p>
+        </div>
+        <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3">
+          <p class="l11-display text-xl font-extrabold text-[#F8FAFC]">MX · USA</p>
+          <p class="mt-0.5 text-[11px] text-[#B4C5D8]">Operación binacional</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[#9BC0E2]/18 pt-4">
+        {['App Chofer', 'App Guardia', 'App Tráfico', 'App Gerencia'].map((app) => (
+          <span class="rounded-md border border-[#9BC0E2]/28 bg-[#2E415C] px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC]">
+            {app}
+          </span>
+        ))}
+      </div>
+    </div>
+  </DivisionHero>
+
+  <section id="contenido" class="scroll-mt-20 border-b border-[#9BC0E2]/18 bg-[#1C293C] py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div data-reveal>
+        <SoftwareShowcase theme="dark" idPrefix="tc-page" only="tc" />
+      </div>
+    </div>
+  </section>
+
+  <MethodologyStrip theme="dark" className="l11-triangles-band l11-triangles-soft" />
+  <OtherDivisions current="transporte" />
+</SiteLayout>

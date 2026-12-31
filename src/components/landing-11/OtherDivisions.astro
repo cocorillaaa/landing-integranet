@@ -1,0 +1,62 @@
+---
+import { DIVISIONS } from '../../data/integranet';
+import type { DivisionItem } from '../../data/integranet';
+import { withBase } from '../../utils/url';
+
+interface Props {
+  current: DivisionItem['id'];
+}
+
+const { current } = Astro.props;
+const others = DIVISIONS.filter((d) => d.id !== current);
+---
+
+<section
+  class="border-b border-[#9BC0E2]/18 bg-[#25354C]/60 py-10 sm:py-12"
+  aria-label="Otras divisiones de Integranet"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>Otras soluciones Integranet</span>
+        </p>
+        <h3 class="l11-display mt-2 text-xl font-bold text-[#F8FAFC]">
+          Explora el resto de nuestras divisiones
+        </h3>
+      </div>
+      <a
+        href={withBase('/')}
+        class="text-[13px] font-semibold text-[#9BC0E2] transition-colors hover:text-[#F8FAFC]"
+      >
+        ← Volver al inicio
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {others.map((div) => (
+        <a
+          href={withBase(div.href)}
+          class="l11-card group flex h-full flex-col justify-between p-5"
+        >
+          <div>
+            <p class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#9BC0E2]">
+              {div.index} · {div.navLabel}
+            </p>
+            <h4 class="l11-display mt-2 text-[17px] font-bold text-[#F8FAFC]">
+              {div.title}
+            </h4>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-[#D1DCE8]">
+              {div.meta}
+            </p>
+          </div>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#9BC0E2] transition-colors group-hover:text-white">
+            <span>{div.ctaLabel}</span>
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

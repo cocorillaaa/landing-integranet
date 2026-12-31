@@ -1,39 +1,52 @@
 ---
 import { COMPANY, CONTACT } from '../../data/integranet';
 
+interface Props {
+  defaultService?: string;
+  eyebrow?: string;
+  heading?: string;
+  headingAccent?: string;
+}
+
+const {
+  defaultService = '',
+  eyebrow = 'Contacto Corporativo',
+  heading = 'Hablemos sobre tu',
+  headingAccent = 'próximo proyecto',
+} = Astro.props;
+
 const interestOptions = [
-  'Integración con Agentes de IA',
-  'TruckControl ERP (Autotransporte)',
-  'PVIntegra Cloud (PyMEs)',
-  'Desarrollo de Software a la Medida',
   'Conectividad, Fibra Óptica y Certificación Fluke',
   'Seguridad Electrónica, CCTV y Acceso',
   'Servidores, Nube AWS y Soporte TI',
+  'TruckControl ERP (Autotransporte)',
+  'PVIntegra Cloud (PyMEs)',
+  'Integración con Agentes de IA',
+  'Desarrollo de Software a la Medida',
 ];
 ---
 
 <section
-  id="l11-contacto"
-  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
+  id="contacto"
+  class="scroll-mt-20 border-b border-[#9BC0E2]/18 bg-[#1C293C] py-12 sm:py-16 lg:py-[64px]"
 >
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+  <div id="l11-contacto" class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="mb-7">
       <p class="l11-eyebrow">
         <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
-        <span>04 · Contacto Corporativo</span>
+        <span>{eyebrow}</span>
       </p>
       <h2
         data-blur-reveal
-        class="l11-display mt-3.5 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
+        class="l11-display mt-3.5 text-[clamp(1.75rem,3.2vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
       >
-        Hablemos sobre tu <span class="blur-accent">próximo proyecto</span> tecnológico.
+        {heading} <span class="blur-accent">{headingAccent}</span> tecnológico.
       </h2>
     </div>
 
     <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
       <!-- Left (5 cols): Solid #4E6981 Steel Panel directly honoring Page 9 of the 2026 PDF -->
-      <aside class="l11-steel-panel lg:col-span-5 flex flex-col justify-between p-6 sm:p-8" data-reveal>
-        <!-- Crisp geometric corner motif echoing PDF Page 9 -->
+      <aside class="l11-steel-panel flex flex-col justify-between p-6 sm:p-8 lg:col-span-5" data-reveal>
         <svg
           class="pointer-events-none absolute right-0 top-0 h-28 w-28 opacity-40"
           viewBox="0 0 120 120"
@@ -41,8 +54,8 @@ const interestOptions = [
           aria-hidden="true"
         >
           <polygon points="120,0 40,0 120,80" fill="#003463" fill-opacity="0.55" />
-          <polygon points="120,0 80,0 120,40" fill="#90B2D2" fill-opacity="0.45" />
-          <polygon points="40,0 0,40 80,40" fill="#0D111A" fill-opacity="0.18" />
+          <polygon points="120,0 80,0 120,40" fill="#9BC0E2" fill-opacity="0.45" />
+          <polygon points="40,0 0,40 80,40" fill="#1C293C" fill-opacity="0.18" />
         </svg>
 
         <div class="relative z-10">
@@ -57,7 +70,6 @@ const interestOptions = [
           </p>
 
           <dl class="mt-6 space-y-4 border-t border-white/25 pt-5 text-[14px]">
-            <!-- Phone -->
             <div>
               <dt class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#DCEBFA]">
                 Teléfono oficina
@@ -65,14 +77,13 @@ const interestOptions = [
               <dd class="mt-0.5">
                 <a
                   href={CONTACT.phoneHref}
-                  class="font-semibold text-white hover:text-[#DCEBFA] transition-colors"
+                  class="font-semibold text-white transition-colors hover:text-[#DCEBFA]"
                 >
                   {CONTACT.phoneDisplay}
                 </a>
               </dd>
             </div>
 
-            <!-- WhatsApp -->
             <div>
               <dt class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#DCEBFA]">
                 WhatsApp comercial
@@ -89,7 +100,6 @@ const interestOptions = [
               </dd>
             </div>
 
-            <!-- Email with Copy button -->
             <div>
               <dt class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#DCEBFA]">
                 Correo electrónico
@@ -105,14 +115,13 @@ const interestOptions = [
                   type="button"
                   id="l11-copy-email"
                   data-email={CONTACT.email}
-                  class="l11-mono inline-flex items-center gap-1.5 rounded-md border border-white/45 bg-[#0D111A]/30 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0D111A]/65 cursor-pointer"
+                  class="l11-mono inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/45 bg-[#1C293C]/35 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1C293C]/70"
                 >
                   <span id="l11-copy-label">Copiar</span>
                 </button>
               </dd>
             </div>
 
-            <!-- Facebook -->
             <div>
               <dt class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#DCEBFA]">
                 Facebook
@@ -129,7 +138,6 @@ const interestOptions = [
               </dd>
             </div>
 
-            <!-- Address -->
             <div>
               <dt class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#DCEBFA]">
                 Dirección
@@ -142,8 +150,7 @@ const interestOptions = [
           </dl>
         </div>
 
-        <!-- Embedded Google Maps -->
-        <div class="relative z-10 mt-6 overflow-hidden rounded-xl border border-white/30 bg-[#0D111A]">
+        <div class="relative z-10 mt-6 overflow-hidden rounded-xl border border-white/30 bg-[#1C293C]">
           <iframe
             title="Ubicación de Integranet en Ensenada, Baja California"
             src={CONTACT.mapsEmbedUrl}
@@ -156,13 +163,13 @@ const interestOptions = [
         </div>
       </aside>
 
-      <!-- Right (7 cols): Clean dark validated contact form -->
-      <div class="rounded-2xl border border-[#90B2D2]/26 bg-[#151F2E] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8 lg:col-span-7" data-reveal>
-        <div class="border-b border-[#90B2D2]/20 pb-4">
+      <!-- Right (7 cols): Clean validated contact form -->
+      <div class="rounded-2xl border border-[#9BC0E2]/28 bg-[#25354C] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-8 lg:col-span-7" data-reveal>
+        <div class="border-b border-[#9BC0E2]/22 pb-4">
           <h3 class="l11-display text-xl font-bold text-[#F8FAFC]">
             Solicitar cotización o sesión técnica
           </h3>
-          <p data-pixzelle-fade class="mt-1 text-[13.5px] text-[#CBD5E1]">
+          <p data-pixzelle-fade class="mt-1 text-[13.5px] text-[#D1DCE8]">
             Respuesta directa desde Ensenada, B.C.
           </p>
         </div>
@@ -170,7 +177,7 @@ const interestOptions = [
         <form id="l11-contact-form" novalidate class="mt-6 space-y-4">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="l11-name" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+              <label for="l11-name" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
                 Nombre completo *
               </label>
               <input
@@ -187,7 +194,7 @@ const interestOptions = [
             </div>
 
             <div>
-              <label for="l11-company" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+              <label for="l11-company" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
                 Empresa u organización
               </label>
               <input
@@ -202,7 +209,7 @@ const interestOptions = [
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="l11-email" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+              <label for="l11-email" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
                 Correo electrónico *
               </label>
               <input
@@ -219,7 +226,7 @@ const interestOptions = [
             </div>
 
             <div>
-              <label for="l11-phone" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+              <label for="l11-phone" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
                 Teléfono o WhatsApp *
               </label>
               <input
@@ -237,13 +244,13 @@ const interestOptions = [
           </div>
 
           <div>
-            <label for="l11-service" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+            <label for="l11-service" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
               Área de interés *
             </label>
             <select id="l11-service" name="service" required class="l11-input">
-              <option value="">Selecciona una división o solución</option>
+              <option value="" selected={!defaultService}>Selecciona una división o solución</option>
               {interestOptions.map((opt) => (
-                <option value={opt}>{opt}</option>
+                <option value={opt} selected={defaultService === opt}>{opt}</option>
               ))}
             </select>
             <p class="mt-1 hidden text-[11.5px] text-[#FCA5A5]" data-error-for="service">
@@ -252,7 +259,7 @@ const interestOptions = [
           </div>
 
           <div>
-            <label for="l11-message" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#CBD5E1]">
+            <label for="l11-message" class="l11-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#D1DCE8]">
               Cuéntanos brevemente tu proyecto *
             </label>
             <textarea
@@ -269,27 +276,26 @@ const interestOptions = [
           </div>
 
           <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-            <button type="submit" class="l11-btn-primary">
+            <button type="submit" class="l11-btn-primary cursor-pointer">
               Enviar solicitud
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </button>
-            <p class="text-[12px] text-[#94A3B8]">
-              O escríbenos directo a WhatsApp <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-[#90B2D2] hover:underline">{CONTACT.whatsappDisplay}</a>.
+            <p class="text-[12px] text-[#B4C5D8]">
+              O escríbenos directo a WhatsApp <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-[#9BC0E2] hover:underline">{CONTACT.whatsappDisplay}</a>.
             </p>
           </div>
 
-          <!-- Confirmation feedback box -->
           <div
             id="l11-form-success"
             role="status"
             aria-live="polite"
-            class="hidden rounded-xl border border-[#90B2D2]/35 bg-[#0D111A] p-4 text-[13.5px] text-[#E2E8F0]"
+            class="hidden rounded-xl border border-[#9BC0E2]/38 bg-[#172334] p-4 text-[13.5px] text-[#E2E8F0]"
           >
-            <p class="font-semibold text-[#90B2D2]">Solicitud validada correctamente (vista previa de demo).</p>
-            <p class="mt-1 text-[#CBD5E1]">
-              Para atención inmediata, puedes enviar estos datos directo por WhatsApp o correo a <strong class="text-white">{CONTACT.email}</strong>.
+            <p class="font-semibold text-[#9BC0E2]">Solicitud validada correctamente.</p>
+            <p class="mt-1 text-[#D1DCE8]">
+              Para atención inmediata, envía estos datos directo por WhatsApp o correo a <strong class="text-white">{CONTACT.email}</strong>.
             </p>
             <div class="mt-3 flex flex-wrap gap-3">
               <a
@@ -316,71 +322,7 @@ const interestOptions = [
   </div>
 </section>
 
-<!-- Footer with giant architectural "Integranet" wordmark & clearance for FloatingContact -->
-<footer class="relative overflow-hidden bg-[#090D14] pt-12 text-[#94A3B8]">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <div class="flex flex-col gap-8 border-b border-[#90B2D2]/15 pb-8 md:flex-row md:items-start md:justify-between">
-      <div class="max-w-sm">
-        <img
-          src={COMPANY.logoWhite}
-          alt="Integranet"
-          loading="lazy"
-          decoding="async"
-          width="140"
-          height="88"
-          class="h-11 w-auto object-contain"
-        />
-        <p class="mt-3 text-[13px] leading-relaxed text-[#CBD5E1]">
-          {COMPANY.slogans[1]}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-8 sm:gap-12 text-[13px]">
-        <div>
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
-            Secciones
-          </p>
-          <ul class="mt-3 space-y-2">
-            <li><a href="#l11-software" class="hover:text-[#F8FAFC] transition-colors">Software e IA</a></li>
-            <li><a href="#l11-infraestructura" class="hover:text-[#F8FAFC] transition-colors">Infraestructura</a></li>
-            <li><a href="#l11-oficinas" class="hover:text-[#F8FAFC] transition-colors">Oficinas y equipo</a></li>
-            <li><a href="#l11-contacto" class="hover:text-[#F8FAFC] transition-colors">Contacto</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
-            Corporativo
-          </p>
-          <ul class="mt-3 space-y-2">
-            <li><a href={CONTACT.phoneHref} class="hover:text-[#F8FAFC] transition-colors">{CONTACT.phoneDisplay}</a></li>
-            <li><a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-[#F8FAFC] transition-colors">WA {CONTACT.whatsappDisplay}</a></li>
-            <li><a href={CONTACT.emailHref} class="break-all hover:text-[#F8FAFC] transition-colors">{CONTACT.email}</a></li>
-            <li class="text-[#94A3B8]">Ensenada, B.C., México</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-6 flex flex-col gap-2 pr-0 text-[12px] text-[#64748B] sm:flex-row sm:items-center sm:justify-between md:pr-20">
-      <p>© 2026 {COMPANY.legalName} — Todos los derechos reservados.</p>
-      <p class="l11-mono text-[10.5px] uppercase tracking-[0.12em] text-[#4E6981]">
-        integranetsoluciones.com
-      </p>
-    </div>
-  </div>
-
-  <!-- Oversized edge-to-edge brand wordmark (inspired by modern studio footers) -->
-  <div class="relative mt-8 w-full overflow-hidden px-2 pt-2 pb-16 sm:mt-10 sm:pb-6 md:pt-4" aria-hidden="true">
-    <p class="l11-footer-wordmark">Integranet</p>
-    <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 bg-gradient-to-t from-[#090D14] via-[#090D14]/45 to-transparent"
-    ></div>
-  </div>
-</footer>
-
 <script>
-  // Copy Email Button
   const copyBtn = document.getElementById('l11-copy-email') as HTMLButtonElement | null;
   const copyLabel = document.getElementById('l11-copy-label');
 
@@ -406,7 +348,6 @@ const interestOptions = [
     });
   }
 
-  // Contact Form Client-Side Validation & WhatsApp Prefill
   const form = document.getElementById('l11-contact-form') as HTMLFormElement | null;
   const successBox = document.getElementById('l11-form-success');
   const waPrefill = document.getElementById('l11-wa-prefill') as HTMLAnchorElement | null;

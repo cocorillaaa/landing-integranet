@@ -1,6 +1,12 @@
 ---
 import { INFRASTRUCTURE_AREAS, INFRA_GALLERY, PARTNERS } from '../../data/integranet';
 
+interface Props {
+  eyebrowLabel?: string;
+}
+
+const { eyebrowLabel = '01 · Divisiones de Infraestructura' } = Astro.props;
+
 const partnerSizeClass: Record<string, string> = {
   Hikvision: 'l11-partner-img-hikvision',
   Cisco: 'l11-partner-img-cisco',
@@ -15,7 +21,7 @@ const partnerSizeClass: Record<string, string> = {
 
 <section
   id="l11-infraestructura"
-  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
+  class="border-b border-[#9BC0E2]/15 bg-[#1C293C] py-14 sm:py-16 lg:py-[68px]"
 >
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <!-- Section Header -->
@@ -23,17 +29,17 @@ const partnerSizeClass: Record<string, string> = {
       <div class="lg:col-span-8">
         <p class="l11-eyebrow">
           <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
-          <span>02 · Infraestructura Certificada</span>
+          <span>{eyebrowLabel}</span>
         </p>
         <h2
           data-blur-reveal
           class="l11-display mt-3.5 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
         >
-          Tres divisiones físicas y nube <span class="blur-accent">certificadas</span> de extremo a extremo.
+          Tres áreas físicas y nube con <span class="blur-accent">respaldo certificado</span>.
         </h2>
       </div>
       <div class="lg:col-span-4 lg:text-right">
-        <p data-pixzelle-fade class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[40ch]">
+        <p data-pixzelle-fade class="text-[14.5px] leading-relaxed text-[#D1DCE8] lg:ml-auto lg:max-w-[40ch]">
           Certificación Fluke Networks · Respaldo de fabricantes líderes.
         </p>
       </div>
@@ -43,7 +49,7 @@ const partnerSizeClass: Record<string, string> = {
     <div data-stagger class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
       {INFRASTRUCTURE_AREAS.map((area) => (
         <article class="l11-card flex h-full flex-col overflow-hidden">
-          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#90B2D2]/15 bg-[#090D14]" data-clip-reveal>
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#9BC0E2]/15 bg-[#131C2B]" data-clip-reveal>
             <img
               src={area.image}
               alt={area.imageAlt}
@@ -53,8 +59,8 @@ const partnerSizeClass: Record<string, string> = {
               decoding="async"
               class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
             />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#0D111A]/85 px-4 py-2 border-t border-[#90B2D2]/15">
-              <span class="l11-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#90B2D2]">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#1C293C]/85 px-4 py-2 border-t border-[#9BC0E2]/15">
+              <span class="l11-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9BC0E2]">
                 Área {area.index}
               </span>
               <span class="l11-mono text-[11px] text-[#E2E8F0]">
@@ -68,7 +74,7 @@ const partnerSizeClass: Record<string, string> = {
               {area.title}
             </h3>
 
-            <ul class="mt-4 flex-1 space-y-2 border-t border-[#90B2D2]/18 pt-4 text-[13.5px] leading-snug text-[#CBD5E1]">
+            <ul class="mt-4 flex-1 space-y-2 border-t border-[#9BC0E2]/18 pt-4 text-[13.5px] leading-snug text-[#D1DCE8]">
               {area.services.map((service) => (
                 <li class="flex items-start gap-2.5">
                   <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#4E6981]" aria-hidden="true"></span>
@@ -77,9 +83,9 @@ const partnerSizeClass: Record<string, string> = {
               ))}
             </ul>
 
-            <div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#90B2D2]/12 pt-4">
+            <div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#9BC0E2]/12 pt-4">
               {area.partners.map((partner) => (
-                <span class="l11-mono rounded-md border border-[#4E6981]/60 bg-[#0D111A] px-2.5 py-0.5 text-[10.5px] uppercase tracking-[0.06em] text-[#90B2D2]">
+                <span class="l11-mono rounded-md border border-[#4E6981]/60 bg-[#1C293C] px-2.5 py-0.5 text-[10.5px] uppercase tracking-[0.06em] text-[#9BC0E2]">
                   {partner}
                 </span>
               ))}
@@ -90,18 +96,18 @@ const partnerSizeClass: Record<string, string> = {
     </div>
 
     <!-- Evidencia en campo: 6 real photos strip -->
-    <div class="mt-9 border-t border-[#90B2D2]/20 pt-7" data-reveal>
+    <div class="mt-9 border-t border-[#9BC0E2]/20 pt-7" data-reveal>
       <div class="mb-4 flex items-end justify-between gap-2">
-        <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#90B2D2]">
+        <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#9BC0E2]">
           Evidencia en campo
         </p>
-        <span class="l11-mono text-[11px] uppercase tracking-[0.1em] text-[#A8B9CC]">
-          {INFRA_GALLERY.length} proyectos en sitio
+        <span class="l11-mono text-[11px] uppercase tracking-[0.1em] text-[#B4C5D8]">
+          Instalaciones reales
         </span>
       </div>
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {INFRA_GALLERY.map((photo) => (
-          <figure class="group relative overflow-hidden rounded-xl border border-[#90B2D2]/22 bg-[#151F2E]">
+          <figure class="group relative overflow-hidden rounded-xl border border-[#9BC0E2]/22 bg-[#25354C]">
             <div class="relative aspect-[4/3] w-full overflow-hidden">
               <img
                 src={photo.src}
@@ -114,10 +120,10 @@ const partnerSizeClass: Record<string, string> = {
               />
               <div
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D111A]/92 via-[#0D111A]/55 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1C293C]/92 via-[#1C293C]/55 to-transparent"
               ></div>
               <figcaption class="absolute inset-x-0 bottom-0 p-2.5">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]">
                   {photo.tag}
                 </p>
                 <p class="text-[12px] font-semibold leading-tight text-white">
@@ -130,14 +136,14 @@ const partnerSizeClass: Record<string, string> = {
       </div>
     </div>
 
-    <!-- 8 Official Partners inside uniform dark #0D111A tiles -->
-    <div class="mt-10 border-t border-[#90B2D2]/18 pt-8" data-reveal>
+    <!-- 8 Official Partners inside uniform dark #1C293C tiles -->
+    <div class="mt-10 border-t border-[#9BC0E2]/18 pt-8" data-reveal>
       <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#90B2D2]">
+          <p class="l11-mono text-[11px] uppercase tracking-[0.14em] text-[#9BC0E2]">
             Alianzas y fabricantes oficiales
           </p>
-          <p class="mt-1 text-[14px] text-[#CBD5E1]">
+          <p class="mt-1 text-[14px] text-[#D1DCE8]">
             8 marcas globales certificadas.
           </p>
         </div>

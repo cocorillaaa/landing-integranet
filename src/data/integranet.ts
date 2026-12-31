@@ -219,7 +219,7 @@ export const DEVELOPMENT_PILLARS: DevPillar[] = [
       'Carta Porte y e-Manifest enlazados a CONTPAQi Comercial y QuickBooks',
       'Business Intelligence, Big Data, C-TPAT, compras, nóminas y bancos',
     ],
-    meta: ['17 módulos', '+10 años', 'Binacional'],
+    meta: ['+10 años', 'Binacional', 'Modular'],
     solves: 'Centraliza flotas, talleres, costos y cumplimiento fronterizo con seguimiento continuo.',
     ctaLabel: 'Explorar TruckControl',
     tabTarget: 'tc',
@@ -373,7 +373,7 @@ export const TRUCKCONTROL_ERP = {
   logoAlt: 'Logotipo oficial de TruckControl ERP',
   diagramImage: withBase('/assets/software/truckcontrol-erp-diagram.jpg'),
   diagramAlt:
-    'Diagrama General de TruckControl ERP mostrando los 17 módulos conectados alrededor del núcleo central',
+    'Diagrama General de TruckControl ERP mostrando los módulos conectados alrededor del núcleo central',
   integrations: ['CONTPAQi Comercial', 'QuickBooks', 'Carta Porte', 'e-Manifest', 'C-TPAT'],
   modules: [
     'Business Intelligence y Big Data',
@@ -427,18 +427,91 @@ export const PV_INTEGRA = {
   ],
 };
 
+export interface DivisionItem {
+  id: 'infraestructura' | 'transporte' | 'punto-de-venta' | 'desarrollo-ia';
+  index: string;
+  href: string;
+  navLabel: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  ctaLabel: string;
+  meta: string;
+  contactService: string;
+  hasVideo?: boolean;
+}
+
+export const DIVISIONS: DivisionItem[] = [
+  {
+    id: 'infraestructura',
+    index: '01',
+    href: '/infraestructura',
+    navLabel: 'Infraestructura',
+    eyebrow: 'Infraestructura TI Certificada',
+    title: 'Redes, fibra, seguridad y nube',
+    summary:
+      'Diseño, instalación certificada Fluke Networks, CCTV Hikvision, control de acceso, energía y servidores on-prem o AWS.',
+    tags: ['Cableado y fibra', 'CCTV y acceso', 'Servidores y AWS', 'REPSE · DC-3'],
+    ctaLabel: 'Ver Infraestructura',
+    meta: '8 partners',
+    contactService: 'Conectividad, Fibra Óptica y Certificación Fluke',
+    hasVideo: true,
+  },
+  {
+    id: 'transporte',
+    index: '02',
+    href: '/transporte',
+    navLabel: 'Transporte',
+    eyebrow: 'ERP Autotransporte',
+    title: 'TruckControl ERP',
+    summary:
+      'Ecosistema modular con más de 10 años en autotransporte binacional: tráfico GPS, taller, Carta Porte, e-Manifest y C-TPAT.',
+    tags: ['Apps móviles', 'Carta Porte', 'e-Manifest', 'C-TPAT'],
+    ctaLabel: 'Ver Transporte',
+    meta: '+10 años',
+    contactService: 'TruckControl ERP (Autotransporte)',
+  },
+  {
+    id: 'punto-de-venta',
+    index: '03',
+    href: '/punto-de-venta',
+    navLabel: 'Punto de Venta',
+    eyebrow: 'Punto de Venta Cloud',
+    title: 'PVIntegra Cloud',
+    summary:
+      'Digitalización multi-sucursal para PyMEs: POS táctil, inventario, entregas con GPS, autofacturación y cobranza en tiempo real.',
+    tags: ['Multi-sucursal', 'POS táctil', 'Entregas GPS', 'Autofactura'],
+    ctaLabel: 'Ver Punto de Venta',
+    meta: 'Cloud',
+    contactService: 'PVIntegra Cloud (PyMEs)',
+  },
+  {
+    id: 'desarrollo-ia',
+    index: '04',
+    href: '/desarrollo-ia',
+    navLabel: 'Desarrollo e IA',
+    eyebrow: 'Software a la Medida e IA',
+    title: 'Soluciones, integraciones y agentes',
+    summary:
+      'Aplicaciones web y móviles a la medida, integraciones de IA en tus ERPs/SQL y agentes autónomos 24/7 con seguimiento continuo.',
+    tags: ['Soluciones IA', 'ERP y SQL', 'Agentes 24/7', 'Portales web'],
+    ctaLabel: 'Ver Desarrollo e IA',
+    meta: '3 ejes IA · A la medida',
+    contactService: 'Integración con Agentes de IA',
+  },
+];
+
 export const PROMO_VIDEO = {
   /**
-   * Adjuntar aquí la ruta pública del archivo final
-   * (ej. withBase('/assets/video/integranet-promo.mp4')) cuando esté listo.
-   * Mientras `src` esté vacío, el hero muestra una fotografía real de campo
-   * en lugar de un reproductor sin contenido.
+   * Video comprimido para web (H.264, 1280×720, ~6.7 MB, faststart).
+   * Enfocado en la división de Infraestructura TI — se muestra en /infraestructura.
    */
-  src: '',
-  poster: withBase('/assets/photos/hero-puerto-ensenada.jpg'),
-  title: 'Video promocional corporativo Integranet 2026',
-  eyebrow: 'Presentación corporativa 2026',
-  format: 'MP4 · 16:9',
+  src: withBase('/assets/video/infraestructura-promo.mp4'),
+  poster: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
+  title: 'Infraestructura TI Certificada — Integranet',
+  eyebrow: 'Infraestructura',
+  format: 'MP4 · 1:00',
   /** Panel editorial rotativo (cada 3s) que ocupa el lugar del reproductor mientras no hay video. */
   carouselIntervalMs: 3000,
   slides: [

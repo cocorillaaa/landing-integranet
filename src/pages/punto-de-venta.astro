@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DivisionHero from '../components/landing-11/DivisionHero.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
+import OtherDivisions from '../components/landing-11/OtherDivisions.astro';
+import { PV_INTEGRA } from '../data/integranet';
+---
+
+<SiteLayout
+  title="Punto de Venta · PVIntegra Cloud — Integranet"
+  description="Digitalización y punto de venta en la nube para PyMEs multi-sucursal: pedidos en línea, entregas con GPS, autofacturación, cortes, inventarios y cobranza en vivo."
+  active="punto-de-venta"
+  defaultService="PVIntegra Cloud (PyMEs)"
+  contactEyebrow="Solicitar Demo · PVIntegra"
+>
+  <DivisionHero
+    breadcrumb="Punto de Venta"
+    eyebrow="03 · Punto de Venta Cloud"
+    titleLead="Control multi-sucursal en vivo con"
+    titleAccent="PVIntegra Cloud"
+    summary={PV_INTEGRA.description}
+    chips={['Cloud sin servidor propio', 'POS táctil', 'Entregas GPS', 'Autofactura']}
+    primaryCtaLabel="Solicitar demo"
+    secondaryCtaLabel="Explorar módulos"
+    secondaryCtaHref="#contenido"
+  >
+    <div slot="media" class="rounded-2xl border border-[#9BC0E2]/28 bg-[#25354C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-6">
+      <p class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#9BC0E2]">
+        Ecosistema Cloud · PyMEs
+      </p>
+      <p class="l11-display mt-1 text-xl font-bold text-[#F8FAFC]">
+        Operación conectada en la nube
+      </p>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        {PV_INTEGRA.cloudNodes.slice(0, 4).map((node) => (
+          <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3">
+            <p class="text-[12px] font-bold text-[#F8FAFC]">{node.label}</p>
+            <p class="mt-0.5 text-[11px] leading-snug text-[#B4C5D8]">{node.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </DivisionHero>
+
+  <section id="contenido" class="scroll-mt-20 border-b border-[#9BC0E2]/18 bg-[#1C293C] py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div data-reveal>
+        <SoftwareShowcase theme="dark" idPrefix="pv-page" only="pv" />
+      </div>
+    </div>
+  </section>
+
+  <MethodologyStrip theme="dark" className="l11-triangles-band l11-triangles-soft" />
+  <OtherDivisions current="punto-de-venta" />
+</SiteLayout>

@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DivisionHero from '../components/landing-11/DivisionHero.astro';
+import AgentDemoShowcase from '../components/shared/AgentDemoShowcase.astro';
+import SoftwareShowcase from '../components/shared/SoftwareShowcase.astro';
+import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
+import OtherDivisions from '../components/landing-11/OtherDivisions.astro';
+import { AI_PILLARS } from '../data/integranet';
+---
+
+<SiteLayout
+  title="Desarrollo a la Medida e IA — Integranet"
+  description="Software a la medida, soluciones con IA, integraciones de IA en ERPs, CRMs y bases SQL, y creación y gestión de agentes autónomos 24/7 en Baja California."
+  active="desarrollo-ia"
+  defaultService="Integración con Agentes de IA"
+  contactEyebrow="Cotizar Software e IA"
+>
+  <DivisionHero
+    breadcrumb="Desarrollo e IA"
+    eyebrow="04 · Software a la Medida e IA"
+    titleLead="Aplicaciones a la medida y"
+    titleAccent="agentes de IA"
+    titleTail="conectados a tu operación."
+    summary="Analizamos tu problemática real, conectamos IA a tus sistemas y procesos actuales y acompañamos el despliegue con seguimiento continuo."
+    chips={['Soluciones con IA', 'Integraciones ERP/SQL', 'Agentes 24/7', 'Portales web y APIs']}
+    primaryCtaLabel="Agendar sesión técnica"
+    secondaryCtaLabel="Ver flujo interactivo"
+    secondaryCtaHref="#contenido"
+  >
+    <div slot="media" class="rounded-2xl border border-[#9BC0E2]/28 bg-[#25354C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-6">
+      <p class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#9BC0E2]">
+        3 ejes oficiales de IA
+      </p>
+      <div class="mt-4 space-y-2.5">
+        {AI_PILLARS.map((axis) => (
+          <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="l11-mono text-[11px] font-bold text-[#9BC0E2]">{axis.index}</span>
+              <p class="l11-display text-[13.5px] font-bold text-[#F8FAFC]">{axis.title}</p>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {axis.capabilities.map((cap) => (
+                <span class="rounded-md border border-[#9BC0E2]/22 bg-[#25354C] px-2 py-0.5 text-[10.5px] text-[#D1DCE8]">
+                  {cap}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </DivisionHero>
+
+  <!-- Flujo operativo automatizado — sin ancestro transform -->
+  <div id="contenido" class="l11-triangles-band scroll-mt-20 border-b border-[#9BC0E2]/18 py-10 sm:py-14">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <AgentDemoShowcase />
+    </div>
+  </div>
+
+  <section class="border-b border-[#9BC0E2]/18 bg-[#1C293C] py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div data-reveal>
+        <SoftwareShowcase theme="dark" idPrefix="ai-page" only="ai" />
+      </div>
+    </div>
+  </section>
+
+  <MethodologyStrip theme="dark" className="l11-triangles-band l11-triangles-soft" />
+  <OtherDivisions current="desarrollo-ia" />
+</SiteLayout>

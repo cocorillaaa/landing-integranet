@@ -1,9 +1,10 @@
 ---
 import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
+import { DIVISIONS, CLIENTS } from '../../data/integranet';
+import { withBase } from '../../utils/url';
 ---
 
-<section id="l11-top" class="l11-hero border-b border-[#90B2D2]/15">
-  <!-- Background layers sourced from real 2026 PDF assets -->
+<section id="l11-top" class="l11-hero border-b border-[#9BC0E2]/18">
   <div class="l11-hero-texture" aria-hidden="true"></div>
   <div class="l11-hero-art" aria-hidden="true"></div>
   <div class="l11-hero-scrim" aria-hidden="true"></div>
@@ -16,17 +17,17 @@ import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <polygon points="240,0 160,0 240,80" fill="#90B2D2" fill-opacity="0.22" />
+    <polygon points="240,0 160,0 240,80" fill="#9BC0E2" fill-opacity="0.22" />
     <polygon points="160,0 120,40 200,40" fill="#4E6981" fill-opacity="0.45" />
     <polygon points="240,80 180,80 240,140" fill="#4E6981" fill-opacity="0.32" />
-    <polygon points="180,80 140,120 200,120" fill="#90B2D2" fill-opacity="0.16" />
-    <polygon points="120,40 80,0 160,0" fill="#003463" fill-opacity="0.52" />
-    <polyline points="80,0 120,40 160,0 240,80 180,80 240,140" stroke="#90B2D2" stroke-opacity="0.28" stroke-width="1" />
+    <polygon points="180,80 140,120 200,120" fill="#9BC0E2" fill-opacity="0.16" />
+    <polygon points="120,40 80,0 160,0" fill="#003463" fill-opacity="0.48" />
+    <polyline points="80,0 120,40 160,0 240,80 180,80 240,140" stroke="#9BC0E2" stroke-opacity="0.3" stroke-width="1" />
   </svg>
 
-  <div class="relative z-10 mx-auto max-w-7xl px-5 pt-11 pb-10 sm:px-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
-    <div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-10">
-      <!-- Left Column (7 cols): AI + ERP + Certified Infrastructure lead -->
+  <div class="relative z-10 mx-auto max-w-7xl px-5 pt-10 pb-9 sm:px-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Column (7 cols): General corporate positioning across all 4 areas -->
       <div class="lg:col-span-7">
         <p data-hero-eyebrow class="l11-eyebrow">
           <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
@@ -35,67 +36,70 @@ import PromoVideoSlot from '../shared/PromoVideoSlot.astro';
 
         <h1
           data-blur-hero
-          class="l11-display mt-4 text-[clamp(2.2rem,4.7vw,3.9rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#F8FAFC]"
+          class="l11-display mt-4 text-[clamp(2.1rem,4.5vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#F8FAFC]"
         >
-          Infraestructura, ERP y <span class="blur-accent">agentes de IA</span> listos para operar tu empresa.
+          Infraestructura, software ERP y <span class="blur-accent">agentes de IA</span> para tu empresa.
         </h1>
 
         <p
           data-pixzelle-fade="hero"
-          class="mt-5 max-w-[54ch] text-[15.5px] leading-[1.6] text-[#CBD5E1] sm:text-[16.5px]"
+          class="mt-4 max-w-[54ch] text-[15.5px] leading-[1.6] text-[#D1DCE8] sm:text-[16.5px]"
         >
-          Diagnóstico, implementación y consultoría permanente en Baja California.
+          Diagnóstico, implementación y consultoría permanente en Baja California. Elige el área que necesitas explorar.
         </p>
 
-        <div class="mt-4 flex flex-wrap gap-2" aria-label="Soluciones principales">
-          {['TruckControl ERP', 'PVIntegra Cloud', 'Agentes de IA', 'Infraestructura Certificada'].map((chip) => (
-            <span class="rounded-md border border-[#90B2D2]/28 bg-[#151F2E]/90 px-2.5 py-1 text-[12px] font-semibold text-[#E2E8F0]">
-              {chip}
-            </span>
+        <div class="mt-5 flex flex-wrap gap-2" aria-label="Áreas de negocio">
+          {DIVISIONS.map((div) => (
+            <a
+              href={withBase(div.href)}
+              class="rounded-md border border-[#9BC0E2]/34 bg-[#25354C]/90 px-3 py-1.5 text-[12px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+            >
+              {div.navLabel}
+            </a>
           ))}
         </div>
 
         <div data-reveal class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a href="#l11-contacto" class="l11-btn-primary">
-            Agendar diagnóstico técnico
+          <a href="#divisiones" class="l11-btn-primary">
+            Ver nuestras 4 divisiones
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a href="#l11-software" class="l11-btn-secondary">
-            Explorar plataformas e IA
+          <a href="#contacto" class="l11-btn-secondary">
+            Agendar diagnóstico
           </a>
         </div>
       </div>
 
-      <!-- Right Column (5 cols): panel editorial en el primer pantallazo -->
+      <!-- Right Column (5 cols): Real site photo wall (video lives on /infraestructura) -->
       <div class="lg:col-span-5" data-clip-reveal>
-        <PromoVideoSlot theme="dark" compact />
+        <PromoVideoSlot theme="dark" compact mode="wall" />
       </div>
     </div>
 
-    <!-- Clean Inline Credentials Strip (NO 4 cloned KPI boxes) -->
+    <!-- Clean Inline Credentials Strip -->
     <div
       data-reveal
-      class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#90B2D2]/18 pt-5 text-[13px] text-[#CBD5E1] lg:mt-12"
+      class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#9BC0E2]/22 pt-5 text-[13px] text-[#D1DCE8] lg:mt-11"
     >
       <span class="inline-flex items-center gap-2">
-        <span class="h-1.5 w-1.5 bg-[#90B2D2]" aria-hidden="true"></span>
-        <strong class="font-semibold text-[#F8FAFC]">15+ años</strong> operando en B.C.
+        <span class="h-1.5 w-1.5 bg-[#9BC0E2]" aria-hidden="true"></span>
+        <strong class="font-semibold text-[#F8FAFC]">15+ años</strong> operando
       </span>
       <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
       <span class="inline-flex items-center gap-2">
-        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 bg-[#4A83B0]" aria-hidden="true"></span>
         <strong class="font-semibold text-[#F8FAFC]">50+ clientes</strong> industria, transporte, retail y gobierno
       </span>
       <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
       <span class="inline-flex items-center gap-2">
-        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 bg-[#4A83B0]" aria-hidden="true"></span>
         Registro <strong class="font-semibold text-[#F8FAFC]">REPSE STPS</strong> &amp; DC3
       </span>
       <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
       <span class="inline-flex items-center gap-2">
-        <span class="h-1.5 w-1.5 bg-[#4E6981]" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 bg-[#4A83B0]" aria-hidden="true"></span>
         Certificación <strong class="font-semibold text-[#F8FAFC]">Fluke Networks</strong>
       </span>
     </div>

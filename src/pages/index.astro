@@ -1,45 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/landing-11.css';
-import { withBase } from '../utils/url';
-import Header from '../components/landing-11/Header.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import Hero from '../components/landing-11/Hero.astro';
+import DivisionBanners from '../components/landing-11/DivisionBanners.astro';
 import ClientMarquee from '../components/landing-11/ClientMarquee.astro';
-import SoftwareAI from '../components/landing-11/SoftwareAI.astro';
-import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
-import Infrastructure from '../components/landing-11/Infrastructure.astro';
 import OfficesCerts from '../components/landing-11/OfficesCerts.astro';
-import ContactFooter from '../components/landing-11/ContactFooter.astro';
-import FloatingContact from '../components/shared/FloatingContact.astro';
-
-const fontsHref =
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
-
-const bgVars = `--l11-bg-triangles: url('${withBase('/assets/pdf/facet-triangles.svg')}'); --l11-hero-art: url('${withBase('/assets/photos/hero-puerto-ensenada.jpg')}');`;
 ---
 
-<BaseLayout
+<SiteLayout
   title="Integranet — Infraestructura TI, Software ERP y Agentes de IA"
-  description="Grupo JFTI Soluciones S.A. de C.V. en Ensenada, Baja California: TruckControl ERP, PVIntegra Cloud, software a la medida con agentes de IA e infraestructura TI certificada."
-  fontsHref={fontsHref}
-  bodyClass="bg-[#0D111A]"
+  description="Grupo JFTI Soluciones S.A. de C.V. en Ensenada, Baja California: infraestructura TI certificada, TruckControl ERP, PVIntegra Cloud, software a la medida y agentes de IA."
+  active="home"
 >
-  <div class="landing-11" style={bgVars}>
-    <Header />
-    <main>
-      <Hero />
-      <ClientMarquee />
-      <SoftwareAI />
-      <MethodologyStrip theme="dark" />
-      <Infrastructure />
-      <OfficesCerts />
-      <ContactFooter />
-    </main>
-    <FloatingContact />
-  </div>
-</BaseLayout>
-
-<script>
-  import { initMotion } from '../scripts/motion';
-  initMotion(document, { headlineEffect: 'masked-words-slide' });
-</script>
+  <Hero />
+  <DivisionBanners />
+  <ClientMarquee />
+  <OfficesCerts compact />
+</SiteLayout>

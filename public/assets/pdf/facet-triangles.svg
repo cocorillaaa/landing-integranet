@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
   <defs>
-    <!-- Upper-left deep obsidian facet — sampled from the 2026 PDF page grounds -->
+    <!-- Upper-left slate-navy facet lifted to harmonize with #1C293C canvas -->
     <linearGradient id="obs" x1="0" y1="0" x2="0.85" y2="0.85">
-      <stop offset="0%" stop-color="#0b0e15" />
-      <stop offset="100%" stop-color="#101622" />
+      <stop offset="0%" stop-color="#172233" />
+      <stop offset="100%" stop-color="#1e2b3e" />
     </linearGradient>
 
     <!-- Lower-left folded bevel facet: cool slate-blue, matching the PDF's facet greys -->
     <linearGradient id="fold-left" x1="0" y1="1" x2="0.78" y2="0.22">
-      <stop offset="0%" stop-color="#141a24" />
-      <stop offset="45%" stop-color="#232d3b" />
-      <stop offset="100%" stop-color="#374656" />
+      <stop offset="0%" stop-color="#202e42" />
+      <stop offset="45%" stop-color="#2e4058" />
+      <stop offset="100%" stop-color="#415770" />
     </linearGradient>
 
     <!-- Right lit bevel facet: PDF cover slate faded into the fold seam -->
     <linearGradient id="fold-right" x1="0" y1="0.35" x2="1" y2="0.75">
-      <stop offset="0%" stop-color="#4c5a69" />
-      <stop offset="55%" stop-color="#3a4a5c" />
-      <stop offset="100%" stop-color="#2e475e" />
+      <stop offset="0%" stop-color="#536b84" />
+      <stop offset="55%" stop-color="#435a72" />
+      <stop offset="100%" stop-color="#354d66" />
     </linearGradient>
 
     <!-- Soft ambient shadow along right & bottom tile edges -->
     <linearGradient id="edge-top" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#06080e" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#06080e" stop-opacity="0" />
+      <stop offset="0%" stop-color="#0f1724" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0f1724" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="edge-left" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#06080e" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#06080e" stop-opacity="0" />
+      <stop offset="0%" stop-color="#0f1724" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0f1724" stop-opacity="0" />
     </linearGradient>
   </defs>
 
-  <!-- Base obsidian square -->
+  <!-- Base slate-navy square -->
   <rect width="180" height="180" fill="url(#obs)" />
 
   <!-- Lower-left folded sub-triangle -->
@@ -41,14 +41,14 @@
   <polygon points="180,0 90,90 180,180" fill="url(#fold-right)" />
 
   <!-- Subtle crisp crease highlight along fold ridge -->
-  <line x1="90" y1="90" x2="180" y2="180" stroke="#546e87" stroke-opacity="0.35" stroke-width="1" />
-  <line x1="0" y1="180" x2="180" y2="0" stroke="#6694b5" stroke-opacity="0.16" stroke-width="0.8" />
+  <line x1="90" y1="90" x2="180" y2="180" stroke="#6c8aa8" stroke-opacity="0.36" stroke-width="1" />
+  <line x1="0" y1="180" x2="180" y2="0" stroke="#85aad0" stroke-opacity="0.2" stroke-width="0.8" />
 
   <!-- Soft tile edge bevel shadows -->
   <rect x="0" y="0" width="180" height="12" fill="url(#edge-top)" />
   <rect x="0" y="0" width="10" height="180" fill="url(#edge-left)" />
 
   <!-- Machined hairline tile seams -->
-  <line x1="0" y1="179.5" x2="180" y2="179.5" stroke="#080b12" stroke-opacity="0.9" stroke-width="1" />
-  <line x1="179.5" y1="0" x2="179.5" y2="180" stroke="#080b12" stroke-opacity="0.9" stroke-width="1" />
+  <line x1="0" y1="179.5" x2="180" y2="179.5" stroke="#131c2b" stroke-opacity="0.85" stroke-width="1" />
+  <line x1="179.5" y1="0" x2="179.5" y2="180" stroke="#131c2b" stroke-opacity="0.85" stroke-width="1" />
 </svg>

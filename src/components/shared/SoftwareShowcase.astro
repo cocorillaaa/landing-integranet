@@ -11,27 +11,28 @@ import PvIntegraDemoShowcase from './PvIntegraDemoShowcase.astro';
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
   idPrefix?: string;
+  only?: 'tc' | 'pv' | 'ai';
 }
 
-const { theme = 'dark', idPrefix = 'ig-sw' } = Astro.props;
+const { theme = 'dark', idPrefix = 'ig-sw', only } = Astro.props;
 
 const palette = {
   dark: {
-    wrap: 'rounded-2xl border border-[#90B2D2]/24 bg-[#151F2E] text-[#F1F5F9] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.65)]',
+    wrap: 'rounded-2xl border border-[#9BC0E2]/24 bg-[#25354C] text-[#F1F5F9] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.65)]',
     heading: 'text-[#F8FAFC]',
-    muted: 'text-[#CBD5E1]',
-    subtle: 'text-[#A8B9CC]',
-    rule: 'border-[#90B2D2]/20',
-    chip: 'rounded-md border-[#90B2D2]/30 bg-[#1F2E43] text-[#E2E8F0]',
+    muted: 'text-[#D1DCE8]',
+    subtle: 'text-[#B4C5D8]',
+    rule: 'border-[#9BC0E2]/20',
+    chip: 'rounded-md border-[#9BC0E2]/30 bg-[#2E415C] text-[#E2E8F0]',
     diagramBg: 'bg-white border-[#334155]',
   },
   navy: {
     wrap: 'rounded-2xl border border-white/20 bg-[#0B1628] text-white',
     heading: 'text-white',
     muted: 'text-[#E2E8F0]',
-    subtle: 'text-[#90B2D2]/80',
+    subtle: 'text-[#9BC0E2]/80',
     rule: 'border-white/15',
-    chip: 'rounded-md border-[#90B2D2]/40 bg-[#003463]/70 text-[#E2E8F0]',
+    chip: 'rounded-md border-[#9BC0E2]/40 bg-[#003463]/70 text-[#E2E8F0]',
     diagramBg: 'bg-white border-white/20',
   },
   slate: {
@@ -40,17 +41,17 @@ const palette = {
     muted: 'text-[#DCE6F2]',
     subtle: 'text-[#9FB3C8]',
     rule: 'border-[#4E6981]/40',
-    chip: 'rounded-md border-[#4E6981] bg-[#141D2B] text-[#90B2D2]',
+    chip: 'rounded-md border-[#4E6981] bg-[#141D2B] text-[#9BC0E2]',
     diagramBg: 'bg-white border-[#4E6981]/60',
   },
   light: {
-    wrap: 'rounded-2xl border border-[#CBD5E1] bg-white text-[#0D111A]',
+    wrap: 'rounded-2xl border border-[#D1DCE8] bg-white text-[#0D111A]',
     heading: 'text-[#0D111A]',
     muted: 'text-[#334155]',
     subtle: 'text-[#4E6981]',
     rule: 'border-[#E2E8F0]',
     chip: 'rounded-md border-[#003463]/25 bg-[#F1F5F9] text-[#003463]',
-    diagramBg: 'bg-white border-[#CBD5E1]',
+    diagramBg: 'bg-white border-[#D1DCE8]',
   },
 }[theme];
 
@@ -116,11 +117,12 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
 <!-- Tres bloques abiertos (cero tabs ocultas): Bento Grid + Accordiones editoriales -->
 <div class="space-y-8" data-ig-sw={idPrefix}>
   <!-- BLOQUE 01 · TruckControl ERP -->
+  {(!only || only === 'tc') && (
   <article
     id={`${idPrefix}-panel-tc`}
     class:list={['p-6 sm:p-8 scroll-mt-24', palette.wrap]}
   >
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#90B2D2]/20 pb-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#9BC0E2]/20 pb-5">
       <div class="flex items-center gap-4">
         <img
           src={TRUCKCONTROL_ERP.logo}
@@ -133,7 +135,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
         />
         <div>
           <p class:list={['text-[11px] font-semibold uppercase tracking-[0.09em]', palette.subtle]}>
-            01 · ERP Autotransporte · 17 módulos
+            Plataforma · Autotransporte
           </p>
           <h3 class:list={['l11-display mt-0.5 text-2xl font-bold tracking-tight', palette.heading]}>
             {TRUCKCONTROL_ERP.title}
@@ -141,7 +143,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
         </div>
       </div>
       <p data-pixzelle-fade class:list={['max-w-[44ch] text-[13.5px] leading-relaxed', palette.muted]}>
-        17 módulos · +10 años · Flotas binacionales.
+        +10 años · Flotas binacionales.
       </p>
     </div>
 
@@ -164,7 +166,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
             decoding="async"
             class="block h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.015]"
           />
-          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0D111A]/90 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors group-hover:bg-[#2B6490]">
+          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#1C293C]/90 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors group-hover:bg-[#2B6490]">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
             </svg>
@@ -175,17 +177,17 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
 
       <!-- Editorial Hairline Accordions (no heavy boxes) -->
       <div class="flex flex-col gap-5 lg:col-span-5">
-        <div class="divide-y divide-[#90B2D2]/20 border-y border-[#90B2D2]/20">
+        <div class="divide-y divide-[#9BC0E2]/20 border-y border-[#9BC0E2]/20">
           {tcGroups.map((group, idx) => (
             <details open={idx === 0} class="ig-acc group">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[13.5px] font-semibold text-[#F8FAFC] transition-colors hover:text-[#90B2D2]">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[13.5px] font-semibold text-[#F8FAFC] transition-colors hover:text-[#9BC0E2]">
                 <span>{group.title}</span>
                 <svg
                   width="15"
                   height="15"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#90B2D2"
+                  stroke="#9BC0E2"
                   stroke-width="2.2"
                   class="shrink-0 transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
@@ -193,10 +195,10 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <ul class="space-y-2 pb-4 text-[12.5px] text-[#CBD5E1]">
+              <ul class="space-y-2 pb-4 text-[12.5px] text-[#D1DCE8]">
                 {group.items.map((item) => (
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-[7px] h-[3px] w-[7px] shrink-0 rounded-full bg-[#467CA8]" aria-hidden="true"></span>
+                    <span class="mt-[7px] h-[3px] w-[7px] shrink-0 rounded-full bg-[#4A83B0]" aria-hidden="true"></span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -222,7 +224,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
           Flotas y empresas que operan con TruckControl ERP
         </p>
         <span class:list={['text-[11px] font-semibold', palette.subtle]}>
-          {TRUCKCONTROL_CLIENTS.length} empresas
+          Flotas destacadas
         </span>
       </div>
 
@@ -232,7 +234,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
             title={`${client.name} — ${client.sector}`}
             class:list={[
               'flex h-[74px] items-center justify-center rounded-lg border p-2.5 transition-transform duration-200 hover:-translate-y-0.5',
-              client.darkTile ? 'border-[#1E293B] bg-[#0D111A]' : 'border-[#E2E8F0] bg-white',
+              client.darkTile ? 'border-[#1E293B] bg-[#1C293C]' : 'border-[#E2E8F0] bg-white',
             ]}
           >
             <img
@@ -249,16 +251,18 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       </div>
     </div>
   </article>
+  )}
 
   <!-- BLOQUE 02 · PVIntegra Cloud (Asymmetric Dribbble Bento Grid) -->
+  {(!only || only === 'pv') && (
   <article
     id={`${idPrefix}-panel-pv`}
     class:list={['p-6 sm:p-8 scroll-mt-24', palette.wrap]}
   >
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#90B2D2]/20 pb-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#9BC0E2]/20 pb-5">
       <div>
         <p class:list={['text-[11px] font-semibold uppercase tracking-[0.09em]', palette.subtle]}>
-          02 · Punto de Venta Cloud · Multi-sucursal
+          Plataforma · Punto de Venta Cloud · Multi-sucursal
         </p>
         <h3 class:list={['l11-display mt-0.5 text-2xl font-bold tracking-tight', palette.heading]}>
           {PV_INTEGRA.title}
@@ -273,39 +277,6 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       <PvIntegraDemoShowcase theme={theme === 'light' ? 'light' : 'dark'} idPrefix={`${idPrefix}-pv`} />
     </div>
 
-    <!-- Editorial hairline accordion for extra benefits -->
-    <details class="ig-acc group mt-5 border-y border-[#90B2D2]/20">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[13px] font-semibold text-[#F8FAFC] transition-colors hover:text-[#90B2D2]">
-        <span>Ver módulos y beneficios para PyMEs</span>
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#90B2D2"
-          stroke-width="2.2"
-          class="shrink-0 transition-transform duration-200 group-open:rotate-180"
-          aria-hidden="true"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </summary>
-      <div class="grid grid-cols-1 gap-3 pb-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PV_INTEGRA.pillars.map((item) => (
-          <div class="rounded-xl border border-[#90B2D2]/24 bg-[#1F2E43] p-3.5">
-            <p class="text-[12.5px] font-bold text-[#F8FAFC]">{item.title}</p>
-            <p class="mt-1 text-[12px] leading-snug text-[#CBD5E1]">{item.text}</p>
-          </div>
-        ))}
-        <div class="rounded-xl border border-[#90B2D2]/24 bg-[#1F2E43] p-3.5 sm:col-span-2 lg:col-span-4">
-          <p class="text-[12px] text-[#CBD5E1]">
-            <strong class="font-semibold text-[#90B2D2]">Reportes operativos incluidos:</strong>{' '}
-            productos más vendidos, tipos de ventas, ventas por hora, ventas por cajero, Top 10 merma y tiempos de preparación.
-          </p>
-        </div>
-      </div>
-    </details>
-
     <!-- PVIntegra Clients -->
     <div class:list={['mt-7 border-t pt-5', palette.rule]}>
       <div class="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
@@ -313,7 +284,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
           Negocios y empresas que operan con PVIntegra
         </p>
         <span class:list={['text-[11px] font-semibold', palette.subtle]}>
-          {PV_INTEGRA_CLIENTS.length} negocios
+          Clientes destacados
         </span>
       </div>
 
@@ -344,16 +315,18 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       </div>
     </div>
   </article>
+  )}
 
   <!-- BLOQUE 03 · Desarrollos a la Medida e IA (2x2 Dribbble Visual Cards, 65% UI / 35% copy) -->
+  {(!only || only === 'ai') && (
   <article
     id={`${idPrefix}-panel-ai`}
     class:list={['p-6 sm:p-8 scroll-mt-24', palette.wrap]}
   >
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#90B2D2]/20 pb-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#9BC0E2]/20 pb-5">
       <div>
         <p class:list={['text-[11px] font-semibold uppercase tracking-[0.09em]', palette.subtle]}>
-          03 · Software a la Medida e IA
+          Capacidades · Software a la Medida e IA
         </p>
         <h3 class:list={['l11-display mt-0.5 text-2xl font-bold tracking-tight', palette.heading]}>
           {CUSTOM_SOFTWARE_IA.title}
@@ -370,29 +343,29 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
         return (
           <div
             data-ai-card={track.key}
-            class="flex flex-col rounded-2xl border border-[#90B2D2]/26 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#90B2D2]/55"
+            class="flex flex-col rounded-2xl border border-[#9BC0E2]/26 bg-[#2E415C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#9BC0E2]/55"
           >
             <!-- Top Visual Mini-UI Stage (zero generic icons) -->
-            <div class="relative flex h-[152px] flex-col justify-between overflow-hidden rounded-xl border border-[#90B2D2]/22 bg-[#111A28] p-4">
+            <div class="relative flex h-[152px] flex-col justify-between overflow-hidden rounded-xl border border-[#9BC0E2]/22 bg-[#172334] p-4">
               <div
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111A28] via-[#111A28]/45 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#172334] via-[#172334]/45 to-transparent"
               ></div>
 
               {track.key === 'soluciones' && (
                 <>
-                  <div class="rounded-lg border border-[#90B2D2]/22 bg-[#1B2A3E] px-3 py-2 text-[11.5px] text-[#E2E8F0]">
+                  <div class="rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] px-3 py-2 text-[11.5px] text-[#E2E8F0]">
                     “Consulta operativa en lenguaje natural…”
                   </div>
                   <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap gap-1.5">
                       {['PDF', 'Correo', 'Orden'].map((doc) => (
-                        <span class="rounded-md border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
+                        <span class="rounded-md border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
                           {doc}
                         </span>
                       ))}
                     </div>
-                    <span class="rounded-md border border-[#90B2D2]/40 bg-[#2B6490]/35 px-2.5 py-1 text-[10.5px] font-semibold text-[#F8FAFC]">
+                    <span class="rounded-md border border-[#9BC0E2]/40 bg-[#2B6490]/35 px-2.5 py-1 text-[10.5px] font-semibold text-[#F8FAFC]">
                       Validado
                     </span>
                   </div>
@@ -404,14 +377,14 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                   <div class="flex flex-1 flex-col gap-1.5">
                     {['ERP / SQL', 'CRM', 'WhatsApp'].map((src) => (
                       <div class="flex items-center gap-2">
-                        <span class="rounded-md border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
+                        <span class="rounded-md border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
                           {src}
                         </span>
-                        <span class="h-px flex-1 bg-[#90B2D2]/30" aria-hidden="true"></span>
+                        <span class="h-px flex-1 bg-[#9BC0E2]/30" aria-hidden="true"></span>
                       </div>
                     ))}
                   </div>
-                  <div class="flex shrink-0 flex-col items-center justify-center rounded-xl border border-[#467CA8]/70 bg-[#2B6490]/28 px-4 py-3 text-center">
+                  <div class="flex shrink-0 flex-col items-center justify-center rounded-xl border border-[#4A83B0]/70 bg-[#2B6490]/28 px-4 py-3 text-center">
                     <span class="l11-display text-[12px] font-bold text-white">Motor IA</span>
                     <span class="mt-0.5 text-[10px] text-[#E2E8F0]">Tiempo real</span>
                   </div>
@@ -425,12 +398,12 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                     { name: 'Despacho', state: 'Activo' },
                     { name: 'Validación', state: 'Activo' },
                   ].map((agent) => (
-                    <div class="flex items-center justify-between rounded-lg border border-[#90B2D2]/22 bg-[#1B2A3E] px-3 py-2 text-[11.5px]">
+                    <div class="flex items-center justify-between rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] px-3 py-2 text-[11.5px]">
                       <span class="flex items-center gap-2 font-medium text-[#F8FAFC]">
-                        <span class="h-2 w-2 rounded-full bg-[#90B2D2]" aria-hidden="true"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#9BC0E2]" aria-hidden="true"></span>
                         {agent.name}
                       </span>
-                      <span class="inline-flex items-center gap-1.5 rounded-full border border-[#90B2D2]/35 bg-[#2B6490]/30 px-2 py-0.5 text-[10px] font-semibold text-[#E2E8F0]">
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-[#9BC0E2]/35 bg-[#2B6490]/30 px-2 py-0.5 text-[10px] font-semibold text-[#E2E8F0]">
                         {agent.state}
                       </span>
                     </div>
@@ -442,16 +415,16 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                 <div class="flex h-full flex-col justify-between">
                   <div class="grid grid-cols-3 gap-2">
                     {['Portal Web', 'APIs REST', 'App Móvil'].map((layer) => (
-                      <div class="rounded-lg border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-3 text-center text-[11px] font-semibold text-[#F8FAFC]">
+                      <div class="rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-3 text-center text-[11px] font-semibold text-[#F8FAFC]">
                         {layer}
                       </div>
                     ))}
                   </div>
                   <div class="relative z-10 flex items-center justify-between gap-2">
-                    <span class="rounded-md border border-[#90B2D2]/22 bg-[#1B2A3E] px-2.5 py-1 text-[10.5px] font-medium text-[#E2E8F0]">
+                    <span class="rounded-md border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-1 text-[10.5px] font-medium text-[#E2E8F0]">
                       Cloud / On-Prem
                     </span>
-                    <span class="rounded-md border border-[#467CA8]/70 bg-[#2B6490]/28 px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
+                    <span class="rounded-md border border-[#4A83B0]/70 bg-[#2B6490]/28 px-2.5 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
                       DBA &amp; Seguridad
                     </span>
                   </div>
@@ -462,14 +435,14 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
             <!-- Card Body -->
             <div class="mt-4 flex flex-1 flex-col">
               <div class="flex items-baseline gap-2.5">
-                <span class="l11-display text-[11px] font-bold tabular-nums text-[#90B2D2]">{meta.num}</span>
+                <span class="l11-display text-[11px] font-bold tabular-nums text-[#9BC0E2]">{meta.num}</span>
                 <h4 class="l11-display text-[18px] font-bold tracking-tight text-[#F8FAFC]">
                   {meta.title}
                 </h4>
               </div>
               <div class="mt-2.5 flex flex-wrap gap-1.5">
                 {meta.keywords.map((kw) => (
-                  <span class="rounded-md border border-[#90B2D2]/24 bg-[#111A28] px-2 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
+                  <span class="rounded-md border border-[#9BC0E2]/24 bg-[#172334] px-2 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
                     {kw}
                   </span>
                 ))}
@@ -477,12 +450,12 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
 
               <!-- Card header row + editorial accordion (valid HTML: Cotizar link outside summary) -->
               <div class="mt-auto pt-4">
-                <div class="flex items-center justify-between gap-3 border-t border-[#90B2D2]/18 pt-3">
+                <div class="flex items-center justify-between gap-3 border-t border-[#9BC0E2]/18 pt-3">
                   <button
                     type="button"
                     data-ai-toggle={track.key}
                     aria-expanded="false"
-                    class="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#CBD5E1] transition-colors hover:text-white"
+                    class="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#D1DCE8] transition-colors hover:text-white"
                   >
                     <span>Ver entregables</span>
                     <svg
@@ -490,7 +463,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                       height="13"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#90B2D2"
+                      stroke="#9BC0E2"
                       stroke-width="2.2"
                       class="shrink-0 transition-transform duration-200"
                       data-ai-chevron={track.key}
@@ -500,19 +473,19 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
                     </svg>
                   </button>
                   <a
-                    href="#l11-contacto"
+                    href="#contacto"
                     data-prefill-service={track.ctaOption}
-                    class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#90B2D2] transition-colors hover:text-white"
+                    class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#9BC0E2] transition-colors hover:text-white"
                   >
                     Cotizar <span aria-hidden="true">→</span>
                   </a>
                 </div>
                 <details data-ai-accordion={track.key} class="ig-acc">
                   <summary class="sr-only">Entregables de {meta.title}</summary>
-                  <ul class="mt-2.5 space-y-1.5 border-t border-[#90B2D2]/18 pt-2.5 text-[12px] text-[#CBD5E1]">
+                  <ul class="mt-2.5 space-y-1.5 border-t border-[#9BC0E2]/18 pt-2.5 text-[12px] text-[#D1DCE8]">
                     {track.deliverables.map((del) => (
                       <li class="flex items-start gap-2">
-                        <span class="mt-[6px] h-[3px] w-[7px] shrink-0 rounded-full bg-[#467CA8]" aria-hidden="true"></span>
+                        <span class="mt-[6px] h-[3px] w-[7px] shrink-0 rounded-full bg-[#4A83B0]" aria-hidden="true"></span>
                         <span>{del}</span>
                       </li>
                     ))}
@@ -525,11 +498,12 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       })}
     </div>
   </article>
+  )}
 </div>
 
 <!-- Lightbox Zoom Modal (shared for TruckControl Diagram) -->
 <div
-  class="ig-sw-modal fixed inset-0 z-[120] hidden items-center justify-center bg-[#070B12]/94 p-4 sm:p-8"
+  class="ig-sw-modal fixed inset-0 z-[120] hidden items-center justify-center bg-[#0F1724]/94 p-4 sm:p-8"
   role="dialog"
   aria-modal="true"
   aria-label="Diagrama General TruckControl ERP ampliado"
@@ -539,7 +513,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
     type="button"
     data-sw-close
     aria-label="Cerrar vista ampliada"
-    class="absolute right-4 top-4 cursor-pointer rounded-lg border border-white/30 bg-[#0D111A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2B6490]"
+    class="absolute right-4 top-4 cursor-pointer rounded-lg border border-white/30 bg-[#1C293C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2B6490]"
   >
     Cerrar ✕
   </button>
@@ -577,7 +551,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       });
     });
 
-    // External jump trigger from SoftwareAI overview cards -> scroll directly to visible block & open target accordion
+    // External jump trigger (when used with tab jump buttons) -> scroll directly to visible block & open target accordion
     document.addEventListener('ig:open-sw-tab', (e) => {
       const detail = (e as CustomEvent<{ tab?: string; track?: string }>).detail;
       if (!detail?.tab) return;
@@ -592,7 +566,7 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       }
     });
 
-    // Prefill service dropdown in ContactFooter when clicking "Cotizar" (stopPropagation so it doesn't toggle <details>)
+    // Prefill service dropdown in ContactSection when clicking "Cotizar" (stopPropagation so it doesn't toggle <details>)
     root.querySelectorAll<HTMLAnchorElement>('[data-prefill-service]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.stopPropagation();

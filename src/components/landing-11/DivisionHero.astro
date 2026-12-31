@@ -1,0 +1,109 @@
+---
+import { withBase } from '../../utils/url';
+
+interface Props {
+  breadcrumb: string;
+  eyebrow: string;
+  titleLead: string;
+  titleAccent?: string;
+  titleTail?: string;
+  summary: string;
+  chips?: string[];
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+}
+
+const {
+  breadcrumb,
+  eyebrow,
+  titleLead,
+  titleAccent = '',
+  titleTail = '',
+  summary,
+  chips = [],
+  primaryCtaLabel = 'Solicitar diagnóstico',
+  primaryCtaHref = '#contacto',
+  secondaryCtaLabel = 'Ver detalles',
+  secondaryCtaHref = '#contenido',
+} = Astro.props;
+---
+
+<section class="l11-hero border-b border-[#9BC0E2]/18">
+  <div class="l11-hero-texture" aria-hidden="true"></div>
+  <div class="l11-hero-art" aria-hidden="true"></div>
+  <div class="l11-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Crisp geometric motif matching PDF 2026 -->
+  <svg
+    class="pointer-events-none absolute right-0 top-0 z-0 h-24 w-36 opacity-75 sm:h-36 sm:w-52"
+    viewBox="0 0 240 180"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <polygon points="240,0 160,0 240,80" fill="#9BC0E2" fill-opacity="0.22" />
+    <polygon points="160,0 120,40 200,40" fill="#4E6981" fill-opacity="0.45" />
+    <polygon points="240,80 180,80 240,140" fill="#4E6981" fill-opacity="0.32" />
+    <polyline points="80,0 120,40 160,0 240,80 180,80 240,140" stroke="#9BC0E2" stroke-opacity="0.3" stroke-width="1" />
+  </svg>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 pt-8 pb-10 sm:px-8 sm:pt-11 sm:pb-12 lg:pt-14 lg:pb-14">
+    <!-- Breadcrumb -->
+    <nav aria-label="Ruta de navegación" class="mb-5 flex items-center gap-2 text-[12px] text-[#B4C5D8]">
+      <a href={withBase('/')} class="transition-colors hover:text-[#F8FAFC]">Inicio</a>
+      <span aria-hidden="true" class="text-[#9BC0E2]/60">/</span>
+      <span class="font-medium text-[#9BC0E2]" aria-current="page">{breadcrumb}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <p data-hero-eyebrow class="l11-eyebrow">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>{eyebrow}</span>
+        </p>
+
+        <h1
+          data-blur-hero
+          class="l11-display mt-3.5 text-[clamp(2rem,4.1vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#F8FAFC]"
+        >
+          {titleLead} {titleAccent && <span class="blur-accent">{titleAccent}</span>}{titleTail ? ` ${titleTail}` : ''}
+        </h1>
+
+        <p
+          data-pixzelle-fade="hero"
+          class="mt-4 max-w-[54ch] text-[15px] leading-[1.6] text-[#D1DCE8] sm:text-[16px]"
+        >
+          {summary}
+        </p>
+
+        {chips.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {chips.map((chip) => (
+              <span class="rounded-md border border-[#9BC0E2]/30 bg-[#25354C]/90 px-2.5 py-1 text-[12px] font-semibold text-[#E2E8F0]">
+                {chip}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div data-reveal class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={primaryCtaHref} class="l11-btn-primary">
+            {primaryCtaLabel}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href={secondaryCtaHref} class="l11-btn-secondary">
+            {secondaryCtaLabel}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5" data-clip-reveal>
+        <slot name="media" />
+      </div>
+    </div>
+  </div>
+</section>

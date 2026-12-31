@@ -53,13 +53,13 @@ const stages = [
 <section
   data-agent-workflow
   class:list={[
-    'l11-flow overflow-hidden rounded-2xl border border-[#90B2D2]/24 bg-[#151F2E] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.65)]',
+    'l11-flow overflow-hidden rounded-2xl border border-[#9BC0E2]/24 bg-[#25354C] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.65)]',
     className,
   ]}
   aria-label="Flujo operativo automatizado en cuatro etapas"
 >
   <!-- Cabecera con accesos rápidos a cada etapa -->
-  <div class="flex flex-col gap-5 border-b border-[#90B2D2]/20 bg-[#1B283C] p-6 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+  <div class="flex flex-col gap-5 border-b border-[#9BC0E2]/20 bg-[#293A52] p-6 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
     <div class="max-w-2xl">
       <p class="l11-eyebrow">
         <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
@@ -69,9 +69,9 @@ const stages = [
         data-blur-reveal
         class="l11-display mt-3 text-[clamp(1.4rem,2.3vw,1.95rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#F8FAFC]"
       >
-        Del documento entrante al ERP, <span class="text-[#90B2D2] sm:whitespace-nowrap">sin captura manual</span>
+        Del documento entrante al ERP, <span class="text-[#9BC0E2] sm:whitespace-nowrap">sin captura manual</span>
       </h3>
-      <p data-pixzelle-fade class="mt-3 text-[14px] leading-[1.6] text-[#CBD5E1]">
+      <p data-pixzelle-fade class="mt-3 text-[14px] leading-[1.6] text-[#D1DCE8]">
         4 etapas automatizadas conectadas directo a tu ERP.
       </p>
     </div>
@@ -85,7 +85,7 @@ const stages = [
             'flow-jump-pill l11-mono inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-medium transition-colors',
             idx === 0
               ? 'border-[#2B6490] bg-[#2B6490] text-white'
-              : 'border-[#90B2D2]/24 bg-[#111A28] text-[#CBD5E1] hover:border-[#90B2D2]/55 hover:text-white',
+              : 'border-[#9BC0E2]/24 bg-[#172334] text-[#D1DCE8] hover:border-[#9BC0E2]/55 hover:text-white',
           ]}
         >
           <span>{stage.num}</span>
@@ -101,11 +101,11 @@ const stages = [
     <div
       data-flow-rail-track
       aria-hidden="true"
-      class="pointer-events-none absolute bottom-12 left-[30px] top-12 w-[2px] bg-[#90B2D2]/20 sm:left-[42px] lg:left-1/2 lg:-translate-x-1/2"
+      class="pointer-events-none absolute bottom-12 left-[30px] top-12 w-[2px] bg-[#9BC0E2]/20 sm:left-[42px] lg:left-1/2 lg:-translate-x-1/2"
     >
       <div
         data-flow-rail-fill
-        class="h-full w-full origin-top bg-[#467CA8]"
+        class="h-full w-full origin-top bg-[#4A83B0]"
         style="transform: scaleY(0.02);"
       ></div>
     </div>
@@ -125,7 +125,7 @@ const stages = [
               data-flow-node
               aria-hidden="true"
               class:list={[
-                'flow-node absolute left-[4px] top-5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-[5px] border border-[#4E6981] bg-[#151F2E] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2',
+                'flow-node absolute left-[4px] top-5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-[5px] border border-[#4E6981] bg-[#25354C] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2',
                 idx === 0 && 'is-active',
               ]}
             >
@@ -136,27 +136,27 @@ const stages = [
             <article
               data-flow-card={isEven ? 'right' : 'left'}
               class:list={[
-                'rounded-xl border border-[#90B2D2]/26 bg-[#1F2E43] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-colors hover:border-[#90B2D2]/50 sm:p-6 lg:col-span-5',
+                'rounded-xl border border-[#9BC0E2]/26 bg-[#2E415C] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] transition-colors hover:border-[#9BC0E2]/50 sm:p-6 lg:col-span-5',
                 isEven ? 'lg:col-start-8 lg:row-start-1' : 'lg:col-start-1 lg:row-start-1',
               ]}
             >
               <div class="flex items-center justify-between gap-3">
-                <span class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#90B2D2]">
+                <span class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9BC0E2]">
                   {stage.eyebrow}
                 </span>
-                <span class="l11-mono text-[11px] text-[#A8B9CC]">{stage.num} / 04</span>
+                <span class="l11-mono text-[11px] text-[#B4C5D8]">{stage.num} / 04</span>
               </div>
 
               <h4 class="l11-display mt-3 text-[21px] font-bold tracking-[-0.015em] text-[#F8FAFC]">
                 {stage.label}
               </h4>
-              <p class="mt-1.5 text-[14px] font-medium text-[#90B2D2]">
+              <p class="mt-1.5 text-[14px] font-medium text-[#9BC0E2]">
                 {stage.summary}
               </p>
 
-              <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[#90B2D2]/18 pt-4">
+              <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[#9BC0E2]/18 pt-4">
                 {stage.keywords.map((kw) => (
-                  <span class="rounded-md border border-[#90B2D2]/24 bg-[#111A28] px-2.5 py-1 text-[11.5px] font-medium text-[#E2E8F0]">
+                  <span class="rounded-md border border-[#9BC0E2]/24 bg-[#172334] px-2.5 py-1 text-[11.5px] font-medium text-[#E2E8F0]">
                     {kw}
                   </span>
                 ))}
@@ -167,15 +167,15 @@ const stages = [
             <div
               data-flow-card={isEven ? 'left' : 'right'}
               class:list={[
-                'rounded-xl border border-[#90B2D2]/26 bg-[#1F2E43] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] sm:p-6 lg:col-span-5',
+                'rounded-xl border border-[#9BC0E2]/26 bg-[#2E415C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-14px_rgba(0,0,0,0.55)] sm:p-6 lg:col-span-5',
                 isEven ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-start-8 lg:row-start-1',
               ]}
             >
-              <div class="mb-4 flex items-center justify-between border-b border-[#90B2D2]/18 pb-2.5">
-                <span class="l11-mono text-[10px] uppercase tracking-[0.14em] text-[#90B2D2]">
+              <div class="mb-4 flex items-center justify-between border-b border-[#9BC0E2]/18 pb-2.5">
+                <span class="l11-mono text-[10px] uppercase tracking-[0.14em] text-[#9BC0E2]">
                   Esquema operativo · {stage.num}
                 </span>
-                <span class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B9CC]">
+                <span class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#B4C5D8]">
                   Flujo real
                 </span>
               </div>
@@ -184,26 +184,26 @@ const stages = [
                 <div class="space-y-3">
                   <div class="grid grid-cols-3 gap-2">
                     {['Correo', 'PDF adjunto', 'Formato'].map((src) => (
-                      <div class="rounded-md border border-[#90B2D2]/22 bg-[#1A283C] px-2.5 py-2 text-center">
+                      <div class="rounded-md border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-2 text-center">
                         <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#E2E8F0]">{src}</span>
                       </div>
                     ))}
                   </div>
-                  <div class="flex items-center justify-center gap-2 text-[#467CA8]" aria-hidden="true">
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
-                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Lectura y extracción</span>
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
+                  <div class="flex items-center justify-center gap-2 text-[#4A83B0]" aria-hidden="true">
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#9BC0E2]">↓ Lectura y extracción</span>
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
                   </div>
-                  <div class="rounded-lg border border-[#467CA8]/70 bg-[#2B6490]/22 px-4 py-3">
-                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Motor documental IA</p>
+                  <div class="rounded-lg border border-[#4A83B0]/70 bg-[#2B6490]/22 px-4 py-3">
+                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#9BC0E2]">Motor documental IA</p>
                     <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Estandarización de campos clave y validación de formato</p>
                   </div>
-                  <div class="flex items-center justify-center gap-2 text-[#90B2D2]" aria-hidden="true">
+                  <div class="flex items-center justify-center gap-2 text-[#9BC0E2]" aria-hidden="true">
                     <span class="l11-mono text-[10px] uppercase tracking-[0.12em]">↓ Registro estructurado en ERP</span>
                   </div>
-                  <div class="flex items-center justify-between rounded-lg border border-[#90B2D2]/35 bg-[#111A28] px-3.5 py-2.5">
+                  <div class="flex items-center justify-between rounded-lg border border-[#9BC0E2]/35 bg-[#172334] px-3.5 py-2.5">
                     <span class="text-[12px] text-[#E2E8F0]">Alta automática sin doble captura</span>
-                    <span class="l11-mono text-[10px] uppercase text-[#90B2D2]">Listo</span>
+                    <span class="l11-mono text-[10px] uppercase text-[#9BC0E2]">Listo</span>
                   </div>
                 </div>
               )}
@@ -211,34 +211,34 @@ const stages = [
               {stage.key === 'despacho' && (
                 <div class="space-y-3">
                   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div class="rounded-lg border border-[#90B2D2]/22 bg-[#1A283C] p-3">
-                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Reglas de negocio</p>
-                      <p class="mt-1 text-[12px] text-[#CBD5E1]">Prioridad, tipo de equipo y restricciones</p>
+                    <div class="rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] p-3">
+                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#9BC0E2]">Reglas de negocio</p>
+                      <p class="mt-1 text-[12px] text-[#D1DCE8]">Prioridad, tipo de equipo y restricciones</p>
                     </div>
-                    <div class="rounded-lg border border-[#90B2D2]/22 bg-[#1A283C] p-3">
-                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Disponibilidad</p>
-                      <p class="mt-1 text-[12px] text-[#CBD5E1]">Flota, operadores y ventanas horarias</p>
+                    <div class="rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] p-3">
+                      <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#9BC0E2]">Disponibilidad</p>
+                      <p class="mt-1 text-[12px] text-[#D1DCE8]">Flota, operadores y ventanas horarias</p>
                     </div>
                   </div>
                   <div class="flex items-center justify-center gap-2" aria-hidden="true">
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
-                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Evaluación</span>
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#9BC0E2]">↓ Evaluación</span>
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
                   </div>
-                  <div class="rounded-lg border border-[#467CA8]/70 bg-[#2B6490]/22 p-3.5">
+                  <div class="rounded-lg border border-[#4A83B0]/70 bg-[#2B6490]/22 p-3.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[12.5px] font-semibold text-[#F8FAFC]">Asignación propuesta</span>
-                      <span class="l11-mono text-[10px] uppercase text-[#90B2D2]">Unidad + Operador</span>
+                      <span class="l11-mono text-[10px] uppercase text-[#9BC0E2]">Unidad + Operador</span>
                     </div>
                     <div class="mt-2.5 flex items-center gap-2">
-                      <span class="h-2 w-2 rounded-[2px] bg-[#467CA8]" aria-hidden="true"></span>
-                      <span class="h-[2px] flex-1 bg-[#90B2D2]/45" aria-hidden="true"></span>
+                      <span class="h-2 w-2 rounded-[2px] bg-[#4A83B0]" aria-hidden="true"></span>
+                      <span class="h-[2px] flex-1 bg-[#9BC0E2]/45" aria-hidden="true"></span>
                       <span class="l11-mono text-[10px] text-[#E2E8F0]">Ruta optimizada</span>
-                      <span class="h-[2px] flex-1 bg-[#90B2D2]/45" aria-hidden="true"></span>
-                      <span class="h-2 w-2 rounded-[2px] bg-[#90B2D2]" aria-hidden="true"></span>
+                      <span class="h-[2px] flex-1 bg-[#9BC0E2]/45" aria-hidden="true"></span>
+                      <span class="h-2 w-2 rounded-[2px] bg-[#9BC0E2]" aria-hidden="true"></span>
                     </div>
                   </div>
-                  <div class="rounded-lg border border-[#90B2D2]/22 bg-[#111A28] px-3.5 py-2.5 text-[12px] text-[#CBD5E1]">
+                  <div class="rounded-lg border border-[#9BC0E2]/22 bg-[#172334] px-3.5 py-2.5 text-[12px] text-[#D1DCE8]">
                     Menor traslado en vacío y control de tiempos desde salida
                   </div>
                 </div>
@@ -247,12 +247,12 @@ const stages = [
               {stage.key === 'validacion' && (
                 <div class="space-y-2.5">
                   {[
-                    { label: 'Disponibilidad del operador', state: 'Verificado', tone: 'text-[#F8FAFC] border-[#90B2D2]/40 bg-[#2B6490]/30' },
-                    { label: 'Compatibilidad del equipo', state: 'Verificado', tone: 'text-[#F8FAFC] border-[#90B2D2]/40 bg-[#2B6490]/30' },
-                    { label: 'Vigencia de citas y permisos', state: 'Control', tone: 'text-[#CBD5E1] border-[#4E6981]/65 bg-[#151F2E]' },
-                    { label: 'Cumplimiento documental', state: 'Bitácora', tone: 'text-[#90B2D2] border-[#90B2D2]/35 bg-[#111A28]' },
+                    { label: 'Disponibilidad del operador', state: 'Verificado', tone: 'text-[#F8FAFC] border-[#9BC0E2]/40 bg-[#2B6490]/30' },
+                    { label: 'Compatibilidad del equipo', state: 'Verificado', tone: 'text-[#F8FAFC] border-[#9BC0E2]/40 bg-[#2B6490]/30' },
+                    { label: 'Vigencia de citas y permisos', state: 'Control', tone: 'text-[#D1DCE8] border-[#4E6981]/65 bg-[#25354C]' },
+                    { label: 'Cumplimiento documental', state: 'Bitácora', tone: 'text-[#9BC0E2] border-[#9BC0E2]/35 bg-[#172334]' },
                   ].map((row) => (
-                    <div class="flex items-center justify-between gap-3 rounded-lg border border-[#90B2D2]/22 bg-[#1A283C] px-3.5 py-2.5">
+                    <div class="flex items-center justify-between gap-3 rounded-lg border border-[#9BC0E2]/22 bg-[#293A52] px-3.5 py-2.5">
                       <span class="text-[12px] text-[#F8FAFC]">{row.label}</span>
                       <span class:list={['l11-mono shrink-0 rounded-md border px-2 py-0.5 text-[9.5px] uppercase tracking-[0.08em]', row.tone]}>
                         {row.state}
@@ -260,10 +260,10 @@ const stages = [
                     </div>
                   ))}
                   <div class="mt-1 grid grid-cols-2 gap-2 pt-1">
-                    <div class="rounded-lg border border-[#90B2D2]/40 bg-[#2B6490]/25 px-3 py-2 text-center">
+                    <div class="rounded-lg border border-[#9BC0E2]/40 bg-[#2B6490]/25 px-3 py-2 text-center">
                       <p class="l11-mono text-[10px] uppercase text-[#F8FAFC]">Cumple → Liberar</p>
                     </div>
-                    <div class="rounded-lg border border-[#90B2D2]/55 bg-[#263850] px-3 py-2 text-center">
+                    <div class="rounded-lg border border-[#9BC0E2]/55 bg-[#374D6B] px-3 py-2 text-center">
                       <p class="l11-mono text-[10px] uppercase text-[#F8FAFC]">Alerta → Documentar</p>
                     </div>
                   </div>
@@ -274,23 +274,23 @@ const stages = [
                 <div class="space-y-3">
                   <div class="grid grid-cols-3 gap-2">
                     {['Tarifas', 'Maniobras', 'Consumos'].map((item) => (
-                      <div class="rounded-md border border-[#90B2D2]/22 bg-[#1A283C] px-2.5 py-2.5 text-center">
+                      <div class="rounded-md border border-[#9BC0E2]/22 bg-[#293A52] px-2.5 py-2.5 text-center">
                         <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#E2E8F0]">{item}</span>
                       </div>
                     ))}
                   </div>
                   <div class="flex items-center justify-center gap-2" aria-hidden="true">
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
-                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Conciliación</span>
-                    <span class="h-px flex-1 bg-[#90B2D2]/24"></span>
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
+                    <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#9BC0E2]">↓ Conciliación</span>
+                    <span class="h-px flex-1 bg-[#9BC0E2]/24"></span>
                   </div>
-                  <div class="rounded-lg border border-[#467CA8]/70 bg-[#2B6490]/22 px-4 py-3">
-                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Expediente trazable</p>
+                  <div class="rounded-lg border border-[#4A83B0]/70 bg-[#2B6490]/22 px-4 py-3">
+                    <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#9BC0E2]">Expediente trazable</p>
                     <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Integración de ingresos, costos y soportes del servicio</p>
                   </div>
-                  <div class="flex items-center justify-between rounded-lg border border-[#90B2D2]/35 bg-[#111A28] px-3.5 py-2.5">
+                  <div class="flex items-center justify-between rounded-lg border border-[#9BC0E2]/35 bg-[#172334] px-3.5 py-2.5">
                     <span class="text-[12px] text-[#E2E8F0]">Sincronizado al módulo contable</span>
-                    <span class="l11-mono text-[10px] uppercase text-[#90B2D2]">Para facturar</span>
+                    <span class="l11-mono text-[10px] uppercase text-[#9BC0E2]">Para facturar</span>
                   </div>
                 </div>
               )}
@@ -310,7 +310,7 @@ const stages = [
     transition: background-color 220ms ease, transform 220ms ease;
   }
   .flow-node.is-active {
-    border-color: #90b2d2;
+    border-color: #9BC0E2;
     background-color: #2b6490;
   }
   .flow-node.is-active span {
@@ -355,9 +355,9 @@ const stages = [
         pill.classList.toggle('border-[#2B6490]', active);
         pill.classList.toggle('bg-[#2B6490]', active);
         pill.classList.toggle('text-white', active);
-        pill.classList.toggle('border-[#90B2D2]/24', !active);
-        pill.classList.toggle('bg-[#111A28]', !active);
-        pill.classList.toggle('text-[#CBD5E1]', !active);
+        pill.classList.toggle('border-[#9BC0E2]/24', !active);
+        pill.classList.toggle('bg-[#172334]', !active);
+        pill.classList.toggle('text-[#D1DCE8]', !active);
       });
     };
 

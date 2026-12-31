@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import DivisionHero from '../components/landing-11/DivisionHero.astro';
-import PromoVideoSlot from '../components/shared/PromoVideoSlot.astro';
+import InfraVideoShowcase from '../components/shared/InfraVideoShowcase.astro';
 import Infrastructure from '../components/landing-11/Infrastructure.astro';
 import MethodologyStrip from '../components/shared/MethodologyStrip.astro';
 import OfficesCerts from '../components/landing-11/OfficesCerts.astro';
@@ -24,11 +24,46 @@ import OtherDivisions from '../components/landing-11/OtherDivisions.astro';
     summary="Nos encargamos de todo para que tu operación no se detenga: diseño, instalación, pruebas Fluke Networks, soporte permanente y cumplimiento REPSE / DC-3."
     chips={['Fluke Networks', 'Panduit', 'Hikvision VASP', 'Cisco · Fortinet · AWS', 'REPSE · DC-3']}
     primaryCtaLabel="Solicitar levantamiento"
-    secondaryCtaLabel="Ver áreas y evidencias"
-    secondaryCtaHref="#contenido"
+    secondaryCtaLabel="Ver video (1:00)"
+    secondaryCtaHref="#video-infraestructura"
+    seamlessBottom
   >
-    <PromoVideoSlot slot="media" theme="dark" compact mode="video" />
+    <div slot="media" class="rounded-2xl border border-[#9BC0E2]/28 bg-[#25354C] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[#9BC0E2]/20 pb-4">
+        <div>
+          <p class="l11-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#9BC0E2]">
+            Respaldo operativo
+          </p>
+          <p class="l11-display mt-0.5 text-xl font-bold text-[#F8FAFC]">Infraestructura Certificada</p>
+        </div>
+        <span class="rounded-md border border-[#4A83B0]/65 bg-[#2B6490]/30 px-2.5 py-1 text-[10.5px] font-semibold text-[#F8FAFC]">
+          REPSE · DC-3
+        </span>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5 text-center">
+        <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3">
+          <p class="l11-display text-xl font-extrabold tabular-nums text-[#F8FAFC]">100%</p>
+          <p class="mt-0.5 text-[11px] text-[#B4C5D8]">Nodos certificados Fluke</p>
+        </div>
+        <div class="rounded-xl border border-[#9BC0E2]/24 bg-[#172334] p-3">
+          <p class="l11-display text-xl font-extrabold tabular-nums text-[#F8FAFC]">8</p>
+          <p class="mt-0.5 text-[11px] text-[#B4C5D8]">Fabricantes oficiales</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[#9BC0E2]/18 pt-4">
+        {['Cableado y fibra', 'CCTV Hikvision', 'Control de acceso', 'AWS y On-Prem'].map((item) => (
+          <span class="rounded-md border border-[#9BC0E2]/28 bg-[#2E415C] px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC]">
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
   </DivisionHero>
+
+  <!-- Predominant full-width cinema video showcase right below hero -->
+  <InfraVideoShowcase />
 
   <div id="contenido" class="scroll-mt-20">
     <Infrastructure eyebrowLabel="01 · Tres divisiones físicas y nube" />

@@ -1,0 +1,319 @@
+---
+import { PROMO_VIDEO } from '../../data/integranet';
+---
+
+<section
+  id="video-infraestructura"
+  class="relative scroll-mt-16 overflow-hidden bg-[#1C293C]"
+  aria-label="Video corporativo de Infraestructura TI Integranet"
+  data-infra-video-root
+>
+  <!-- Subtle architectural triangle texture echoing PDF 2026 in the feathered wings -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0"
+    style="opacity: 0.22; background-image: var(--l11-bg-triangles); background-size: 112px 112px; background-position: center top;"
+  ></div>
+
+  <!-- Full-bleed cinema stage seamlessly dissolved into #1C293C on all four edges -->
+  <div class="iv-stage relative z-[1] flex w-full items-center justify-center overflow-hidden">
+    <!-- Real HTML5 video (loads metadata on idle; plays full 720p w/ audio on click) -->
+    <div
+      data-iv-player-wrap
+      class="iv-player-wrap pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-500"
+      style="opacity: 0; background: radial-gradient(70% 80% at 50% 50%, #0D1520 0%, #141F30 62%, #1C293C 100%);"
+    >
+      <video
+        data-iv-player
+        playsinline
+        preload="metadata"
+        poster={PROMO_VIDEO.poster}
+        class="h-full max-h-full w-full max-w-[1360px] object-contain"
+      >
+        <source src={PROMO_VIDEO.src} type="video/mp4" />
+        Tu navegador no soporta la reproducción de video HTML5.
+      </video>
+    </div>
+
+    <!-- Idle Cinema Cover -->
+    <div
+      data-iv-cover
+      class="iv-cover absolute inset-0 z-20 flex cursor-pointer flex-col items-center justify-center px-6 pt-16 pb-20 text-center transition-opacity duration-500 sm:py-20"
+      style="opacity: 1;"
+      role="button"
+      tabindex="0"
+      aria-label="Reproducir video de presentación de Infraestructura TI (1:00)"
+    >
+      <!-- Cinematic backdrop image with restrained Ken Burns motion -->
+      <img
+        src={PROMO_VIDEO.poster}
+        alt="Centro de datos y cableado estructurado certificado por Integranet"
+        width="1600"
+        height="1200"
+        loading="eager"
+        decoding="async"
+        class="iv-backdrop pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      <!-- Core atmospheric vignette for crisp legibility -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(62% 68% at 50% 50%, rgba(19, 28, 43, 0.38) 0%, rgba(22, 33, 49, 0.68) 65%, rgba(28, 41, 60, 0.92) 100%);"
+      ></div>
+
+      <!-- Seamless TOP dissolve into DivisionHero (#1C293C) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-44"
+        style="background: linear-gradient(180deg, #1C293C 0%, rgba(28, 41, 60, 0.88) 22%, rgba(28, 41, 60, 0.42) 58%, transparent 100%);"
+      ></div>
+
+      <!-- Seamless BOTTOM dissolve into Infrastructure (#1C293C) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-44"
+        style="background: linear-gradient(0deg, #1C293C 0%, rgba(28, 41, 60, 0.92) 22%, rgba(28, 41, 60, 0.46) 58%, transparent 100%);"
+      ></div>
+
+      <!-- Seamless LEFT & RIGHT side vignettes on wide viewports -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-44 lg:w-64"
+        style="background: linear-gradient(90deg, #1C293C 0%, rgba(28, 41, 60, 0.65) 38%, transparent 100%);"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-44 lg:w-64"
+        style="background: linear-gradient(270deg, #1C293C 0%, rgba(28, 41, 60, 0.65) 38%, transparent 100%);"
+      ></div>
+
+      <!-- Subtle floating hairline guides framing the focal viewport (no hard box edges) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-10 mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-[#9BC0E2]/26 to-transparent sm:top-14"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-10 mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-[#9BC0E2]/22 to-transparent sm:bottom-14"
+      ></div>
+
+      <!-- Centered monumental Softtek-style play button + display statement -->
+      <div class="relative z-10 flex max-w-4xl flex-col items-center">
+        <p class="l11-eyebrow !text-[#9BC0E2]">
+          <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
+          <span>Video corporativo · Infraestructura TI</span>
+        </p>
+
+        <!-- Large circular play trigger with subtle concentric pulse ring -->
+        <div class="relative mt-7 flex items-center justify-center sm:mt-9">
+          <span
+            aria-hidden="true"
+            class="iv-ring pointer-events-none absolute h-20 w-20 rounded-full border border-[#9BC0E2]/45 sm:h-24 sm:w-24"
+          ></span>
+          <span
+            aria-hidden="true"
+            class="iv-ring-outer pointer-events-none absolute h-28 w-28 rounded-full border border-[#9BC0E2]/22 sm:h-32 sm:w-32"
+          ></span>
+          <span class="iv-play-btn relative flex h-20 w-20 items-center justify-center rounded-full border border-[#9BC0E2]/60 bg-[#2B6490] text-white transition-[transform,background-color,border-color] duration-300 sm:h-24 sm:w-24">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="ml-1 transition-transform duration-300 sm:h-9 sm:w-9"
+              aria-hidden="true"
+            >
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- Monumental editorial statement -->
+        <h2 class="l11-display mt-8 text-[clamp(1.85rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.028em] text-[#F8FAFC]/95 sm:mt-10">
+          Infraestructura que <span class="text-[#9BC0E2]">sí funciona.</span>
+        </h2>
+        <p class="mt-3 max-w-[48ch] text-[14px] leading-relaxed text-[#D1DCE8]/90 sm:text-[15.5px]">
+          Conectividad, fibra óptica, certificación Fluke Networks y seguridad electrónica en operación real.
+        </p>
+
+        <!-- Clean inline playback hint pill right beneath copy (harmonized with page canvas, clear of WhatsApp) -->
+        <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-[#9BC0E2]/28 bg-[#172334]/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#D1DCE8]">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#9BC0E2]" aria-hidden="true"></span>
+            Reproducir con audio
+          </span>
+          <span aria-hidden="true" class="text-[#9BC0E2]/45">·</span>
+          <span class="tabular-nums text-[#9BC0E2]">HD · 1:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal top-right controls visible while playing -->
+    <div
+      data-iv-active-bar
+      class="pointer-events-none absolute right-4 top-4 z-30 flex items-center gap-2 transition-opacity duration-300 sm:right-6 sm:top-6"
+      style="opacity: 0;"
+    >
+      <button
+        type="button"
+        data-iv-fullscreen
+        class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#9BC0E2]/35 bg-[#131C2B]/88 px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+        Pantalla completa
+      </button>
+      <button
+        type="button"
+        data-iv-reset
+        class="pointer-events-auto cursor-pointer rounded-lg border border-[#9BC0E2]/35 bg-[#131C2B]/88 px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+      >
+        Volver ✕
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .iv-stage {
+    aspect-ratio: 16 / 9;
+    min-height: 440px;
+    max-height: min(82vh, 780px);
+  }
+
+  @keyframes iv-drift {
+    0% {
+      transform: scale(1.03);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes iv-pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.44);
+      opacity: 0;
+    }
+  }
+
+  .iv-backdrop {
+    animation: iv-drift 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .iv-ring {
+    animation: iv-pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .iv-cover:hover .iv-play-btn,
+  .iv-cover:focus-visible .iv-play-btn {
+    transform: scale(1.08);
+    background-color: #3674a3;
+    border-color: #f8fafc;
+  }
+
+  .iv-cover:hover .iv-play-btn svg,
+  .iv-cover:focus-visible .iv-play-btn svg {
+    transform: scale(1.06);
+  }
+
+  .iv-cover:focus-visible {
+    outline: 2px solid #9bc0e2;
+    outline-offset: -4px;
+  }
+
+  /* Active playing state (backed up inline by JS so CSS cascade never hides the player) */
+  [data-infra-video-root].is-playing .iv-cover {
+    pointer-events: none;
+  }
+
+  [data-infra-video-root].is-playing .iv-player-wrap {
+    pointer-events: auto;
+  }
+
+  [data-infra-video-root].is-playing [data-iv-active-bar] {
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iv-backdrop,
+    .iv-ring {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-infra-video-root]').forEach((root) => {
+    const cover = root.querySelector<HTMLElement>('[data-iv-cover]');
+    const playerWrap = root.querySelector<HTMLElement>('[data-iv-player-wrap]');
+    const activeBar = root.querySelector<HTMLElement>('[data-iv-active-bar]');
+    const video = root.querySelector<HTMLVideoElement>('[data-iv-player]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-iv-reset]');
+    const fsBtn = root.querySelector<HTMLButtonElement>('[data-iv-fullscreen]');
+    if (!cover || !playerWrap || !video) return;
+
+    const setPlayingUI = (playing: boolean) => {
+      root.classList.toggle('is-playing', playing);
+      cover.style.opacity = playing ? '0' : '1';
+      cover.style.pointerEvents = playing ? 'none' : 'auto';
+      playerWrap.style.opacity = playing ? '1' : '0';
+      playerWrap.style.pointerEvents = playing ? 'auto' : 'none';
+      if (activeBar) {
+        activeBar.style.opacity = playing ? '1' : '0';
+        activeBar.style.pointerEvents = playing ? 'auto' : 'none';
+      }
+      video.controls = playing;
+    };
+
+    const startPlayback = async () => {
+      setPlayingUI(true);
+      try {
+        await video.play();
+      } catch {
+        // Keep native controls ready if browser blocks unmuted autoplay
+      }
+    };
+
+    const stopPlayback = () => {
+      video.pause();
+      setPlayingUI(false);
+    };
+
+    cover.addEventListener('click', startPlayback);
+    cover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startPlayback();
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      stopPlayback();
+      video.currentTime = 0;
+    });
+
+    fsBtn?.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (video.requestFullscreen) {
+        video.requestFullscreen().catch(() => {});
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      stopPlayback();
+      video.currentTime = 0;
+    });
+  });
+</script>

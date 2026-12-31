@@ -13,6 +13,7 @@ interface Props {
   primaryCtaHref?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  seamlessBottom?: boolean;
 }
 
 const {
@@ -27,10 +28,11 @@ const {
   primaryCtaHref = '#contacto',
   secondaryCtaLabel = 'Ver detalles',
   secondaryCtaHref = '#contenido',
+  seamlessBottom = false,
 } = Astro.props;
 ---
 
-<section class="l11-hero border-b border-[#9BC0E2]/18">
+<section class:list={['l11-hero', !seamlessBottom && 'border-b border-[#9BC0E2]/18']}>
   <div class="l11-hero-texture" aria-hidden="true"></div>
   <div class="l11-hero-art" aria-hidden="true"></div>
   <div class="l11-hero-scrim" aria-hidden="true"></div>
@@ -106,4 +108,11 @@ const {
       </div>
     </div>
   </div>
+
+  {seamlessBottom && (
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-16 bg-gradient-to-b from-transparent to-[#1C293C]"
+    ></div>
+  )}
 </section>

@@ -1,10 +1,11 @@
 ---
 import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section
   id="l11-oficinas"
-  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[68px]"
+  class="border-b border-[#90B2D2]/15 bg-[#0D111A] py-14 sm:py-16 lg:py-[72px]"
 >
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <!-- Section Header -->
@@ -22,36 +23,151 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
         </h2>
       </div>
       <div class="lg:col-span-5 lg:text-right">
-        <p class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[44ch]">
+        <p data-pixzelle-fade class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[44ch]">
           {COMPANY.aboutShort}
         </p>
       </div>
     </div>
 
-    <!-- Galería editorial: solo fotografía real (fachada y equipo) -->
-    <div data-stagger class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12">
+    <!-- Galería editorial: aspect-[16/10] limpio sin badge tapando rostros + visor con zoom 1.75x -->
+    <div
+      data-stagger
+      data-office-gallery
+      data-office-items={JSON.stringify(OFFICE_GALLERY)}
+      class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12"
+    >
       {OFFICE_GALLERY.map((photo, idx) => {
-        const spanClass = 'md:col-span-6';
         const objectPos = idx === 1 ? 'object-top' : 'object-center';
 
         return (
-          <figure class:list={['flex flex-col border border-[#90B2D2]/16 bg-[#131C2B] overflow-hidden', spanClass]}>
-            <div class="relative aspect-[16/11] md:aspect-auto md:h-[260px] w-full overflow-hidden bg-[#090D14]" data-clip-reveal>
+          <figure class="group flex flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/16 bg-[#101724] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/44 md:col-span-6">
+            <button
+              type="button"
+              data-office-open={idx}
+              aria-label={`Ampliar fotografía: ${photo.title}`}
+              class="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#090D14] text-left"
+              data-clip-reveal
+            >
               <img
                 src={photo.src}
                 alt={photo.title}
                 loading="eager"
                 decoding="async"
-                class:list={['h-full w-full object-cover', objectPos]}
+                class:list={[
+                  'h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]',
+                  objectPos,
+                ]}
               />
-            </div>
-            <figcaption class="border-t border-[#90B2D2]/12 px-4 py-3.5">
-              <p class="l11-display text-[14.5px] font-bold text-[#F8FAFC]">{photo.title}</p>
-              <p class="mt-0.5 text-[12.5px] leading-snug text-[#94A3B8]">{photo.caption}</p>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-[#090D14]/0 transition-colors duration-300 group-hover:bg-[#090D14]/18"
+              ></span>
+              <!-- Hover-only top-right pill (never occludes collaborators at rest) -->
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg border border-[#90B2D2]/40 bg-[#0D111A]/88 px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              >
+                Ampliar ↗
+              </span>
+            </button>
+            <figcaption class="flex items-center justify-between gap-4 border-t border-[#90B2D2]/12 px-5 py-4">
+              <div class="min-w-0">
+                <p class="l11-display text-[14.5px] font-bold text-[#F8FAFC]">{photo.title}</p>
+                <p class="mt-0.5 text-[12.5px] leading-snug text-[#94A3B8]">{photo.caption}</p>
+              </div>
+              <button
+                type="button"
+                data-office-open={idx}
+                class="shrink-0 cursor-pointer rounded-lg border border-[#90B2D2]/24 bg-[#0B1019] px-3 py-1.5 text-[11.5px] font-semibold text-[#90B2D2] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] hover:text-white"
+              >
+                Ampliar ↗
+              </button>
             </figcaption>
           </figure>
         );
       })}
+    </div>
+
+    <!-- Fullscreen Lightbox Modal with 1x / 1.75x Zoom Toggle -->
+    <div
+      data-office-modal
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fotografía ampliada de oficinas y equipo Integranet"
+      class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#070B12]/94 p-4 sm:p-8"
+    >
+      <div class="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/22 bg-[#0D111A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#90B2D2]/15 px-4 py-3 sm:px-5">
+          <div class="min-w-0">
+            <p data-office-modal-title class="l11-display truncate text-[14px] font-bold text-[#F8FAFC]">
+              {OFFICE_GALLERY[0].title}
+            </p>
+            <p data-office-modal-caption class="truncate text-[12px] text-[#94A3B8]">
+              {OFFICE_GALLERY[0].caption}
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              data-office-zoom-toggle
+              aria-pressed="false"
+              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#131C2B] px-3 py-1.5 text-[11.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197]"
+            >
+              Zoom 1.75x
+            </button>
+            <span
+              data-office-modal-counter
+              class="l11-display rounded-lg border border-[#90B2D2]/22 bg-[#131C2B] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]"
+            >
+              01 / {pad(OFFICE_GALLERY.length)}
+            </span>
+            <button
+              type="button"
+              data-office-close
+              aria-label="Cerrar imagen ampliada"
+              class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#131C2B] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197]"
+            >
+              Cerrar ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex-1 bg-[#070B12]">
+          <!-- Scroll container with m-auto on image so 1.75x zoom never clips top/left edges -->
+          <div
+            data-office-stage
+            class="flex max-h-[78vh] min-h-[280px] w-full overflow-auto p-3 sm:p-5"
+          >
+            <img
+              data-office-modal-img
+              src={OFFICE_GALLERY[0].src}
+              alt={OFFICE_GALLERY[0].title}
+              data-zoomed="false"
+              class="m-auto block max-h-[74vh] w-auto max-w-full cursor-zoom-in rounded-lg object-contain transition-[width,max-width] duration-200"
+            />
+          </div>
+          <button
+            type="button"
+            data-office-prev
+            aria-label="Foto anterior"
+            class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:left-4"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-office-next
+            aria-label="Siguiente foto"
+            class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:right-4"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Certifications & Mission/Vision -->
@@ -62,7 +178,7 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
           <h3 class="l11-display text-[19px] font-bold text-[#F8FAFC]">
             Certificaciones, cámaras y registros
           </h3>
-          <span class="l11-mono text-[11px] uppercase tracking-[0.12em] text-[#90B2D2]">
+          <span class="l11-display text-[11px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
             {CERTIFICATIONS.length} acreditaciones
           </span>
         </div>
@@ -70,7 +186,7 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
         <ul class="grid grid-cols-1 gap-x-8 gap-y-0 sm:grid-cols-2">
           {CERTIFICATIONS.map((cert, i) => (
             <li class="flex items-start gap-3 border-b border-[#90B2D2]/12 py-3.5 text-[13.5px] leading-[1.55] text-[#CBD5E1]">
-              <span class="l11-mono mt-0.5 shrink-0 text-[11px] font-medium text-[#90B2D2]">
+              <span class="l11-display mt-0.5 shrink-0 text-[11px] font-bold tabular-nums text-[#90B2D2]">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span>{cert}</span>
@@ -80,9 +196,9 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
       </div>
 
       <!-- Mission & Vision Steel Rule Summary -->
-      <div class="lg:col-span-4 flex flex-col justify-center gap-6 border-t border-[#90B2D2]/18 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8" data-reveal>
+      <div class="flex flex-col justify-center gap-6 border-t border-[#90B2D2]/18 pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0" data-reveal>
         <div class="border-l-2 border-[#4E6981] pl-4">
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#90B2D2]">
             Misión
           </p>
           <p class="mt-1.5 text-[13.5px] leading-[1.65] text-[#CBD5E1]">
@@ -91,7 +207,7 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
         </div>
 
         <div class="border-l-2 border-[#90B2D2] pl-4">
-          <p class="l11-mono text-[10.5px] uppercase tracking-[0.14em] text-[#90B2D2]">
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#90B2D2]">
             Visión
           </p>
           <p class="mt-1.5 text-[13.5px] leading-[1.65] text-[#CBD5E1]">
@@ -102,3 +218,98 @@ import { COMPANY, OFFICE_GALLERY, CERTIFICATIONS } from '../../data/integranet';
     </div>
   </div>
 </section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-office-gallery]');
+  const modal = document.querySelector<HTMLElement>('[data-office-modal]');
+
+  if (gallery && modal) {
+    const items: Array<{ src: string; title: string; caption: string }> = JSON.parse(
+      gallery.dataset.officeItems || '[]'
+    );
+    if (items.length) {
+      document.body.appendChild(modal);
+
+      const modalImg = modal.querySelector<HTMLImageElement>('[data-office-modal-img]');
+      const modalTitle = modal.querySelector<HTMLElement>('[data-office-modal-title]');
+      const modalCaption = modal.querySelector<HTMLElement>('[data-office-modal-caption]');
+      const modalCounter = modal.querySelector<HTMLElement>('[data-office-modal-counter]');
+      const zoomBtn = modal.querySelector<HTMLButtonElement>('[data-office-zoom-toggle]');
+      const closeBtn = modal.querySelector<HTMLButtonElement>('[data-office-close]');
+      const prevBtn = modal.querySelector<HTMLButtonElement>('[data-office-prev]');
+      const nextBtn = modal.querySelector<HTMLButtonElement>('[data-office-next]');
+
+      let current = 0;
+      let zoomed = false;
+      const pad = (n: number) => String(n).padStart(2, '0');
+
+      const applyZoom = (nextZoom: boolean) => {
+        zoomed = nextZoom;
+        if (modalImg) {
+          modalImg.dataset.zoomed = String(zoomed);
+          modalImg.classList.toggle('max-h-[74vh]', !zoomed);
+          modalImg.classList.toggle('max-w-full', !zoomed);
+          modalImg.classList.toggle('w-auto', !zoomed);
+          modalImg.classList.toggle('cursor-zoom-in', !zoomed);
+          modalImg.classList.toggle('cursor-zoom-out', zoomed);
+          modalImg.classList.toggle('w-[175%]', zoomed);
+          modalImg.classList.toggle('max-w-none', zoomed);
+          modalImg.classList.toggle('h-auto', zoomed);
+        }
+        if (zoomBtn) {
+          zoomBtn.setAttribute('aria-pressed', String(zoomed));
+          zoomBtn.textContent = zoomed ? 'Zoom 1x' : 'Zoom 1.75x';
+        }
+      };
+
+      const render = (idx: number) => {
+        current = (idx + items.length) % items.length;
+        const item = items[current];
+        applyZoom(false);
+        if (modalImg) {
+          modalImg.src = item.src;
+          modalImg.alt = item.title;
+        }
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalCaption) modalCaption.textContent = item.caption;
+        if (modalCounter) modalCounter.textContent = `${pad(current + 1)} / ${pad(items.length)}`;
+      };
+
+      const open = (idx: number) => {
+        render(idx);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
+      };
+
+      const close = () => {
+        applyZoom(false);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      gallery.querySelectorAll<HTMLButtonElement>('[data-office-open]').forEach((btn) => {
+        btn.addEventListener('click', () => open(Number(btn.dataset.officeOpen || '0')));
+      });
+
+      zoomBtn?.addEventListener('click', () => applyZoom(!zoomed));
+      modalImg?.addEventListener('click', () => applyZoom(!zoomed));
+      prevBtn?.addEventListener('click', () => render(current - 1));
+      nextBtn?.addEventListener('click', () => render(current + 1));
+      closeBtn?.addEventListener('click', close);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') render(current - 1);
+        if (e.key === 'ArrowRight') render(current + 1);
+      });
+    }
+  }
+</script>

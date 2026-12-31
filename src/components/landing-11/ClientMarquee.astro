@@ -13,50 +13,58 @@ const rowTwo = CLIENTS.slice(midpoint);
   class="l11-triangles-band l11-triangles-subtle border-b border-[#90B2D2]/15 py-9 sm:py-11"
 >
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <p class="l11-eyebrow">
         <span class="l11-chevrons" aria-hidden="true">&gt;&gt;&gt;&gt;</span>
         <span>Empresas e instituciones que respaldan nuestro trabajo</span>
       </p>
-      <p class="l11-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+      <p class="l11-display text-[11.5px] font-semibold tracking-[0.03em] text-[#94A3B8]">
         {CLIENTS.length} marcas destacadas · 3 divisiones
       </p>
     </div>
   </div>
 
-  <!-- GPU-composited dual-row marquee (no CSS mask-image pass; static edge scrims) -->
-  <div class="ig-marquee-wrapper relative w-full overflow-hidden space-y-3 sm:space-y-4">
+  <!-- Continuous GPU-composited dual-row marquee (never stops on hover; spotlight + tooltip on hovered logo) -->
+  <div class="ig-marquee-wrapper relative w-full overflow-hidden space-y-1 sm:space-y-2">
     <!-- Lightweight edge fade scrims instead of expensive per-frame mask-image -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 sm:w-28 bg-gradient-to-r from-[#0D111A] via-[#0D111A]/80 to-transparent"
+      class="pointer-events-none absolute inset-y-0 left-0 z-30 w-14 sm:w-28 bg-gradient-to-r from-[#0D111A] via-[#0D111A]/80 to-transparent"
     ></div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 sm:w-28 bg-gradient-to-l from-[#0D111A] via-[#0D111A]/80 to-transparent"
+      class="pointer-events-none absolute inset-y-0 right-0 z-30 w-14 sm:w-28 bg-gradient-to-l from-[#0D111A] via-[#0D111A]/80 to-transparent"
     ></div>
 
     <!-- Row 1: Leftward -->
-    <div class="ig-marquee-viewport" style="--ig-marquee-duration: 52s;">
-      <div class="ig-marquee-group ig-marquee-group-left gap-10 pr-10 sm:gap-14 sm:pr-14 py-1.5">
+    <div class="ig-marquee-viewport pt-3 pb-7" style="--ig-marquee-duration: 52s;">
+      <div class="ig-marquee-group ig-marquee-group-left gap-8 pr-8 sm:gap-12 sm:pr-12">
         {rowOne.map((client) => (
-          <div class="flex h-11 w-[132px] shrink-0 items-center justify-center sm:h-12 sm:w-[144px]">
+          <div
+            title={`${client.name} — ${client.sector}`}
+            class="ig-marquee-item flex h-14 w-[136px] shrink-0 items-center justify-center px-2.5 sm:h-16 sm:w-[152px]"
+          >
             <img
               src={client.src}
               alt={`${client.name} (${client.sector})`}
-              title={`${client.name} — ${client.sector}`}
               loading="eager"
               decoding="async"
               width="144"
               height="48"
-              class="max-h-8 max-w-[126px] w-auto object-contain opacity-80 sm:max-h-9 sm:max-w-[138px]"
+              class="max-h-8 max-w-[122px] w-auto object-contain opacity-85 sm:max-h-9 sm:max-w-[134px]"
             />
+            <span
+              aria-hidden="true"
+              class="ig-marquee-label absolute -bottom-5 left-1/2 z-40 whitespace-nowrap border border-[#90B2D2]/35 bg-[#090D14] px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC]"
+            >
+              {client.name}
+            </span>
           </div>
         ))}
       </div>
-      <div class="ig-marquee-group ig-marquee-group-left gap-10 pr-10 sm:gap-14 sm:pr-14 py-1.5" aria-hidden="true">
+      <div class="ig-marquee-group ig-marquee-group-left gap-8 pr-8 sm:gap-12 sm:pr-12" aria-hidden="true">
         {rowOne.map((client) => (
-          <div class="flex h-11 w-[132px] shrink-0 items-center justify-center sm:h-12 sm:w-[144px]">
+          <div class="ig-marquee-item flex h-14 w-[136px] shrink-0 items-center justify-center px-2.5 sm:h-16 sm:w-[152px]">
             <img
               src={client.src}
               alt=""
@@ -64,34 +72,45 @@ const rowTwo = CLIENTS.slice(midpoint);
               decoding="async"
               width="144"
               height="48"
-              class="max-h-8 max-w-[126px] w-auto object-contain opacity-80 sm:max-h-9 sm:max-w-[138px]"
+              class="max-h-8 max-w-[122px] w-auto object-contain opacity-85 sm:max-h-9 sm:max-w-[134px]"
             />
+            <span class="ig-marquee-label absolute -bottom-5 left-1/2 z-40 whitespace-nowrap border border-[#90B2D2]/35 bg-[#090D14] px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC]">
+              {client.name}
+            </span>
           </div>
         ))}
       </div>
     </div>
 
     <!-- Row 2: Rightward -->
-    <div class="ig-marquee-viewport" style="--ig-marquee-duration: 58s;">
-      <div class="ig-marquee-group ig-marquee-group-right gap-10 pr-10 sm:gap-14 sm:pr-14 py-1.5">
+    <div class="ig-marquee-viewport pt-3 pb-7" style="--ig-marquee-duration: 58s;">
+      <div class="ig-marquee-group ig-marquee-group-right gap-8 pr-8 sm:gap-12 sm:pr-12">
         {rowTwo.map((client) => (
-          <div class="flex h-11 w-[132px] shrink-0 items-center justify-center sm:h-12 sm:w-[144px]">
+          <div
+            title={`${client.name} — ${client.sector}`}
+            class="ig-marquee-item flex h-14 w-[136px] shrink-0 items-center justify-center px-2.5 sm:h-16 sm:w-[152px]"
+          >
             <img
               src={client.src}
               alt={`${client.name} (${client.sector})`}
-              title={`${client.name} — ${client.sector}`}
               loading="eager"
               decoding="async"
               width="144"
               height="48"
-              class="max-h-8 max-w-[126px] w-auto object-contain opacity-80 sm:max-h-9 sm:max-w-[138px]"
+              class="max-h-8 max-w-[122px] w-auto object-contain opacity-85 sm:max-h-9 sm:max-w-[134px]"
             />
+            <span
+              aria-hidden="true"
+              class="ig-marquee-label absolute -bottom-5 left-1/2 z-40 whitespace-nowrap border border-[#90B2D2]/35 bg-[#090D14] px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC]"
+            >
+              {client.name}
+            </span>
           </div>
         ))}
       </div>
-      <div class="ig-marquee-group ig-marquee-group-right gap-10 pr-10 sm:gap-14 sm:pr-14 py-1.5" aria-hidden="true">
+      <div class="ig-marquee-group ig-marquee-group-right gap-8 pr-8 sm:gap-12 sm:pr-12" aria-hidden="true">
         {rowTwo.map((client) => (
-          <div class="flex h-11 w-[132px] shrink-0 items-center justify-center sm:h-12 sm:w-[144px]">
+          <div class="ig-marquee-item flex h-14 w-[136px] shrink-0 items-center justify-center px-2.5 sm:h-16 sm:w-[152px]">
             <img
               src={client.src}
               alt=""
@@ -99,8 +118,11 @@ const rowTwo = CLIENTS.slice(midpoint);
               decoding="async"
               width="144"
               height="48"
-              class="max-h-8 max-w-[126px] w-auto object-contain opacity-80 sm:max-h-9 sm:max-w-[138px]"
+              class="max-h-8 max-w-[122px] w-auto object-contain opacity-85 sm:max-h-9 sm:max-w-[134px]"
             />
+            <span class="ig-marquee-label absolute -bottom-5 left-1/2 z-40 whitespace-nowrap border border-[#90B2D2]/35 bg-[#090D14] px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC]">
+              {client.name}
+            </span>
           </div>
         ))}
       </div>

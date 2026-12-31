@@ -7,5 +7,8 @@ export default defineConfig({
   base: '/',
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText'],
+    },
   },
 });

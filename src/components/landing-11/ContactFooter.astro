@@ -105,7 +105,7 @@ const interestOptions = [
                   type="button"
                   id="l11-copy-email"
                   data-email={CONTACT.email}
-                  class="l11-mono inline-flex items-center gap-1.5 border border-white/45 bg-[#0D111A]/30 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0D111A]/65 cursor-pointer"
+                  class="l11-mono inline-flex items-center gap-1.5 rounded-md border border-white/45 bg-[#0D111A]/30 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0D111A]/65 cursor-pointer"
                 >
                   <span id="l11-copy-label">Copiar</span>
                 </button>
@@ -143,7 +143,7 @@ const interestOptions = [
         </div>
 
         <!-- Embedded Google Maps -->
-        <div class="relative z-10 mt-6 overflow-hidden border border-white/30 bg-[#0D111A]">
+        <div class="relative z-10 mt-6 overflow-hidden rounded-xl border border-white/30 bg-[#0D111A]">
           <iframe
             title="Ubicación de Integranet en Ensenada, Baja California"
             src={CONTACT.mapsEmbedUrl}
@@ -157,12 +157,12 @@ const interestOptions = [
       </aside>
 
       <!-- Right (7 cols): Clean dark validated contact form -->
-      <div class="border border-[#90B2D2]/20 bg-[#131C2B] p-6 sm:p-8 lg:col-span-7" data-reveal>
+      <div class="rounded-2xl border border-[#90B2D2]/18 bg-[#101724] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8 lg:col-span-7" data-reveal>
         <div class="border-b border-[#90B2D2]/15 pb-4">
           <h3 class="l11-display text-xl font-bold text-[#F8FAFC]">
             Solicitar cotización o sesión técnica
           </h3>
-          <p class="mt-1 text-[13.5px] text-[#94A3B8]">
+          <p data-pixzelle-fade class="mt-1 text-[13.5px] text-[#94A3B8]">
             Cuéntanos tu problemática: diseñamos la solución, implementamos y te brindamos seguimiento y consultoría permanente desde Ensenada, B.C.
           </p>
         </div>
@@ -285,7 +285,7 @@ const interestOptions = [
             id="l11-form-success"
             role="status"
             aria-live="polite"
-            class="hidden border border-[#90B2D2]/40 bg-[#0D111A] p-4 text-[13.5px] text-[#E2E8F0]"
+            class="hidden rounded-xl border border-[#90B2D2]/35 bg-[#0D111A] p-4 text-[13.5px] text-[#E2E8F0]"
           >
             <p class="font-semibold text-[#90B2D2]">Solicitud validada correctamente (vista previa de demo).</p>
             <p class="mt-1 text-[#CBD5E1]">

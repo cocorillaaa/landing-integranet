@@ -67,26 +67,23 @@ const palette = {
         <p class:list={['l11-mono text-[11px] font-semibold uppercase tracking-[0.14em]', palette.eyebrow]}>
           &gt;&gt;&gt;&gt; Acompañamiento integral · De principio a fin
         </p>
-        <h3 class:list={['l11-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
+        <h3 data-blur-reveal class:list={['l11-display mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight', palette.heading]}>
           No solo entregamos tecnología: resolvemos, diseñamos, implementamos y te acompañamos de forma permanente.
         </h3>
       </div>
-      <p class:list={['text-sm leading-relaxed lg:col-span-5 lg:text-right lg:ml-auto lg:max-w-[44ch]', palette.lead]}>
+      <p data-pixzelle-fade class:list={['text-sm leading-relaxed lg:col-span-5 lg:text-right lg:ml-auto lg:max-w-[44ch]', palette.lead]}>
         Cada proyecto de infraestructura, software ERP/POS o agentes de IA sigue un ciclo claro con seguimiento y consultoría continua.
       </p>
     </div>
 
     <div
       data-stagger
-      class:list={[
-        'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px border',
-        palette.grid,
-      ]}
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       {METHODOLOGY_STAGES.map((stage, idx) => {
         const pct = Math.round(((idx + 1) / METHODOLOGY_STAGES.length) * 100);
         return (
-          <article class:list={['relative flex h-full flex-col overflow-hidden p-6 transition-colors', palette.card]}>
+          <article class="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/16 bg-[#111927] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-colors hover:border-[#90B2D2]/34 hover:bg-[#162133]">
             <!-- Progressive top phase bar (25% / 50% / 75% / 100%) -->
             <div class:list={['absolute inset-x-0 top-0 h-[3px]', palette.track]} aria-hidden="true">
               <div class="h-full bg-[#0F6197]" style={`width: ${pct}%;`}></div>
@@ -115,7 +112,7 @@ const palette = {
               {stage.summary}
             </p>
             <div class="relative z-10 mt-5 flex items-center gap-2 border-t border-[#90B2D2]/12 pt-3">
-              <span class="h-1.5 w-1.5 bg-[#0F6197]" aria-hidden="true"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0F6197]" aria-hidden="true"></span>
               <span class:list={['l11-mono text-[10px] uppercase tracking-[0.1em] opacity-80', palette.num]}>
                 {idx === METHODOLOGY_STAGES.length - 1 ? 'Ciclo permanente' : `Paso ${stage.step} → ${String(idx + 2).padStart(2, '0')}`}
               </span>

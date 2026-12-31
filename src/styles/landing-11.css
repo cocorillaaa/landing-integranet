@@ -183,10 +183,21 @@
   z-index: -3;
 }
 
-/* Architectural hairline cards */
+/* Matte specular bento surface cards */
+.landing-11 .l11-bento-card {
+  border-radius: 16px;
+  background-color: #101724;
+  border: 1px solid rgba(144, 178, 210, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+/* Concentric hairline cards */
 .landing-11 .l11-card {
+  border-radius: 16px;
   background-color: var(--l11-surface);
   border: 1px solid var(--l11-rule);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
@@ -237,7 +248,7 @@
   color: var(--l11-ink-strong);
 }
 
-/* Buttons — crisp 2px architectural radius, solid flat tones.
+/* Buttons — crisp 8px concentric radius, solid flat tones.
    Primary CTA reproduces the deep corporate blue highlight bars of the 2026 PDF. */
 .landing-11 .l11-btn-primary {
   display: inline-flex;
@@ -251,7 +262,7 @@
   font-size: 0.875rem;
   letter-spacing: 0.01em;
   border: 1px solid var(--l11-blue);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 0.78rem 1.35rem;
   transition: background-color 160ms ease, border-color 160ms ease;
   white-space: nowrap;
@@ -282,7 +293,7 @@
   font-weight: 600;
   font-size: 0.875rem;
   border: 1px solid rgba(226, 232, 240, 0.3);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 0.78rem 1.35rem;
   transition: border-color 160ms ease, background-color 160ms ease;
   white-space: nowrap;
@@ -297,8 +308,11 @@
 .landing-11 .l11-pillar-card {
   position: relative;
   overflow: hidden;
-  background-color: #131c2b;
-  transition: background-color 200ms ease, border-color 200ms ease;
+  border-radius: 16px;
+  background-color: #101724;
+  border: 1px solid rgba(144, 178, 210, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .landing-11 .l11-pillar-card::before {
@@ -330,7 +344,9 @@
 }
 
 .landing-11 .l11-pillar-card:hover {
-  background-color: #172235;
+  background-color: #151f30;
+  border-color: rgba(144, 178, 210, 0.38);
+  transform: translateY(-2px);
 }
 
 .landing-11 .l11-pillar-card:hover::before {
@@ -361,79 +377,175 @@
   white-space: nowrap;
 }
 
-/* Partner tiles — uniform dark housing so Hikvision, Fortinet & red-bg Lenovo align cleanly */
+/* Partner tiles — recalibrated optical sizing + matte ambient hover (no neon) */
+.landing-11 .l11-partner-grid:hover .l11-partner-tile {
+  opacity: 0.45;
+}
+
 .landing-11 .l11-partner-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
   background-color: #0d111a;
   border: 1px solid rgba(144, 178, 210, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 108px;
-  padding: 1.15rem 1rem 0.9rem;
-  transition: border-color 160ms ease;
+  min-height: 136px;
+  padding: 1.5rem 1.2rem 1.05rem;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
-.landing-11 .l11-partner-tile:hover {
-  border-color: rgba(144, 178, 210, 0.42);
+.landing-11 .l11-partner-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background-color: var(--l11-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Optical sizing calibrated to each PNG's natural aspect ratio & transparent padding */
+.landing-11 .l11-partner-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at 50% 0%, rgba(15, 97, 151, 0.28), transparent 72%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-11 .l11-partner-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-11 .l11-partner-grid .l11-partner-tile:hover {
+  opacity: 1;
+  transform: translateY(-5px);
+  border-color: rgba(144, 178, 210, 0.52);
+  background-color: #131c2b;
+  z-index: 2;
+}
+
+.landing-11 .l11-partner-tile:hover::before,
+.landing-11 .l11-partner-tile:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.landing-11 .l11-partner-tile img {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease, opacity 220ms ease;
+}
+
+.landing-11 .l11-partner-tile .l11-partner-role {
+  transition: color 200ms ease;
+}
+
+.landing-11 .l11-partner-tile:hover .l11-partner-role {
+  color: #f8fafc;
+}
+
+/* Optical sizing computed from each PNG's exact alpha bounding box (PIL) inside h-[82px] container */
 .landing-11 .l11-partner-img-hikvision {
-  height: 54px;
-  max-width: 120px;
+  height: 74px;
+  max-width: none;
   width: auto;
   object-fit: contain;
-  transform: scale(1.62);
-  filter: brightness(1.26) contrast(1.06);
+  transform: translateY(-2px) scale(1.68);
+  filter: brightness(1.24) contrast(1.06);
 }
+.landing-11 .l11-partner-tile:hover .l11-partner-img-hikvision {
+  transform: translateY(-2px) scale(1.82);
+}
+
+/* cisco.png has 106px empty bottom margin vs 1px top margin -> shift down +33px to center visible ink */
 .landing-11 .l11-partner-img-cisco {
-  height: 48px;
-  max-width: 100px;
+  height: 82px;
+  max-width: none;
   width: auto;
   object-fit: contain;
-  transform: scale(1.24);
+  transform: translate(-1px, 33px) scale(1.55);
 }
+.landing-11 .l11-partner-tile:hover .l11-partner-img-cisco {
+  transform: translate(-1px, 33px) scale(1.68);
+}
+
 .landing-11 .l11-partner-img-panduit {
-  height: 27px;
-  max-width: 140px;
+  height: 42px;
+  max-width: none;
   width: auto;
   object-fit: contain;
+  transform: translateY(1px) scale(1.15);
 }
+.landing-11 .l11-partner-tile:hover .l11-partner-img-panduit {
+  transform: translateY(1px) scale(1.24);
+}
+
 .landing-11 .l11-partner-img-aws {
-  height: 36px;
-  max-width: 118px;
+  height: 50px;
+  max-width: 150px;
   width: auto;
   object-fit: contain;
 }
 .landing-11 .l11-partner-img-unifi {
-  height: 38px;
-  max-width: 80px;
+  height: 72px;
+  max-width: none;
   width: auto;
   object-fit: contain;
+  transform: translateY(-2px) scale(1.45);
 }
+.landing-11 .l11-partner-tile:hover .l11-partner-img-unifi {
+  transform: translateY(-2px) scale(1.58);
+}
+
 .landing-11 .l11-partner-img-fortinet {
-  height: 26px;
-  max-width: 146px;
+  height: 44px;
+  max-width: none;
   width: auto;
   object-fit: contain;
+  transform: scale(1.18);
 }
+.landing-11 .l11-partner-tile:hover .l11-partner-img-fortinet {
+  transform: scale(1.28);
+}
+
 .landing-11 .l11-partner-img-dell {
-  height: 28px;
-  max-width: 142px;
+  height: 38px;
+  max-width: 186px;
   width: auto;
   object-fit: contain;
 }
 .landing-11 .l11-partner-img-lenovo {
-  height: 28px;
-  max-width: 112px;
+  height: 38px;
+  max-width: 150px;
   width: auto;
   object-fit: contain;
+  border-radius: 3px;
+  opacity: 0.88;
+}
+
+.landing-11 .l11-partner-tile:hover .l11-partner-img-aws,
+.landing-11 .l11-partner-tile:hover .l11-partner-img-dell,
+.landing-11 .l11-partner-tile:hover .l11-partner-img-lenovo {
+  opacity: 1;
+  transform: scale(1.09);
 }
 
 /* Steel panel honoring Page 9 of the 2026 PDF */
 .landing-11 .l11-steel-panel {
   position: relative;
+  border-radius: 16px;
   background-color: var(--l11-steel);
   color: #f8fafc;
   overflow: hidden;
@@ -444,7 +556,7 @@
   width: 100%;
   background-color: #0d111a;
   border: 1px solid rgba(144, 178, 210, 0.22);
-  border-radius: 2px;
+  border-radius: 8px;
   color: #f8fafc;
   font-family: var(--l11-font-body);
   font-size: 0.9rem;
@@ -473,6 +585,7 @@
 
 /* Protect SplitText masked words descenders without clipping accents */
 .landing-11 [data-blur-hero],
-.landing-11 [data-blur-reveal] {
+.landing-11 [data-blur-reveal],
+.landing-11 [data-pixzelle-fade] {
   text-wrap: wrap;
 }

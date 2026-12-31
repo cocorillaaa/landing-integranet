@@ -13,121 +13,43 @@ const panelClass =
     ? 'border-[#CBD5E1] bg-[#0D111A]'
     : theme === 'slate'
       ? 'border-[#4E6981]/60 bg-[#141D2B]'
-      : 'border-[#90B2D2]/25 bg-[#0D111A]';
+      : 'border-[#90B2D2]/18 bg-[#0B1019] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]';
 
 const captionClass = theme === 'light' ? 'text-[#475569]' : 'text-[#CBD5E1]';
 const hasVideo = Boolean(PROMO_VIDEO.src);
 const slides = PROMO_VIDEO.slides;
-const intervalMs = PROMO_VIDEO.carouselIntervalMs ?? 3000;
+
+// Split into 2 balanced columns (3 real field photos each) for vertical opposite scrolling
+const colOne = slides.filter((_, idx) => idx % 2 === 0).map((s, k) => ({ ...s, origIndex: k * 2 }));
+const colTwo = slides.filter((_, idx) => idx % 2 === 1).map((s, k) => ({ ...s, origIndex: k * 2 + 1 }));
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <!--
   Panel editorial del hero.
   Con archivo de video: reproductor nativo con su ficha.
-  Sin archivo: carrusel de fotografías reales de campo rotando cada 3 segundos
-  con transición suave, barra de progreso por slide y pausa al pasar el cursor.
+  Sin archivo: muro vertical animado de 2 columnas con todas las fotografías reales
+  en movimiento opuesto (hover con zoom y ficha + clic para pantalla completa).
 -->
 <div
-  class:list={['w-full border p-2.5 sm:p-3', panelClass]}
-  data-hero-carousel={!hasVideo ? 'true' : undefined}
-  data-interval={!hasVideo ? String(intervalMs) : undefined}
-  style={`--hero-slide-duration: ${intervalMs}ms;`}
+  class:list={['w-full rounded-2xl border p-2.5 sm:p-3', panelClass]}
+  data-hero-wall={!hasVideo ? 'true' : undefined}
 >
-  <div class="relative aspect-video w-full overflow-hidden border border-[#90B2D2]/15 bg-[#090D14]">
-    {hasVideo ? (
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        poster={PROMO_VIDEO.poster}
-        class="h-full w-full object-cover"
-      >
-        <source src={PROMO_VIDEO.src} type="video/mp4" />
-        Tu navegador no soporta la reproducción de video HTML5.
-      </video>
-    ) : (
-      <>
-        {slides.map((slide, idx) => (
-          <img
-            src={slide.src}
-            alt={slide.alt}
-            loading="eager"
-            fetchpriority={idx === 0 ? 'high' : 'auto'}
-            decoding="async"
-            data-carousel-slide={idx}
-            data-active={idx === 0 ? 'true' : 'false'}
-            aria-hidden={idx === 0 ? 'false' : 'true'}
-            class="hero-carousel-img absolute inset-0 h-full w-full object-cover object-center"
-          />
-        ))}
-
-        <!-- Subtle bottom dark scrim so slide counter/controls read clearly -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090D14]/80 via-[#090D14]/30 to-transparent"
-        ></div>
-
-        <!-- Prev / Next architectural buttons (visible on hover/focus or touch) -->
-        <div class="pointer-events-none absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-between px-2.5">
-          <span
-            data-carousel-counter
-            class="pointer-events-auto border border-[#90B2D2]/30 bg-[#0D111A]/88 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-[0.06em] tabular-nums text-[#F8FAFC]"
-          >
-            01 / {String(slides.length).padStart(2, '0')}
-          </span>
-          <div class="pointer-events-auto flex items-center gap-1">
-            <button
-              type="button"
-              data-carousel-prev
-              aria-label="Imagen anterior"
-              class="flex h-7 w-7 cursor-pointer items-center justify-center border border-[#90B2D2]/30 bg-[#0D111A]/85 text-[#E2E8F0] transition-colors hover:border-[#90B2D2] hover:bg-[#0F6197] hover:text-white"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              data-carousel-next
-              aria-label="Siguiente imagen"
-              class="flex h-7 w-7 cursor-pointer items-center justify-center border border-[#90B2D2]/30 bg-[#0D111A]/85 text-[#E2E8F0] transition-colors hover:border-[#90B2D2] hover:bg-[#0F6197] hover:text-white"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </>
-    )}
-  </div>
-
-  <!-- Progress indicator segments (1 per slide) -->
-  {!hasVideo && (
-    <div
-      class="mt-2.5 grid gap-1.5"
-      style={`grid-template-columns: repeat(${slides.length}, minmax(0, 1fr));`}
-      role="tablist"
-      aria-label="Seleccionar fotografía de obra en sitio"
-    >
-      {slides.map((slide, idx) => (
-        <button
-          type="button"
-          role="tab"
-          aria-selected={idx === 0 ? 'true' : 'false'}
-          aria-label={`Ver imagen ${idx + 1}: ${slide.title}`}
-          data-carousel-dot={idx}
-          class="hero-carousel-bar relative h-[3px] w-full cursor-pointer overflow-hidden bg-[#90B2D2]/18"
+  {hasVideo ? (
+    <>
+      <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[#90B2D2]/15 bg-[#090D14]">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={PROMO_VIDEO.poster}
+          class="h-full w-full object-cover"
         >
-          <span class="hero-carousel-bar-fill block h-full w-full origin-left bg-[#0F6197]" aria-hidden="true"></span>
-        </button>
-      ))}
-    </div>
-  )}
-
-  <div class="mt-2.5 flex items-start justify-between gap-4 border-t border-[#90B2D2]/15 px-1 pt-2.5">
-    {hasVideo ? (
-      <>
+          <source src={PROMO_VIDEO.src} type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+      <div class="mt-3 flex items-start justify-between gap-4 border-t border-[#90B2D2]/15 px-1 pt-2.5">
         <div>
           <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#90B2D2]">
             {PROMO_VIDEO.eyebrow}
@@ -136,30 +58,278 @@ const intervalMs = PROMO_VIDEO.carouselIntervalMs ?? 3000;
             {PROMO_VIDEO.title}
           </p>
         </div>
-        <span class="l11-display shrink-0 border border-[#4E6981] bg-[#131C2B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#E2E8F0]">
+        <span class="l11-display shrink-0 rounded-md border border-[#4E6981] bg-[#131C2B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#E2E8F0]">
           {PROMO_VIDEO.format}
         </span>
-      </>
-    ) : (
-      <div class="relative min-h-[42px] w-full">
-        {slides.map((slide, idx) => (
-          <div
-            data-carousel-caption={idx}
-            data-active={idx === 0 ? 'true' : 'false'}
-            aria-hidden={idx === 0 ? 'false' : 'true'}
-            class="hero-carousel-caption"
-          >
-            <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.08em] tabular-nums text-[#90B2D2]">
-              {slide.eyebrow}
-            </p>
-            <p class="mt-0.5 text-[12.5px] leading-snug text-[#CBD5E1]">
-              {slide.title}
-            </p>
-          </div>
-        ))}
       </div>
-    )}
-  </div>
+    </>
+  ) : (
+    <>
+      <div class="hero-wall-frame relative grid h-[300px] grid-cols-2 gap-2.5 overflow-hidden rounded-xl bg-[#090D14] p-2 sm:h-[380px] lg:h-[416px]">
+        <!-- Subtle top/bottom fade scrims (zero mask-image GPU pass) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#090D14] via-[#090D14]/65 to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-[#090D14] via-[#090D14]/65 to-transparent"
+        ></div>
+
+        <!-- Column 1: Scrolls UP -->
+        <div class="hero-wall-col overflow-hidden">
+          <div class="hero-wall-group hero-wall-up flex flex-col gap-2.5 pb-2.5">
+            {colOne.map((slide) => (
+              <button
+                type="button"
+                data-wall-open={slide.origIndex}
+                aria-label={`Ampliar fotografía: ${slide.title}`}
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="eager"
+                  decoding="async"
+                  class="hero-wall-img h-full w-full object-cover object-center"
+                />
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    Ampliar
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                      {slide.eyebrow}
+                    </span>
+                    <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
+                      {slide.title}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div class="hero-wall-group hero-wall-up flex flex-col gap-2.5 pb-2.5" aria-hidden="true">
+            {colOne.map((slide) => (
+              <button
+                type="button"
+                tabindex="-1"
+                data-wall-open={slide.origIndex}
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+              >
+                <img
+                  src={slide.src}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  class="hero-wall-img h-full w-full object-cover object-center"
+                />
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    Ampliar
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                      {slide.eyebrow}
+                    </span>
+                    <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
+                      {slide.title}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Column 2: Scrolls DOWN -->
+        <div class="hero-wall-col overflow-hidden">
+          <div class="hero-wall-group hero-wall-down flex flex-col gap-2.5 pb-2.5">
+            {colTwo.map((slide) => (
+              <button
+                type="button"
+                data-wall-open={slide.origIndex}
+                aria-label={`Ampliar fotografía: ${slide.title}`}
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="eager"
+                  decoding="async"
+                  class="hero-wall-img h-full w-full object-cover object-center"
+                />
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    Ampliar
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                      {slide.eyebrow}
+                    </span>
+                    <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
+                      {slide.title}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div class="hero-wall-group hero-wall-down flex flex-col gap-2.5 pb-2.5" aria-hidden="true">
+            {colTwo.map((slide) => (
+              <button
+                type="button"
+                tabindex="-1"
+                data-wall-open={slide.origIndex}
+                class="hero-wall-card group relative block aspect-[4/3] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-[#90B2D2]/18 bg-[#0D111A] text-left"
+              >
+                <img
+                  src={slide.src}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  class="hero-wall-img h-full w-full object-cover object-center"
+                />
+                <span class="hero-wall-overlay absolute inset-0 flex flex-col justify-between bg-[#090D14]/0 p-2.5">
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-[#90B2D2]/40 bg-[#0D111A]/90 px-2 py-0.5 text-[10px] font-semibold text-[#F8FAFC] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    Ampliar
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span class="translate-y-2 rounded-md border border-[#90B2D2]/20 bg-[#090D14]/88 px-2 py-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">
+                      {slide.eyebrow}
+                    </span>
+                    <span class="mt-0.5 block line-clamp-2 text-[11px] font-medium leading-tight text-[#F8FAFC]">
+                      {slide.title}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact footer caption -->
+      <div class="mt-2.5 flex items-center justify-between gap-3 border-t border-[#90B2D2]/15 px-1 pt-2.5">
+        <div>
+          <p class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#90B2D2]">
+            Evidencias reales en sitio
+          </p>
+          <p class="mt-0.5 text-[12px] text-[#CBD5E1]">
+            {slides.length} instalaciones certificadas · Clic para pantalla completa
+          </p>
+        </div>
+        <button
+          type="button"
+          data-wall-open="0"
+          class="shrink-0 cursor-pointer rounded-lg border border-[#90B2D2]/25 bg-[#131C2B] px-3 py-1.5 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] hover:text-white"
+        >
+          Ver galería
+        </button>
+      </div>
+
+      <!-- Fullscreen Lightbox Modal -->
+      <div
+        data-wall-modal
+        role="dialog"
+        aria-modal="true"
+        aria-label="Galería de fotografías en pantalla completa"
+        data-slides={JSON.stringify(slides)}
+        class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#070B12]/94 p-4 sm:p-8"
+      >
+        <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#90B2D2]/22 bg-[#0D111A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <!-- Modal Header -->
+          <div class="flex items-center justify-between gap-4 border-b border-[#90B2D2]/15 px-4 py-3 sm:px-5">
+            <div class="min-w-0">
+              <p data-wall-modal-eyebrow class="l11-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#90B2D2]">
+                {slides[0].eyebrow}
+              </p>
+              <p data-wall-modal-title class="mt-0.5 truncate text-[13.5px] font-semibold text-[#F8FAFC]">
+                {slides[0].title}
+              </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-2.5">
+              <span
+                data-wall-modal-counter
+                class="l11-display rounded-lg border border-[#90B2D2]/25 bg-[#131C2B] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]"
+              >
+                01 / {pad(slides.length)}
+              </span>
+              <button
+                type="button"
+                data-wall-close
+                aria-label="Cerrar galería"
+                class="cursor-pointer rounded-lg border border-[#90B2D2]/28 bg-[#131C2B] px-3 py-1.5 text-[11.5px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197]"
+              >
+                Cerrar ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Image Stage -->
+          <div class="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-[#070B12] p-2 sm:p-4">
+            <img
+              data-wall-modal-img
+              src={slides[0].src}
+              alt={slides[0].alt}
+              class="max-h-[72vh] w-auto max-w-full rounded-lg object-contain"
+            />
+            <button
+              type="button"
+              data-wall-prev
+              aria-label="Fotografía anterior"
+              class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:left-4"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-wall-next
+              aria-label="Siguiente fotografía"
+              class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-[#90B2D2]/35 bg-[#0D111A]/90 text-[#F8FAFC] transition-colors hover:border-[#0F6197] hover:bg-[#0F6197] sm:right-4"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Modal Thumbnails Strip -->
+          <div class="grid grid-cols-6 gap-1.5 border-t border-[#90B2D2]/15 bg-[#090D14] p-2.5 sm:gap-2 sm:p-3">
+            {slides.map((slide, idx) => (
+              <button
+                type="button"
+                data-wall-thumb={idx}
+                aria-label={`Ver ${slide.title}`}
+                class:list={[
+                  'relative aspect-[16/10] cursor-pointer overflow-hidden rounded-md border transition-[border-color,opacity]',
+                  idx === 0
+                    ? 'border-[#0F6197] opacity-100'
+                    : 'border-[#90B2D2]/18 opacity-55 hover:opacity-90',
+                ]}
+              >
+                <img src={slide.src} alt="" class="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  )}
 </div>
 
 {!compact && !hasVideo && (
@@ -170,171 +340,166 @@ const intervalMs = PROMO_VIDEO.carouselIntervalMs ?? 3000;
 )}
 
 <style>
-  .hero-carousel-img {
-    opacity: 0;
-    transform: scale(1.035);
-    transition: opacity 650ms ease, transform 3200ms ease-out;
-    pointer-events: none;
-  }
-  .hero-carousel-img[data-active='true'] {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 1;
-  }
-
-  .hero-carousel-caption {
-    opacity: 0;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity 320ms ease;
-  }
-  .hero-carousel-caption[data-active='true'] {
-    opacity: 1;
-    position: relative;
-    pointer-events: auto;
-  }
-
-  .hero-carousel-bar-fill {
-    transform: scaleX(0);
-    background-color: #90b2d2;
-  }
-  .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
-    background-color: #0f6197;
-    animation: hero-bar-progress var(--hero-slide-duration, 3000ms) linear forwards;
-  }
-  [data-hero-carousel][data-paused='true'] .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
-    animation-play-state: paused;
-  }
-  .hero-carousel-bar[data-passed='true'] .hero-carousel-bar-fill {
-    transform: scaleX(1);
-    background-color: #4e6981;
-    animation: none;
-  }
-
-  @keyframes hero-bar-progress {
+  @keyframes hero-wall-scroll-up {
     from {
-      transform: scaleX(0);
+      transform: translate3d(0, 0, 0);
     }
     to {
-      transform: scaleX(1);
+      transform: translate3d(0, -100%, 0);
     }
+  }
+
+  @keyframes hero-wall-scroll-down {
+    from {
+      transform: translate3d(0, -100%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-wall-frame {
+    contain: layout style paint;
+  }
+
+  .hero-wall-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .hero-wall-group {
+    flex: 0 0 auto;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .hero-wall-up {
+    animation: hero-wall-scroll-up 26s linear infinite;
+  }
+
+  .hero-wall-down {
+    animation: hero-wall-scroll-down 30s linear infinite;
+  }
+
+  /* Pause column gently on hover/focus so selecting & clicking any photo feels effortless */
+  .hero-wall-col:hover .hero-wall-group,
+  .hero-wall-col:focus-within .hero-wall-group {
+    animation-play-state: paused;
+  }
+
+  .hero-wall-img {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-wall-card {
+    transition: border-color 220ms ease;
+  }
+
+  .hero-wall-card:hover {
+    border-color: rgba(144, 178, 210, 0.72);
+    z-index: 2;
+  }
+
+  .hero-wall-card:hover .hero-wall-img {
+    transform: scale(1.06);
+  }
+
+  .hero-wall-card:hover .hero-wall-overlay {
+    background-color: rgba(9, 13, 20, 0.25);
+  }
+
+  .hero-wall-overlay {
+    transition: background-color 220ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-carousel-img {
-      transition: none;
-      transform: none;
-    }
-    .hero-carousel-bar[aria-selected='true'] .hero-carousel-bar-fill {
+    .hero-wall-up,
+    .hero-wall-down {
       animation: none;
-      transform: scaleX(1);
+    }
+    .hero-wall-col {
+      overflow-y: auto;
     }
   }
 </style>
 
 <script>
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-hero-wall="true"]').forEach((root) => {
+    const modal = root.querySelector<HTMLElement>('[data-wall-modal]');
+    if (!modal) return;
 
-  document.querySelectorAll<HTMLElement>('[data-hero-carousel="true"]').forEach((root) => {
-    const slides = Array.from(root.querySelectorAll<HTMLImageElement>('[data-carousel-slide]'));
-    const captions = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-caption]'));
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
-    const counter = root.querySelector<HTMLElement>('[data-carousel-counter]');
-    const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-    const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    const intervalMs = Number(root.dataset.interval || '3000');
+    const slides: Array<{ src: string; alt: string; eyebrow: string; title: string }> = JSON.parse(
+      modal.dataset.slides || '[]'
+    );
+    if (!slides.length) return;
 
-    if (slides.length < 2) return;
+    const modalImg = modal.querySelector<HTMLImageElement>('[data-wall-modal-img]');
+    const modalEyebrow = modal.querySelector<HTMLElement>('[data-wall-modal-eyebrow]');
+    const modalTitle = modal.querySelector<HTMLElement>('[data-wall-modal-title]');
+    const modalCounter = modal.querySelector<HTMLElement>('[data-wall-modal-counter]');
+    const closeBtn = modal.querySelector<HTMLButtonElement>('[data-wall-close]');
+    const prevBtn = modal.querySelector<HTMLButtonElement>('[data-wall-prev]');
+    const nextBtn = modal.querySelector<HTMLButtonElement>('[data-wall-next]');
+    const thumbs = Array.from(modal.querySelectorAll<HTMLButtonElement>('[data-wall-thumb]'));
+
+    // Move modal directly under <body> so Hero's isolation / stacking context never clips it
+    document.body.appendChild(modal);
 
     let current = 0;
-    let remaining = intervalMs;
-    let timerStart = 0;
-    let timerId: number | null = null;
-    let paused = false;
-
     const pad = (n: number) => String(n).padStart(2, '0');
 
-    const clearTimer = () => {
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-        timerId = null;
+    const render = (idx: number) => {
+      current = (idx + slides.length) % slides.length;
+      const slide = slides[current];
+      if (modalImg) {
+        modalImg.src = slide.src;
+        modalImg.alt = slide.alt;
       }
-    };
-
-    const scheduleNext = (delay: number) => {
-      clearTimer();
-      if (prefersReduced || paused) return;
-      timerStart = performance.now();
-      remaining = delay;
-      timerId = window.setTimeout(() => {
-        show((current + 1) % slides.length);
-      }, delay);
-    };
-
-    const restartBar = (dot: HTMLButtonElement) => {
-      const fill = dot.querySelector<HTMLElement>('.hero-carousel-bar-fill');
-      if (!fill) return;
-      fill.style.animation = 'none';
-      // Force reflow once only on slide switch (every 3s) so bar restarts smoothly
-      void fill.offsetWidth;
-      fill.style.animation = '';
-    };
-
-    const show = (index: number) => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((img, i) => {
+      if (modalEyebrow) modalEyebrow.textContent = slide.eyebrow;
+      if (modalTitle) modalTitle.textContent = slide.title;
+      if (modalCounter) modalCounter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+      thumbs.forEach((t, i) => {
         const active = i === current;
-        img.setAttribute('data-active', String(active));
-        img.setAttribute('aria-hidden', String(!active));
+        t.classList.toggle('border-[#0F6197]', active);
+        t.classList.toggle('opacity-100', active);
+        t.classList.toggle('border-[#90B2D2]/18', !active);
+        t.classList.toggle('opacity-55', !active);
       });
-      captions.forEach((cap, i) => {
-        const active = i === current;
-        cap.setAttribute('data-active', String(active));
-        cap.setAttribute('aria-hidden', String(!active));
-      });
-      dots.forEach((dot, i) => {
-        const active = i === current;
-        dot.setAttribute('aria-selected', String(active));
-        dot.setAttribute('data-passed', String(i < current));
-        if (active) restartBar(dot);
-      });
-      if (counter) counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
-      scheduleNext(intervalMs);
     };
 
-    const pause = () => {
-      if (paused || prefersReduced) return;
-      paused = true;
-      root.setAttribute('data-paused', 'true');
-      const elapsed = performance.now() - timerStart;
-      remaining = Math.max(200, remaining - elapsed);
-      clearTimer();
+    const open = (idx: number) => {
+      render(idx);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
     };
 
-    const resume = () => {
-      if (!paused || prefersReduced) return;
-      paused = false;
-      root.removeAttribute('data-paused');
-      scheduleNext(remaining);
+    const close = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
     };
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => show(i));
-    });
-    prevBtn?.addEventListener('click', () => show(current - 1));
-    nextBtn?.addEventListener('click', () => show(current + 1));
-
-    root.addEventListener('mouseenter', pause);
-    root.addEventListener('mouseleave', resume);
-    root.addEventListener('focusin', pause);
-    root.addEventListener('focusout', resume);
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) pause();
-      else resume();
+    root.querySelectorAll<HTMLButtonElement>('[data-wall-open]').forEach((btn) => {
+      btn.addEventListener('click', () => open(Number(btn.dataset.wallOpen || '0')));
     });
 
-    if (!prefersReduced) scheduleNext(intervalMs);
+    thumbs.forEach((t, i) => t.addEventListener('click', () => render(i)));
+    prevBtn?.addEventListener('click', () => render(current - 1));
+    nextBtn?.addEventListener('click', () => render(current + 1));
+    closeBtn?.addEventListener('click', close);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') render(current - 1);
+      if (e.key === 'ArrowRight') render(current + 1);
+    });
   });
 </script>

@@ -76,7 +76,10 @@ const stages = [
 
 <section
   data-agent-workflow
-  class:list={['l11-flow border border-[#90B2D2]/18 bg-[#0B1017]', className]}
+  class:list={[
+    'l11-flow overflow-hidden rounded-2xl border border-[#90B2D2]/16 bg-[#0B1017] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]',
+    className,
+  ]}
   aria-label="Flujo operativo automatizado en cuatro etapas"
 >
   <!-- Cabecera con accesos rápidos a cada etapa -->
@@ -87,11 +90,12 @@ const stages = [
         <span>Agentes de IA en operación · Desplazamiento interactivo</span>
       </p>
       <h3
+        data-blur-reveal
         class="l11-display mt-3 text-[clamp(1.4rem,2.3vw,1.95rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#F8FAFC]"
       >
-        Del documento entrante al ERP, <span class="l11-hl">sin captura manual</span>
+        Del documento entrante al ERP, <span class="text-[#90B2D2] sm:whitespace-nowrap">sin captura manual</span>
       </h3>
-      <p class="mt-3 text-[14px] leading-[1.6] text-[#94A3B8]">
+      <p data-pixzelle-fade class="mt-3 text-[14px] leading-[1.6] text-[#94A3B8]">
         Desliza para recorrer las cuatro etapas alternadas de un flujo real: diseñamos las reglas, las integramos a tus sistemas y monitoreamos cada agente de forma permanente.
       </p>
     </div>
@@ -102,7 +106,7 @@ const stages = [
           href={`#l11-flow-stage-${stage.key}`}
           data-flow-jump={idx}
           class:list={[
-            'flow-jump-pill l11-mono inline-flex items-center gap-1.5 border px-3 py-1.5 text-[11px] font-medium transition-colors',
+            'flow-jump-pill l11-mono inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-medium transition-colors',
             idx === 0
               ? 'border-[#0F6197] bg-[#0F6197] text-white'
               : 'border-[#90B2D2]/20 bg-[#0D111A] text-[#94A3B8] hover:border-[#90B2D2]/50 hover:text-white',
@@ -116,20 +120,21 @@ const stages = [
   </div>
 
   <!-- Timeline alternado con riel central animado por scroll -->
-  <div class="relative px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-    <!-- Riel vertical base (izquierda en móvil, centrado en escritorio) -->
+  <div class="relative px-5 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+    <!-- Riel vertical base (medido en JS exactamente entre el centro del nodo 01 y el nodo 04) -->
     <div
+      data-flow-rail-track
       aria-hidden="true"
-      class="pointer-events-none absolute bottom-10 left-[30px] top-10 w-[2px] bg-[#90B2D2]/16 sm:left-[42px] lg:left-1/2 lg:-translate-x-1/2"
+      class="pointer-events-none absolute bottom-12 left-[30px] top-12 w-[2px] bg-[#90B2D2]/16 sm:left-[42px] lg:left-1/2 lg:-translate-x-1/2"
     >
       <div
         data-flow-rail-fill
         class="h-full w-full origin-top bg-[#0F6197]"
-        style="transform: scaleY(0.15);"
+        style="transform: scaleY(0.02);"
       ></div>
     </div>
 
-    <div class="relative space-y-10 lg:space-y-14">
+    <div class="relative space-y-8 lg:space-y-10">
       {stages.map((stage, idx) => {
         const isEven = idx % 2 === 1;
         return (
@@ -144,18 +149,18 @@ const stages = [
               data-flow-node
               aria-hidden="true"
               class:list={[
-                'flow-node absolute left-[4px] top-5 z-10 flex h-[22px] w-[22px] items-center justify-center border border-[#4E6981] bg-[#0B1017] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2',
+                'flow-node absolute left-[4px] top-5 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-[5px] border border-[#4E6981] bg-[#0B1017] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2',
                 idx === 0 && 'is-active',
               ]}
             >
-              <span class="h-2 w-2 bg-[#4E6981] transition-colors"></span>
+              <span class="h-2 w-2 rounded-[2px] bg-[#4E6981] transition-colors"></span>
             </div>
 
             <!-- Columna de contenido editorial (alterna izquierda / derecha en escritorio) -->
             <article
               data-flow-card={isEven ? 'right' : 'left'}
               class:list={[
-                'border border-[#90B2D2]/16 bg-[#111927] p-6 sm:p-7 transition-colors hover:border-[#90B2D2]/35 lg:col-span-5',
+                'rounded-xl border border-[#90B2D2]/15 bg-[#111927] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-colors hover:border-[#90B2D2]/34 sm:p-6 lg:col-span-5',
                 isEven ? 'lg:col-start-8 lg:row-start-1' : 'lg:col-start-1 lg:row-start-1',
               ]}
             >
@@ -190,7 +195,7 @@ const stages = [
             <div
               data-flow-card={isEven ? 'left' : 'right'}
               class:list={[
-                'border border-[#90B2D2]/18 bg-[#0E1523] p-5 sm:p-6 lg:col-span-5',
+                'rounded-xl border border-[#90B2D2]/16 bg-[#0E1523] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] sm:p-6 lg:col-span-5',
                 isEven ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-start-8 lg:row-start-1',
               ]}
             >
@@ -207,7 +212,7 @@ const stages = [
                 <div class="space-y-3">
                   <div class="grid grid-cols-3 gap-2">
                     {['Correo', 'PDF adjunto', 'Formato'].map((src) => (
-                      <div class="border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2 text-center">
+                      <div class="rounded-md border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2 text-center">
                         <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#CBD5E1]">{src}</span>
                       </div>
                     ))}
@@ -217,14 +222,14 @@ const stages = [
                     <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Lectura y extracción</span>
                     <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
                   </div>
-                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
+                  <div class="rounded-lg border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
                     <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Motor documental IA</p>
                     <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Estandarización de campos clave y validación de formato</p>
                   </div>
                   <div class="flex items-center justify-center gap-2 text-[#90B2D2]" aria-hidden="true">
                     <span class="l11-mono text-[10px] uppercase tracking-[0.12em]">↓ Registro estructurado en ERP</span>
                   </div>
-                  <div class="flex items-center justify-between border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
+                  <div class="flex items-center justify-between rounded-lg border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
                     <span class="text-[12px] text-[#E2E8F0]">Alta automática sin doble captura</span>
                     <span class="l11-mono text-[10px] uppercase text-[#86CEB0]">Listo</span>
                   </div>
@@ -234,11 +239,11 @@ const stages = [
               {stage.key === 'despacho' && (
                 <div class="space-y-3">
                   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div class="border border-[#90B2D2]/18 bg-[#131C2B] p-3">
+                    <div class="rounded-lg border border-[#90B2D2]/18 bg-[#131C2B] p-3">
                       <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Reglas de negocio</p>
                       <p class="mt-1 text-[12px] text-[#CBD5E1]">Prioridad, tipo de equipo y restricciones</p>
                     </div>
-                    <div class="border border-[#90B2D2]/18 bg-[#131C2B] p-3">
+                    <div class="rounded-lg border border-[#90B2D2]/18 bg-[#131C2B] p-3">
                       <p class="l11-mono text-[10px] uppercase tracking-[0.1em] text-[#90B2D2]">Disponibilidad</p>
                       <p class="mt-1 text-[12px] text-[#CBD5E1]">Flota, operadores y ventanas horarias</p>
                     </div>
@@ -248,20 +253,20 @@ const stages = [
                     <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Evaluación</span>
                     <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
                   </div>
-                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 p-3.5">
+                  <div class="rounded-lg border border-[#0F6197]/70 bg-[#0F6197]/16 p-3.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[12.5px] font-semibold text-[#F8FAFC]">Asignación propuesta</span>
                       <span class="l11-mono text-[10px] uppercase text-[#90B2D2]">Unidad + Operador</span>
                     </div>
                     <div class="mt-2.5 flex items-center gap-2">
-                      <span class="h-2 w-2 bg-[#0F6197]" aria-hidden="true"></span>
+                      <span class="h-2 w-2 rounded-[2px] bg-[#0F6197]" aria-hidden="true"></span>
                       <span class="h-[2px] flex-1 bg-[#90B2D2]/40" aria-hidden="true"></span>
                       <span class="l11-mono text-[10px] text-[#CBD5E1]">Ruta optimizada</span>
                       <span class="h-[2px] flex-1 bg-[#90B2D2]/40" aria-hidden="true"></span>
-                      <span class="h-2 w-2 bg-[#86CEB0]" aria-hidden="true"></span>
+                      <span class="h-2 w-2 rounded-[2px] bg-[#86CEB0]" aria-hidden="true"></span>
                     </div>
                   </div>
-                  <div class="border border-[#90B2D2]/14 bg-[#0D111A] px-3.5 py-2.5 text-[12px] text-[#CBD5E1]">
+                  <div class="rounded-lg border border-[#90B2D2]/14 bg-[#0D111A] px-3.5 py-2.5 text-[12px] text-[#CBD5E1]">
                     Menor traslado en vacío y control de tiempos desde salida
                   </div>
                 </div>
@@ -275,18 +280,18 @@ const stages = [
                     { label: 'Vigencia de citas y permisos', state: 'Control', tone: 'text-[#D6B472] border-[#D6B472]/35' },
                     { label: 'Cumplimiento documental', state: 'Bitácora', tone: 'text-[#90B2D2] border-[#90B2D2]/35' },
                   ].map((row) => (
-                    <div class="flex items-center justify-between gap-3 border border-[#90B2D2]/14 bg-[#131C2B] px-3.5 py-2.5">
+                    <div class="flex items-center justify-between gap-3 rounded-lg border border-[#90B2D2]/14 bg-[#131C2B] px-3.5 py-2.5">
                       <span class="text-[12px] text-[#E2E8F0]">{row.label}</span>
-                      <span class:list={['l11-mono shrink-0 border px-2 py-0.5 text-[9.5px] uppercase tracking-[0.08em]', row.tone]}>
+                      <span class:list={['l11-mono shrink-0 rounded-md border px-2 py-0.5 text-[9.5px] uppercase tracking-[0.08em]', row.tone]}>
                         {row.state}
                       </span>
                     </div>
                   ))}
                   <div class="mt-1 grid grid-cols-2 gap-2 pt-1">
-                    <div class="border border-[#86CEB0]/40 bg-[#0D111A] px-3 py-2 text-center">
+                    <div class="rounded-lg border border-[#86CEB0]/40 bg-[#0D111A] px-3 py-2 text-center">
                       <p class="l11-mono text-[10px] uppercase text-[#86CEB0]">Cumple → Liberar</p>
                     </div>
-                    <div class="border border-[#D98B82]/40 bg-[#0D111A] px-3 py-2 text-center">
+                    <div class="rounded-lg border border-[#D98B82]/40 bg-[#0D111A] px-3 py-2 text-center">
                       <p class="l11-mono text-[10px] uppercase text-[#D98B82]">Alerta → Documentar</p>
                     </div>
                   </div>
@@ -297,7 +302,7 @@ const stages = [
                 <div class="space-y-3">
                   <div class="grid grid-cols-3 gap-2">
                     {['Tarifas', 'Maniobras', 'Consumos'].map((item) => (
-                      <div class="border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2.5 text-center">
+                      <div class="rounded-md border border-[#90B2D2]/18 bg-[#131C2B] px-2.5 py-2.5 text-center">
                         <span class="l11-mono text-[10px] uppercase tracking-[0.06em] text-[#CBD5E1]">{item}</span>
                       </div>
                     ))}
@@ -307,11 +312,11 @@ const stages = [
                     <span class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">↓ Conciliación</span>
                     <span class="h-px flex-1 bg-[#90B2D2]/18"></span>
                   </div>
-                  <div class="border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
+                  <div class="rounded-lg border border-[#0F6197]/70 bg-[#0F6197]/16 px-4 py-3">
                     <p class="l11-mono text-[10px] uppercase tracking-[0.12em] text-[#90B2D2]">Expediente trazable</p>
                     <p class="mt-1 text-[12.5px] font-medium text-[#F8FAFC]">Integración de ingresos, costos y soportes del servicio</p>
                   </div>
-                  <div class="flex items-center justify-between border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
+                  <div class="flex items-center justify-between rounded-lg border border-[#86CEB0]/35 bg-[#0D111A] px-3.5 py-2.5">
                     <span class="text-[12px] text-[#E2E8F0]">Sincronizado al módulo contable</span>
                     <span class="l11-mono text-[10px] uppercase text-[#86CEB0]">Para facturar</span>
                   </div>
@@ -343,15 +348,34 @@ const stages = [
 </style>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
+  // Aligns the vertical rail strictly between the center of Node 01 and Node 04
+  // (no dangling line above/below) and keeps scroll fill synced via native scroll + rAF.
   document.querySelectorAll<HTMLElement>('[data-agent-workflow]').forEach((root) => {
+    const railTrack = root.querySelector<HTMLElement>('[data-flow-rail-track]');
     const railFill = root.querySelector<HTMLElement>('[data-flow-rail-fill]');
     const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-flow-step]'));
     const jumps = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-flow-jump]'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const positionRail = () => {
+      if (!railTrack || steps.length < 2) return;
+      const firstNode = steps[0].querySelector<HTMLElement>('[data-flow-node]');
+      const lastNode = steps[steps.length - 1].querySelector<HTMLElement>('[data-flow-node]');
+      const parent = railTrack.offsetParent as HTMLElement | null;
+      if (!firstNode || !lastNode || !parent) return;
+
+      const parentRect = parent.getBoundingClientRect();
+      const firstRect = firstNode.getBoundingClientRect();
+      const lastRect = lastNode.getBoundingClientRect();
+
+      const firstCenterY = firstRect.top + firstRect.height / 2 - parentRect.top;
+      const lastCenterY = lastRect.top + lastRect.height / 2 - parentRect.top;
+      const height = Math.max(0, lastCenterY - firstCenterY);
+
+      railTrack.style.top = `${firstCenterY}px`;
+      railTrack.style.height = `${height}px`;
+      railTrack.style.bottom = 'auto';
+    };
 
     const setActiveJump = (activeIdx: number) => {
       jumps.forEach((pill, i) => {
@@ -365,96 +389,83 @@ const stages = [
       });
     };
 
-    const mm = gsap.matchMedia();
+    positionRail();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionRail);
+    }
 
-    mm.add('(prefers-reduced-motion: reduce)', () => {
-      if (railFill) gsap.set(railFill, { scaleY: 1 });
-      steps.forEach((step) => {
-        step.querySelector('[data-flow-node]')?.classList.add('is-active');
-      });
-    });
+    if (reduced) {
+      if (railFill) railFill.style.transform = 'scaleY(1)';
+      steps.forEach((step) => step.querySelector('[data-flow-node]')?.classList.add('is-active'));
+      window.addEventListener('resize', positionRail, { passive: true });
+    } else {
+      let ticking = false;
+      const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Scrubbed central vertical progress beam tied directly to scroll
-      if (railFill) {
-        gsap.fromTo(
-          railFill,
-          { scaleY: 0.08 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: root,
-              start: 'top 68%',
-              end: 'bottom 78%',
-              scrub: 0.35,
-            },
+      const updateOnScroll = () => {
+        ticking = false;
+        const vh = window.innerHeight || 900;
+        const triggerY = vh * 0.62;
+
+        // Rail fill runs strictly from Node 01 center (0) to Node 04 center (1)
+        if (railFill && railTrack) {
+          const trackRect = railTrack.getBoundingClientRect();
+          const progress = clamp((triggerY - trackRect.top) / Math.max(1, trackRect.height), 0, 1);
+          railFill.style.transform = `scaleY(${progress.toFixed(3)})`;
+        }
+
+        // Alternating horizontal glide & active step highlight
+        let activeIdx = 0;
+        steps.forEach((step, idx) => {
+          const sr = step.getBoundingClientRect();
+          const p = clamp((vh * 0.92 - sr.top) / (vh * 0.36), 0, 1);
+          const leftCard = step.querySelector<HTMLElement>('[data-flow-card="left"]');
+          const rightCard = step.querySelector<HTMLElement>('[data-flow-card="right"]');
+          const offset = (1 - p) * 24;
+          const opacity = (0.45 + p * 0.55).toFixed(3);
+
+          if (leftCard) {
+            leftCard.style.transform = `translate3d(${(-offset).toFixed(1)}px, 0, 0)`;
+            leftCard.style.opacity = opacity;
           }
-        );
-      }
+          if (rightCard) {
+            rightCard.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+            rightCard.style.opacity = opacity;
+          }
 
-      // Alternating horizontal glide synced with scroll direction & progress
-      steps.forEach((step, idx) => {
-        const node = step.querySelector<HTMLElement>('[data-flow-node]');
-        const leftCard = step.querySelector<HTMLElement>('[data-flow-card="left"]');
-        const rightCard = step.querySelector<HTMLElement>('[data-flow-card="right"]');
-
-        if (leftCard) {
-          gsap.fromTo(
-            leftCard,
-            { x: -24, opacity: 0.45 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: step,
-                start: 'top 92%',
-                end: 'top 56%',
-                scrub: 0.4,
-              },
-            }
-          );
-        }
-
-        if (rightCard) {
-          gsap.fromTo(
-            rightCard,
-            { x: 24, opacity: 0.45 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: step,
-                start: 'top 92%',
-                end: 'top 56%',
-                scrub: 0.4,
-              },
-            }
-          );
-        }
-
-        ScrollTrigger.create({
-          trigger: step,
-          start: 'top 62%',
-          end: 'bottom 42%',
-          onEnter: () => {
+          const node = step.querySelector<HTMLElement>('[data-flow-node]');
+          const nodeRect = node?.getBoundingClientRect();
+          const nodeCenterY = nodeRect ? nodeRect.top + nodeRect.height / 2 : sr.top;
+          const reached = nodeCenterY <= triggerY + 2;
+          if (reached || idx === 0) {
             node?.classList.add('is-active');
-            setActiveJump(idx);
-          },
-          onEnterBack: () => {
-            node?.classList.add('is-active');
-            setActiveJump(idx);
-          },
-          onLeaveBack: () => {
-            if (idx > 0) node?.classList.remove('is-active');
-          },
+            activeIdx = idx;
+          } else {
+            node?.classList.remove('is-active');
+          }
         });
-      });
-    });
+        setActiveJump(activeIdx);
+      };
 
-    // Smooth jump buttons
+      const schedule = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      };
+
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener(
+        'resize',
+        () => {
+          positionRail();
+          schedule();
+        },
+        { passive: true }
+      );
+      updateOnScroll();
+    }
+
     jumps.forEach((pill, i) => {
       pill.addEventListener('click', (e) => {
         e.preventDefault();

@@ -33,7 +33,7 @@ const partnerSizeClass: Record<string, string> = {
         </h2>
       </div>
       <div class="lg:col-span-4 lg:text-right">
-        <p class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[40ch]">
+        <p data-pixzelle-fade class="text-[14.5px] leading-relaxed text-[#CBD5E1] lg:ml-auto lg:max-w-[40ch]">
           Diagnosticamos, diseñamos e implementamos con certificación Fluke Networks y seguimiento técnico permanente respaldado por fabricantes líderes.
         </p>
       </div>
@@ -80,7 +80,7 @@ const partnerSizeClass: Record<string, string> = {
 
             <div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#90B2D2]/12 pt-4">
               {area.partners.map((partner) => (
-                <span class="l11-mono border border-[#4E6981]/60 bg-[#0D111A] px-2 py-0.5 text-[10.5px] uppercase tracking-[0.06em] text-[#90B2D2]">
+                <span class="l11-mono rounded-md border border-[#4E6981]/60 bg-[#0D111A] px-2.5 py-0.5 text-[10.5px] uppercase tracking-[0.06em] text-[#90B2D2]">
                   {partner}
                 </span>
               ))}
@@ -106,19 +106,19 @@ const partnerSizeClass: Record<string, string> = {
         </span>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="l11-partner-grid grid grid-cols-2 gap-3 sm:grid-cols-4">
         {PARTNERS.map((partner) => (
           <div class="l11-partner-tile">
-            <div class="flex h-14 w-full items-center justify-center">
+            <div class="flex h-[82px] w-full items-center justify-center">
               <img
                 src={partner.src}
                 alt={`Partner oficial ${partner.name}`}
                 loading="eager"
                 decoding="async"
-                class={partnerSizeClass[partner.name] ?? 'max-h-9 max-w-[120px] w-auto object-contain'}
+                class={partnerSizeClass[partner.name] ?? 'max-h-12 max-w-[160px] w-auto object-contain'}
               />
             </div>
-            <p class="l11-mono mt-2.5 text-center text-[10px] uppercase tracking-[0.1em] text-[#94A3B8]">
+            <p class="l11-partner-role l11-display mt-3 text-center text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#94A3B8]">
               {partner.role}
             </p>
           </div>

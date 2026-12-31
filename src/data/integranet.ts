@@ -82,7 +82,7 @@ export const COMPANY = {
     'Cuando sabes trabajar, ¡se nota!',
   ],
   aboutShort:
-    'Desde agosto de 2010 en Ensenada, Baja California, resolvemos la problemática tecnológica de tu empresa: diagnosticamos, diseñamos la solución, implementamos y brindamos seguimiento y consultoría permanente en infraestructura, software ERP/POS y agentes de IA.',
+    'Desde agosto de 2010 en Ensenada, Baja California, acompañamos a empresas e instituciones con ingeniería en infraestructura certificada, plataformas ERP/POS y soluciones con IA.',
   vision:
     'Aspiramos a ser la empresa insignia en tecnología en la frontera norte, ofreciendo servicios de manera binacional y soluciones integrales de última generación en infraestructura y software.',
   mission:
@@ -622,13 +622,13 @@ export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; da
 
 export const PARTNERS: PartnerLogo[] = [
   { name: 'Hikvision', role: 'VASP Partner & Hik-Central', src: withBase('/assets/partners/hikvision.png'), isMonochromeWhite: false },
-  { name: 'Cisco', role: 'Partner Oficial', src: withBase('/assets/partners/cisco.png'), isMonochromeWhite: true },
+  { name: 'Cisco', role: 'Redes y Seguridad', src: withBase('/assets/partners/cisco.png'), isMonochromeWhite: true },
   { name: 'Panduit', role: 'Infraestructura Certificada', src: withBase('/assets/partners/panduit.png'), isMonochromeWhite: true },
   { name: 'AWS', role: 'Cloud Infrastructure', src: withBase('/assets/partners/aws.png'), isMonochromeWhite: true },
   { name: 'UniFi', role: 'UFSP & UEWA Certified', src: withBase('/assets/partners/unifi.png'), isMonochromeWhite: true },
   { name: 'Fortinet', role: 'Ciberseguridad', src: withBase('/assets/partners/fortinet.png'), isMonochromeWhite: false },
-  { name: 'Dell Technologies', role: 'Authorized Distributor', src: withBase('/assets/partners/dell.png'), isMonochromeWhite: true },
-  { name: 'Lenovo', role: 'Partner Hardware', src: withBase('/assets/partners/lenovo.png'), isMonochromeWhite: false, hasColorBg: true },
+  { name: 'Dell Technologies', role: 'Servidores y Cómputo', src: withBase('/assets/partners/dell.png'), isMonochromeWhite: true },
+  { name: 'Lenovo', role: 'Cómputo Empresarial', src: withBase('/assets/partners/lenovo.png'), isMonochromeWhite: false, hasColorBg: true },
 ];
 
 export const INDUSTRIES = [

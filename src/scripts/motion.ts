@@ -37,7 +37,7 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
   const run = () => {
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const targets = root.querySelectorAll<HTMLElement>(
-        '[data-blur-hero], [data-blur-reveal], [data-reveal], [data-clip-reveal], [data-stagger] > *'
+        '[data-blur-hero], [data-blur-reveal], [data-pixzelle-fade], [data-reveal], [data-clip-reveal], [data-stagger] > *'
       );
       gsap.set(targets, { opacity: 1, filter: 'none', clearProps: 'transform,clipPath,letterSpacing' });
     });
@@ -389,6 +389,61 @@ export function initMotion(root: ParentNode = document, options: MotionOptions =
       // Section headlines (animated on scroll according to preset)
       root.querySelectorAll<HTMLElement>('[data-blur-reveal]').forEach((el) => {
         animateHeadline(el, false);
+      });
+
+      // Pixzelle-style progressive word-by-word fade + blur-to-sharp reveal for subtitles
+      root.querySelectorAll<HTMLElement>('[data-pixzelle-fade]').forEach((el) => {
+        if (el.dataset.pixzelleReady === 'true') return;
+        el.dataset.pixzelleReady = 'true';
+        el.style.textWrap = 'wrap';
+
+        const split = SplitText.create(el, {
+          type: 'words',
+          wordsClass: 'ig-word',
+          aria: 'auto',
+        });
+        const words = split.words as HTMLElement[];
+        if (!words.length) return;
+
+        const isHero = el.dataset.pixzelleFade === 'hero';
+        const step = Math.min(0.045, 0.55 / Math.max(words.length, 1));
+
+        words.forEach((word) => {
+          word.style.transformOrigin = '50% 100%';
+          word.style.willChange = 'transform, opacity, filter';
+        });
+
+        gsap.set(words, { opacity: 0.01, filter: 'blur(6px)', scale: 0.94, y: '0.18em' });
+
+        const tween = gsap.to(words, {
+          opacity: 1,
+          filter: 'blur(0px)',
+          scale: 1,
+          y: 0,
+          duration: 0.62,
+          ease: 'power3.out',
+          stagger: step,
+          delay: isHero ? 0.24 : 0.06,
+          paused: !isHero,
+          onComplete: () => {
+            gsap.set(words, {
+              opacity: 1,
+              filter: 'none',
+              scale: 1,
+              y: 0,
+              clearProps: 'willChange,filter,transform',
+            });
+          },
+        });
+
+        if (!isHero) {
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+            onEnter: () => tween.play(),
+          });
+        }
       });
 
       // Subtle vertical reveal

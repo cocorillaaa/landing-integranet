@@ -1,11 +1,10 @@
 ---
 /**
- * Demo interactiva de PVIntegra Cloud — 5 módulos reales del sistema.
+ * Asymmetric Bento Grid de PVIntegra Cloud — estilo Dribbble oscuro mate.
  *
- * Basada directamente en la estructura e indicadores reales de PVIntegra
- * (Resumen financiero, Reportes operativos, Punto de venta, Cuentas por cobrar
- * y Cuentas por pagar), con datos 100% ilustrativos y anonimizados, en la
- * paleta mate corporativa 2026.
+ * - 1 focal accent tile (#0F6197 matte wash) con KPI principal y gráfica de 18 barras redondeadas.
+ * - Resto en superficies mate #0E1522 con hairline borders e inset top highlight.
+ * - 65–70% visual mini-UI / 30–35% copy. Cero tabs ocultas. Datos ilustrativos anonimizados.
  */
 interface Props {
   theme?: 'dark' | 'light';
@@ -13,36 +12,34 @@ interface Props {
   rounded?: boolean;
 }
 
-const { idPrefix = 'pv-demo', rounded = false } = Astro.props;
+const { idPrefix = 'pv-demo' } = Astro.props;
 
-const rBox = rounded ? 'rounded-2xl' : 'rounded-none';
-const CARD = 'border border-[#90B2D2]/14 bg-[#0F1626]';
-
-// 1. Resumen Financiero — KPIs reales del tablero
-const summaryKpis = [
-  { label: 'Ventas', value: '$4,226,494', note: '▼ 1.8% vs periodo anterior', tone: 'text-[#D98B82]' },
-  { label: 'Tickets', value: '21,080', note: '▼ 4.0% vs periodo anterior', tone: 'text-[#D98B82]' },
-  { label: 'Ticket promedio', value: '$200.50', note: '▲ 2.2% vs periodo anterior', tone: 'text-[#86CEB0]' },
-  { label: 'Utilidad bruta', value: '$551,742', note: 'Margen estimado 13.9%', tone: 'text-[#86CEB0]' },
-  { label: 'Cobrado a clientes', value: '$4,270,711', note: 'Neto $1,433,954', tone: 'text-[#86CEB0]' },
-  { label: 'Por cobrar', value: '$126,068', note: '>30 días: $94,259', tone: 'text-[#D6B472]' },
-  { label: 'Por pagar', value: '$3,762,868', note: 'Saldo con proveedores', tone: 'text-[#90B2D2]' },
-];
-
-// Ventas por día (24 barras ilustrativas proporcionales a la captura real)
 const dailyBars = [
-  56, 52, 58, 63, 86, 91, 54, 53, 59, 62, 70, 78,
-  88, 55, 54, 58, 66, 72, 85, 92, 74, 61, 76, 98,
-  91, 92, 93, 75, 96, 24,
+  { h: 52, peak: false },
+  { h: 64, peak: false },
+  { h: 48, peak: false },
+  { h: 58, peak: false },
+  { h: 72, peak: false },
+  { h: 61, peak: false },
+  { h: 86, peak: false },
+  { h: 55, peak: false },
+  { h: 63, peak: false },
+  { h: 77, peak: false },
+  { h: 98, peak: true },
+  { h: 68, peak: false },
+  { h: 59, peak: false },
+  { h: 82, peak: false },
+  { h: 91, peak: true },
+  { h: 74, peak: false },
+  { h: 66, peak: false },
+  { h: 46, peak: false },
 ];
 
-// Métodos de pago (donut stroke-dasharray, radio 40 → circunferencia 251.33)
 const circ = 251.33;
 const paymentMethods = [
-  { label: 'Tarjeta', sub: 'Crédito y débito', amount: '$2,187,825', pct: 51.8, color: '#0F6197' },
-  { label: 'Efectivo', sub: 'Mostrador y ruta', amount: '$1,988,875', pct: 47.1, color: '#90B2D2' },
-  { label: 'Pendiente de cobro', sub: 'A crédito', amount: '$30,617', pct: 0.7, color: '#D6B472' },
-  { label: 'Transferencia', sub: 'SPEI / banco', amount: '$19,176', pct: 0.5, color: '#86CEB0' },
+  { label: 'Tarjeta', pct: 51.8, color: '#0F6197' },
+  { label: 'Efectivo', pct: 47.1, color: '#90B2D2' },
+  { label: 'Otros', pct: 1.2, color: '#D6B472' },
 ];
 let dashOffset = 0;
 const donutSegments = paymentMethods.map((m) => {
@@ -52,172 +49,104 @@ const donutSegments = paymentMethods.map((m) => {
   return seg;
 });
 
-// Ventas por sucursal (anonimizadas)
 const branches = [
-  { name: 'Matriz Centro', tickets: '16,329 tickets', amount: '$3,612,778', pct: 85.5 },
-  { name: 'Sucursal Norte', tickets: '1,534 tickets', amount: '$219,631', pct: 5.2 },
-  { name: 'Sucursal Valle', tickets: '1,924 tickets', amount: '$215,295', pct: 5.1 },
-  { name: 'Sucursal Sur', tickets: '1,292 tickets', amount: '$178,778', pct: 4.2 },
+  { name: 'Matriz Centro', pct: 85.5 },
+  { name: 'Suc. Norte', pct: 5.2 },
+  { name: 'Suc. Valle', pct: 5.1 },
+  { name: 'Suc. Sur', pct: 4.2 },
 ];
 
-// 2. Reportes operativos
-const topProducts = [
-  { name: 'Servicios técnicos', qty: 980, w: 100 },
-  { name: 'Aceite de motor 5W-30', qty: 495, w: 51 },
-  { name: 'Aceite sintético 0W-20', qty: 248, w: 26 },
-  { name: 'Filtro de aceite', qty: 185, w: 19 },
-];
-const saleTypes = [
-  { label: 'En sucursal', pct: '68%', w: 68, color: 'bg-[#0F6197]' },
-  { label: 'Comer / atender aquí', pct: '19%', w: 19, color: 'bg-[#90B2D2]' },
-  { label: 'A domicilio (GPS)', pct: '13%', w: 13, color: 'bg-[#86CEB0]' },
-];
-const hourlyBars = [6, 8, 12, 24, 96, 62, 44, 58, 70, 52, 34, 18];
-
-// 3. Cuentas por Cobrar (anonimizadas)
-const arKpis = [
-  { label: 'Total por cobrar', value: '$275,084', note: '15 ventas', accent: 'border-t-[#90B2D2]' },
-  { label: 'Al corriente', value: '$15,378', note: '1 venta', accent: 'border-t-[#86CEB0]' },
-  { label: 'Vencido (1–30 días)', value: '$242,606', note: '13 ventas', accent: 'border-t-[#D6B472]' },
-  { label: 'Crítico (+30 días)', value: '$17,100', note: '1 venta', accent: 'border-t-[#D98B82]' },
-  { label: 'Efectividad cobranza', value: '84.6%', note: 'Meta mensual', accent: 'border-t-[#0F6197]' },
-];
-const arRows = [
-  { folio: '031', client: 'Cliente Mayorista A', branch: 'Matriz', days: '43 d', total: '$17,100', status: 'Crítico', tone: 'text-[#D98B82] border-[#D98B82]/40 bg-[#D98B82]/10' },
-  { folio: '043', client: 'Distribuidor B', branch: 'Matriz', days: '30 d', total: '$117,584', status: 'Vencido', tone: 'text-[#D6B472] border-[#D6B472]/40 bg-[#D6B472]/10' },
-  { folio: '068', client: 'Comercial C', branch: 'Suc. Norte', days: '15 d', total: '$15,718', status: 'Vencido', tone: 'text-[#D6B472] border-[#D6B472]/40 bg-[#D6B472]/10' },
-  { folio: '070', client: 'Taller Asociado D', branch: 'Suc. Valle', days: '12 d', total: '$7,896', status: 'Vencido', tone: 'text-[#D6B472] border-[#D6B472]/40 bg-[#D6B472]/10' },
-];
-
-// 4. Cuentas por Pagar
-const apKpis = [
-  { label: 'Total por pagar', value: '$3,763,728', note: '1,280 facturas · 51 prov.', accent: 'border-t-[#90B2D2]' },
-  { label: '0 a 30 días', value: '$1,812,766', note: '159 facturas', accent: 'border-t-[#86CEB0]' },
-  { label: '31 a 90 días', value: '$1,103,001', note: '75 facturas', accent: 'border-t-[#D6B472]' },
-  { label: 'Más de 90 días', value: '$847,960', note: '1,046 facturas', accent: 'border-t-[#D98B82]' },
-  { label: 'Pagado en el mes', value: '$4,741,204', note: '1,490 facturas · 98 prov.', accent: 'border-t-[#0F6197]' },
-];
 const apMonths = [
-  { m: 'Jul', billed: 36, paid: 10, delta: '+$1.9M', up: true },
-  { m: 'Ago', billed: 33, paid: 12, delta: '+$1.5M', up: true },
-  { m: 'Sep', billed: 29, paid: 64, delta: '-$2.3M', up: false },
-  { m: 'Oct', billed: 38, paid: 82, delta: '-$2.9M', up: false },
-  { m: 'Nov', billed: 31, paid: 96, delta: '-$4.3M', up: false },
-  { m: 'Dic', billed: 39, paid: 72, delta: '-$2.1M', up: false },
-];
-
-const tabs = [
-  { key: 'resumen', label: 'Resumen financiero' },
-  { key: 'reportes', label: 'Reportes operativos' },
-  { key: 'pos', label: 'Punto de venta' },
-  { key: 'cxc', label: 'Cuentas por cobrar' },
-  { key: 'cxp', label: 'Cuentas por pagar' },
+  { billed: 38, paid: 14 },
+  { billed: 34, paid: 18 },
+  { billed: 30, paid: 68 },
+  { billed: 42, paid: 84 },
+  { billed: 33, paid: 96 },
+  { billed: 40, paid: 74 },
 ];
 ---
 
-<div
-  data-pv-demo-root={idPrefix}
-  class:list={[
-    'overflow-hidden border border-[#90B2D2]/16 bg-[#0A101B] text-[#F8FAFC]',
-    rBox,
-  ]}
->
-  <!-- Barra superior + selector de los 5 módulos reales en una sola fila limpia -->
-  <div class="flex flex-col gap-3 border-b border-[#90B2D2]/14 bg-[#0D1422] px-4 py-3.5 sm:px-5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span class="l11-display text-[13px] font-bold text-[#F8FAFC]">PVIntegra Cloud</span>
-        <span class="hidden text-[#4E6981] sm:inline" aria-hidden="true">·</span>
-        <span class="text-[12px] text-[#94A3B8]">Indicadores reales del sistema</span>
-      </div>
-      <span class="text-[11px] font-medium text-[#64748B]">Datos ilustrativos anonimizados</span>
-    </div>
-
-    <div role="tablist" aria-label="Módulos de PVIntegra" class="flex flex-wrap gap-1.5">
-      {tabs.map((tab, idx) => (
-        <button
-          type="button"
-          role="tab"
-          aria-selected={idx === 0 ? 'true' : 'false'}
-          data-pv-tab={tab.key}
-          class:list={[
-            'cursor-pointer whitespace-nowrap border px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
-            idx === 0
-              ? 'border-[#0F6197] bg-[#0F6197] text-white'
-              : 'border-[#90B2D2]/18 bg-transparent text-[#94A3B8] hover:border-[#90B2D2]/40 hover:text-[#E2E8F0]',
-          ]}
-        >
-          {tab.label}
-        </button>
-      ))}
-    </div>
+<div data-pv-bento={idPrefix} class="text-[#F8FAFC]">
+  <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+    <span class="l11-display text-[12px] font-semibold text-[#90B2D2]">
+      Vista consolidada · 5 módulos en vivo
+    </span>
+    <span class="text-[11px] font-medium text-[#64748B]">Datos ilustrativos anonimizados</span>
   </div>
 
-  <!-- VISTA 1 · RESUMEN FINANCIERO (7 KPIs + alertas + 3 gráficas reales) -->
-  <div data-pv-panel="resumen" class="space-y-4 p-4 sm:p-5 lg:p-6">
-    <!-- 7 KPIs reales -->
-    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-      {summaryKpis.map((kpi) => (
-        <div class:list={[CARD, 'flex flex-col justify-between p-3']}>
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#94A3B8]">
-            {kpi.label}
-          </p>
-          <p class="l11-display mt-1.5 text-[16px] font-bold tabular-nums tracking-[-0.02em] text-[#F8FAFC]">
-            {kpi.value}
-          </p>
-          <p class:list={['mt-1 text-[10.5px] leading-snug tabular-nums', kpi.tone]}>
-            {kpi.note}
-          </p>
+  <!-- 5-Tile Asymmetric Dribbble Bento Grid -->
+  <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
+    <!-- TILE 1 (7 cols): Focal Corporate-Blue Hero Tile — Resumen financiero + 18-bar chart -->
+    <div
+      class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#90B2D2]/28 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-6 lg:col-span-7"
+      style="background: linear-gradient(155deg, rgba(15, 97, 151, 0.34) 0%, #0E1726 62%, #0B111C 100%);"
+    >
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="l11-display text-[12px] font-semibold text-[#CBD5E1]">
+            Resumen financiero · Mes en curso
+          </span>
+          <span class="rounded-lg border border-[#90B2D2]/28 bg-[#0D1626]/80 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#E2E8F0]">
+            Cobrado $4.27M
+          </span>
         </div>
-      ))}
-    </div>
 
-    <!-- Alertas operativas reales (Devoluciones + Sin costo) -->
-    <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
-      <div class="border border-[#90B2D2]/25 bg-[#0F2438]/60 px-3.5 py-2 text-[11.5px] text-[#CBD5E1]">
-        <strong class="font-semibold text-[#90B2D2]">Devoluciones del periodo:</strong>{' '}
-        <span class="tabular-nums">$2,018.00</span> en 13 devoluciones (no restadas de ventas brutas).
-      </div>
-      <div class="border border-[#D6B472]/30 bg-[#2B2415]/55 px-3.5 py-2 text-[11.5px] text-[#E6D6B0]">
-        <strong class="font-semibold text-[#D6B472]">Auditoría de margen:</strong>{' '}
-        <span class="tabular-nums">$53,220.00</span> en artículos sin costo asignado detectados automáticamente.
-      </div>
-    </div>
-
-    <!-- Ventas por día (30 barras) -->
-    <div class:list={[CARD, 'p-4']}>
-      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Ventas por día · Mes en curso</p>
-        <span class="text-[11px] tabular-nums text-[#8A9BB0]">Pico diario ~$196k</span>
-      </div>
-      <div class="flex h-[108px] items-end gap-[3px] border-b border-[#90B2D2]/14 pt-2 sm:gap-1.5" role="img" aria-label="Gráfica de barras de ventas diarias del mes">
-        {dailyBars.map((h) => (
-          <div class="flex h-full flex-1 items-end">
-            <div
-              class="w-full bg-[#0F6197]/85 transition-colors hover:bg-[#90B2D2]"
-              style={`height: ${h}%;`}
-            ></div>
+        <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+          <p class="l11-display text-[28px] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-white sm:text-[34px]">
+            $4,226,494
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold tabular-nums">
+            <span class="rounded-md border border-[#90B2D2]/20 bg-[#0A111D]/80 px-2 py-1 text-[#E2E8F0]">21,080 tickets</span>
+            <span class="rounded-md border border-[#90B2D2]/20 bg-[#0A111D]/80 px-2 py-1 text-[#CBD5E1]">$200.50 prom.</span>
+            <span class="rounded-md border border-[#86CEB0]/30 bg-[#86CEB0]/10 px-2 py-1 text-[#86CEB0]">13.9% margen</span>
           </div>
-        ))}
+        </div>
       </div>
-      <div class="mt-1.5 flex justify-between text-[10px] tabular-nums text-[#64748B]">
-        <span>Día 01</span>
-        <span>Día 10</span>
-        <span>Día 20</span>
-        <span>Día 30</span>
+
+      <!-- 18-bar chart over faint horizontal hairline gridlines -->
+      <div class="relative mt-6">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col justify-between pb-[1px]">
+          <span class="h-px w-full bg-white/[0.06]"></span>
+          <span class="h-px w-full bg-white/[0.05]"></span>
+          <span class="h-px w-full bg-white/[0.06]"></span>
+        </div>
+        <div
+          class="relative flex h-[112px] items-end gap-1.5 sm:gap-2"
+          role="img"
+          aria-label="Ventas diarias del mes con picos destacados"
+        >
+          {dailyBars.map((bar) => (
+            <div class="flex h-full flex-1 items-end">
+              <div
+                class:list={[
+                  'w-full rounded-t-[3px] transition-colors',
+                  bar.peak ? 'bg-[#90B2D2]' : 'bg-[#0F6197]/85 hover:bg-[#1475B3]',
+                ]}
+                style={`height: ${bar.h}%;`}
+              ></div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 text-[11px]">
+        <span class="text-[#94A3B8]">Ventas por día · Picos en azul hielo</span>
+        <span class="text-[#D6B472]">Alertas automáticas: devoluciones ($2,018) y artículos sin costo</span>
       </div>
     </div>
 
-    <!-- Métodos de pago (donut) + Ventas por sucursal -->
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <div class:list={[CARD, 'p-4 lg:col-span-6']}>
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">¿Cómo se pagaron las ventas?</p>
-        <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Crédito y débito agrupados en Tarjeta · Saldo pendiente separado</p>
+    <!-- TILE 2 (5 cols): Métodos de pago (donut) + Sucursales -->
+    <div class="flex flex-col justify-between rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-6 lg:col-span-5">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <p class="l11-display text-[13px] font-bold text-[#F8FAFC]">Métodos de pago</p>
+          <span class="text-[11px] font-medium text-[#64748B]">Conciliado</span>
+        </div>
 
-        <div class="mt-4 flex flex-col items-center gap-5 sm:flex-row">
-          <div class="relative h-[126px] w-[126px] shrink-0">
-            <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" aria-label="Distribución de pagos: Tarjeta 51.8%, Efectivo 47.1%, Pendiente 0.7%, Transferencia 0.5%">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#17243A" stroke-width="14" />
+        <div class="mt-4 flex items-center gap-5">
+          <div class="relative h-[96px] w-[96px] shrink-0">
+            <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" aria-label="Tarjeta 51.8%, Efectivo 47.1%, Otros 1.2%">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#182338" stroke-width="14" />
               {donutSegments.map((seg) => (
                 <circle
                   cx="50"
@@ -226,374 +155,148 @@ const tabs = [
                   fill="none"
                   stroke={seg.color}
                   stroke-width="14"
-                  stroke-dasharray={`${Math.max(seg.len, 1.2)} ${circ}`}
+                  stroke-dasharray={`${Math.max(seg.len, 1.5)} ${circ}`}
                   stroke-dashoffset={seg.offset}
                 />
               ))}
             </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span class="text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#8A9BB0]">Ventas</span>
-              <span class="l11-display text-[13px] font-bold tabular-nums text-[#F8FAFC]">$4.22M</span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="l11-display text-[12px] font-bold tabular-nums text-[#F8FAFC]">$4.22M</span>
             </div>
           </div>
 
-          <div class="w-full flex-1 space-y-2.5 text-[12px]">
+          <ul class="flex-1 space-y-2 text-[12px]">
             {paymentMethods.map((m) => (
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="h-2.5 w-2.5 shrink-0" style={`background-color: ${m.color};`} aria-hidden="true"></span>
-                  <div class="min-w-0">
-                    <p class="truncate font-medium text-[#E2E8F0]">{m.label}</p>
-                    <p class="text-[10.5px] text-[#64748B]">{m.sub}</p>
-                  </div>
-                </div>
-                <div class="text-right shrink-0 tabular-nums">
-                  <p class="font-semibold text-[#F8FAFC]">{m.amount}</p>
-                  <p class="text-[10.5px] text-[#8A9BB0]">{m.pct}%</p>
-                </div>
+              <li class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2 text-[#CBD5E1]">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={`background-color: ${m.color};`} aria-hidden="true"></span>
+                  {m.label}
+                </span>
+                <span class="font-semibold tabular-nums text-[#F8FAFC]">{m.pct}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-5 border-t border-[#90B2D2]/12 pt-4">
+        <p class="text-[11.5px] font-semibold text-[#90B2D2]">Participación por sucursal</p>
+        <div class="mt-3 space-y-2.5">
+          {branches.map((b) => (
+            <div>
+              <div class="flex justify-between text-[11.5px]">
+                <span class="text-[#CBD5E1]">{b.name}</span>
+                <span class="font-semibold tabular-nums text-[#F8FAFC]">{b.pct}%</span>
+              </div>
+              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#182338]">
+                <div class="h-full rounded-full bg-[#0F6197]" style={`width: ${Math.max(b.pct, 5)}%;`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- TILE 3 (4 cols): Punto de venta táctil -->
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+        <div class="space-y-2 text-[11.5px]">
+          <div class="flex items-center justify-between text-[#CBD5E1]">
+            <span>Aceite 5W-30</span>
+            <span class="font-medium tabular-nums text-[#F8FAFC]">$650</span>
+          </div>
+          <div class="flex items-center justify-between text-[#CBD5E1]">
+            <span>Filtro de aceite</span>
+            <span class="font-medium tabular-nums text-[#F8FAFC]">$210</span>
+          </div>
+          <div class="flex items-center justify-between text-[#CBD5E1]">
+            <span>Juego de bujías</span>
+            <span class="font-medium tabular-nums text-[#F8FAFC]">$390</span>
+          </div>
+        </div>
+        <div class="mt-3.5 flex items-center justify-between rounded-lg border border-[#0F6197]/60 bg-[#0F6197]/22 px-3 py-2 text-[10.5px] font-semibold tabular-nums">
+          <span class="text-[#CBD5E1]">Subtotal $1,078 · IVA $172</span>
+          <span class="text-[#86CEB0]">$1,250</span>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Punto de venta</h4>
+        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
+          Catálogo táctil, inventario en vivo y autofactura.
+        </p>
+      </div>
+    </div>
+
+    <!-- TILE 4 (4 cols): Cuentas por cobrar -->
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="l11-display text-[12.5px] font-bold tabular-nums text-[#F8FAFC]">$275k por cobrar</span>
+          <span class="rounded-md border border-[#86CEB0]/30 bg-[#86CEB0]/10 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[#86CEB0]">
+            84.6%
+          </span>
+        </div>
+        <div class="mt-3 space-y-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/12 bg-[#0E1522] px-2.5 py-2">
+            <span class="truncate text-[#E2E8F0]">#031 Cliente A · 43 d</span>
+            <span class="shrink-0 rounded-md border border-[#D98B82]/35 bg-[#D98B82]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#D98B82]">
+              Crítico
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-[#90B2D2]/12 bg-[#0E1522] px-2.5 py-2">
+            <span class="truncate text-[#E2E8F0]">#043 Cliente B · 30 d</span>
+            <span class="shrink-0 rounded-md border border-[#D6B472]/35 bg-[#D6B472]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#D6B472]">
+              Vencido
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Cuentas por cobrar</h4>
+        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
+          Antigüedad de saldos, agentes y exportación Excel.
+        </p>
+      </div>
+    </div>
+
+    <!-- TILE 5 (4 cols): Cuentas por pagar y tendencia -->
+    <div class="flex flex-col rounded-2xl border border-[#90B2D2]/14 bg-[#0E1522] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-[#90B2D2]/30 lg:col-span-4">
+      <div class="flex flex-1 flex-col justify-between rounded-xl border border-[#90B2D2]/12 bg-[#090E17] p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-[#86CEB0]">▼ Deuda -$8.2M</span>
+          <span class="text-[10.5px] tabular-nums text-[#8A9BB0]">6 meses</span>
+        </div>
+
+        <div class="mt-2 grid grid-cols-12 items-end gap-2">
+          <svg viewBox="0 0 180 68" class="col-span-7 h-[68px] w-full" aria-label="Tendencia descendente de saldo por pagar">
+            <line x1="4" y1="16" x2="176" y2="16" stroke="#FFFFFF" stroke-opacity="0.06" />
+            <line x1="4" y1="38" x2="176" y2="38" stroke="#FFFFFF" stroke-opacity="0.05" />
+            <line x1="4" y1="60" x2="176" y2="60" stroke="#FFFFFF" stroke-opacity="0.06" />
+            <polygon points="6,18 40,12 74,24 108,35 142,48 172,53 172,62 6,62" fill="#0F6197" fill-opacity="0.22" />
+            <polyline points="6,18 40,12 74,24 108,35 142,48 172,53" fill="none" stroke="#90B2D2" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="172" cy="53" r="3" fill="#86CEB0" />
+            <text x="134" y="45" fill="#F8FAFC" font-size="9" font-weight="700">$3.8M</text>
+          </svg>
+
+          <div class="col-span-5 flex h-[54px] items-end justify-between gap-1 border-b border-white/[0.06]">
+            {apMonths.map((item) => (
+              <div class="flex h-full flex-1 items-end justify-center gap-[1.5px]">
+                <div class="w-1 rounded-t-[2px] bg-[#0F6197]" style={`height: ${item.billed}%;`}></div>
+                <div class="w-1 rounded-t-[2px] bg-[#90B2D2]" style={`height: ${item.paid}%;`}></div>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div class:list={[CARD, 'p-4 lg:col-span-6']}>
-        <div class="flex items-center justify-between gap-2">
-          <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Ventas por sucursal</p>
-          <span class="text-[11px] text-[#8A9BB0]">Participación y tickets</span>
-        </div>
-
-        <div class="mt-4 space-y-3.5">
-          {branches.map((b) => (
-            <div>
-              <div class="flex items-baseline justify-between gap-2 text-[12px]">
-                <span class="font-medium text-[#E2E8F0]">{b.name}</span>
-                <span class="font-semibold tabular-nums text-[#F8FAFC]">{b.amount}</span>
-              </div>
-              <div class="mt-1.5 h-2 w-full bg-[#17243A]">
-                <div class="h-full bg-[#0F6197]" style={`width: ${Math.max(b.pct, 4)}%;`}></div>
-              </div>
-              <div class="mt-1 flex justify-between text-[10.5px] tabular-nums text-[#8A9BB0]">
-                <span>{b.tickets}</span>
-                <span>{b.pct}%</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISTA 2 · REPORTES OPERATIVOS (4 gráficas reales) -->
-  <div data-pv-panel="reportes" hidden class="space-y-4 p-4 sm:p-5 lg:p-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 border border-[#90B2D2]/14 bg-[#0D1422] px-3.5 py-2.5 text-[11.5px] text-[#CBD5E1]">
-      <span>Filtros activos: <strong class="text-[#F8FAFC]">Sucursal Matriz</strong> · <span class="tabular-nums">01/12/2026 – 31/12/2026</span></span>
-      <span class="text-[#90B2D2] font-medium">Módulos: Inventarios · Envíos · Comisiones · Producción · Cotizaciones</span>
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <!-- Productos más vendidos -->
-      <div class:list={[CARD, 'p-4']}>
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Productos más vendidos</p>
-        <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Ranking por unidades / servicios cerrados</p>
-        <div class="mt-4 space-y-3">
-          {topProducts.map((p) => (
-            <div>
-              <div class="flex justify-between text-[11.5px] text-[#CBD5E1]">
-                <span>{p.name}</span>
-                <span class="font-semibold tabular-nums text-[#F8FAFC]">{p.qty}</span>
-              </div>
-              <div class="mt-1 h-2 w-full bg-[#17243A]">
-                <div class="h-full bg-[#0F6197]" style={`width: ${p.w}%;`}></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Tipos de ventas -->
-      <div class:list={[CARD, 'p-4']}>
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Tipos de ventas</p>
-        <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Canal de atención registrado en cada orden</p>
-        <div class="mt-4 space-y-3">
-          {saleTypes.map((t) => (
-            <div>
-              <div class="flex justify-between text-[11.5px] text-[#CBD5E1]">
-                <span>{t.label}</span>
-                <span class="font-semibold tabular-nums text-[#F8FAFC]">{t.pct}</span>
-              </div>
-              <div class="mt-1 h-2.5 w-full bg-[#17243A]">
-                <div class:list={['h-full', t.color]} style={`width: ${t.w}%;`}></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Ventas por hora -->
-      <div class:list={[CARD, 'p-4']}>
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Ventas por hora</p>
-        <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Identificación de picos de demanda (00h – 22h)</p>
-        <div class="mt-4 flex h-[92px] items-end gap-1.5 border-b border-[#90B2D2]/14">
-          {hourlyBars.map((h) => (
-            <div class="flex h-full flex-1 items-end">
-              <div class="w-full bg-[#90B2D2]/70" style={`height: ${h}%;`}></div>
-            </div>
-          ))}
-        </div>
-        <div class="mt-1.5 flex justify-between text-[10px] tabular-nums text-[#64748B]">
-          <span>00h</span>
-          <span>08h</span>
-          <span>14h</span>
-          <span>22h</span>
-        </div>
-      </div>
-
-      <!-- Control de merma y tiempos de preparación -->
-      <div class:list={[CARD, 'flex flex-col justify-between p-4']}>
-        <div>
-          <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Merma, cajeros y tiempos de preparación</p>
-          <p class="mt-0.5 text-[11px] text-[#8A9BB0]">Indicadores de eficiencia por sucursal en tiempo real</p>
-        </div>
-        <div class="mt-4 grid grid-cols-3 gap-2">
-          <div class="border border-[#90B2D2]/14 bg-[#0D1422] p-3">
-            <p class="text-[10px] uppercase tracking-[0.04em] text-[#94A3B8]">Ventas por cajero</p>
-            <p class="l11-display mt-1 text-[16px] font-bold text-[#F8FAFC]">Activo</p>
-          </div>
-          <div class="border border-[#90B2D2]/14 bg-[#0D1422] p-3">
-            <p class="text-[10px] uppercase tracking-[0.04em] text-[#94A3B8]">Top 10 merma</p>
-            <p class="l11-display mt-1 text-[16px] font-bold text-[#D6B472]">Auditado</p>
-          </div>
-          <div class="border border-[#90B2D2]/14 bg-[#0D1422] p-3">
-            <p class="text-[10px] uppercase tracking-[0.04em] text-[#94A3B8]">Preparación</p>
-            <p class="l11-display mt-1 text-[16px] font-bold tabular-nums text-[#86CEB0]">En seg.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISTA 3 · PUNTO DE VENTA (POS real con Subtotal · IVA · Total) -->
-  <div data-pv-panel="pos" hidden class="space-y-4 p-4 sm:p-5 lg:p-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 border border-[#90B2D2]/14 bg-[#0D1422] px-3.5 py-2.5 text-[12px]">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="border border-[#90B2D2]/22 bg-[#131C2B] px-2.5 py-1 text-[#E2E8F0]">1 · Público General</span>
-        <span class="text-[#94A3B8]">Sucursal Matriz</span>
-      </div>
-      <span class="text-[11.5px] font-medium text-[#90B2D2]">Catálogo táctil · Búsqueda de orden</span>
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <!-- Categorías y subcategorías -->
-      <div class:list={[CARD, 'p-4 lg:col-span-6']}>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">Categorías</p>
-        <div class="mt-2.5 grid grid-cols-2 gap-2">
-          <div class="border border-[#0F6197] bg-[#0F6197]/20 px-3.5 py-3 text-[12.5px] font-semibold text-[#F8FAFC]">
-            Refacciones
-          </div>
-          <div class="border border-[#90B2D2]/16 bg-[#131C2B] px-3.5 py-3 text-[12.5px] font-medium text-[#CBD5E1]">
-            Servicios
-          </div>
-        </div>
-
-        <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#90B2D2]">Subcategorías · Refacciones</p>
-        <div class="mt-2.5 grid grid-cols-3 gap-2">
-          {['Aceites', 'Bujías', 'Filtros'].map((sub) => (
-            <div class="border border-[#90B2D2]/16 bg-[#131C2B] px-3 py-3 text-center text-[12px] font-medium text-[#E2E8F0]">
-              {sub}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Ticket activo -->
-      <div class:list={[CARD, 'flex flex-col p-4 lg:col-span-6']}>
-        <div class="grid grid-cols-12 border-b border-[#90B2D2]/14 pb-2 text-[11px] font-semibold text-[#94A3B8]">
-          <span class="col-span-6">Nombre</span>
-          <span class="col-span-3 text-right">Cant × Precio</span>
-          <span class="col-span-3 text-right">Total</span>
-        </div>
-        <div class="divide-y divide-[#90B2D2]/10 text-[12px]">
-          <div class="grid grid-cols-12 py-2.5 text-[#E2E8F0]">
-            <span class="col-span-6">Aceite de motor 5W-30</span>
-            <span class="col-span-3 text-right tabular-nums text-[#94A3B8]">1 × $650.00</span>
-            <span class="col-span-3 text-right font-semibold tabular-nums">$650.00</span>
-          </div>
-          <div class="grid grid-cols-12 py-2.5 text-[#E2E8F0]">
-            <span class="col-span-6">Filtro de aceite</span>
-            <span class="col-span-3 text-right tabular-nums text-[#94A3B8]">1 × $210.00</span>
-            <span class="col-span-3 text-right font-semibold tabular-nums">$210.00</span>
-          </div>
-          <div class="grid grid-cols-12 py-2.5 text-[#E2E8F0]">
-            <span class="col-span-6">Juego de bujías</span>
-            <span class="col-span-3 text-right tabular-nums text-[#94A3B8]">1 × $390.00</span>
-            <span class="col-span-3 text-right font-semibold tabular-nums">$390.00</span>
-          </div>
-        </div>
-        <div class="mt-auto pt-3 border-t border-[#90B2D2]/14 text-[11.5px] text-[#86CEB0]">
-          Descuento de inventario en línea · Autofactura desde ticket · Corte digital
-        </div>
-      </div>
-    </div>
-
-    <!-- Barra inferior fija de totales (Subtotal · IVA · Total) -->
-    <div class="grid grid-cols-3 border border-[#0F6197]/70 bg-[#0F6197]/22 divide-x divide-[#90B2D2]/20">
-      <div class="px-4 py-3 text-center">
-        <p class="l11-display text-[18px] font-bold tabular-nums text-[#F8FAFC] sm:text-[22px]">$1,077.59</p>
-        <p class="text-[11px] font-medium text-[#CBD5E1]">Subtotal</p>
-      </div>
-      <div class="px-4 py-3 text-center">
-        <p class="l11-display text-[18px] font-bold tabular-nums text-[#F8FAFC] sm:text-[22px]">$172.41</p>
-        <p class="text-[11px] font-medium text-[#CBD5E1]">IVA</p>
-      </div>
-      <div class="px-4 py-3 text-center">
-        <p class="l11-display text-[18px] font-bold tabular-nums text-[#86CEB0] sm:text-[22px]">$1,250.00</p>
-        <p class="text-[11px] font-medium text-[#F8FAFC]">Total</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISTA 4 · CUENTAS POR COBRAR (5 KPIs + tabla anonimizada) -->
-  <div data-pv-panel="cxc" hidden class="space-y-4 p-4 sm:p-5 lg:p-6">
-    <div class="grid grid-cols-2 gap-2 lg:grid-cols-5">
-      {arKpis.map((k) => (
-        <div class:list={[CARD, 'border-t-2 p-3.5', k.accent]}>
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#94A3B8]">{k.label}</p>
-          <p class="l11-display mt-1.5 text-[17px] font-bold tabular-nums text-[#F8FAFC]">{k.value}</p>
-          <p class="mt-1 text-[11px] text-[#8A9BB0]">{k.note}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class:list={[CARD, 'overflow-x-auto']}>
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#90B2D2]/14 px-4 py-3">
-        <p class="text-[12.5px] font-semibold text-[#F8FAFC]">Detalle de cuentas por cobrar</p>
-        <span class="text-[11px] text-[#90B2D2]">Filtros por cliente, agente, sucursal y lote · Exportable a Excel</span>
-      </div>
-      <table class="w-full min-w-[600px] text-left text-[12px]">
-        <thead>
-          <tr class="border-b border-[#90B2D2]/14 text-[11px] font-semibold text-[#94A3B8]">
-            <th class="px-4 py-2.5">Folio</th>
-            <th class="px-4 py-2.5">Cliente</th>
-            <th class="px-4 py-2.5">Sucursal</th>
-            <th class="px-4 py-2.5 text-center">Días atraso</th>
-            <th class="px-4 py-2.5 text-right">Saldo</th>
-            <th class="px-4 py-2.5 text-center">Estatus</th>
-            <th class="px-4 py-2.5 text-right">Acción</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[#90B2D2]/10">
-          {arRows.map((row) => (
-            <tr class="text-[#E2E8F0]">
-              <td class="px-4 py-2.5 tabular-nums text-[#90B2D2]">{row.folio}</td>
-              <td class="px-4 py-2.5 font-medium">{row.client}</td>
-              <td class="px-4 py-2.5 text-[#94A3B8]">{row.branch}</td>
-              <td class="px-4 py-2.5 text-center tabular-nums">{row.days}</td>
-              <td class="px-4 py-2.5 text-right font-semibold tabular-nums">{row.total}</td>
-              <td class="px-4 py-2.5 text-center">
-                <span class:list={['inline-block border px-2 py-0.5 text-[10.5px] font-semibold', row.tone]}>
-                  {row.status}
-                </span>
-              </td>
-              <td class="px-4 py-2.5 text-right">
-                <span class="border border-[#90B2D2]/28 px-2.5 py-1 text-[10.5px] font-medium text-[#CBD5E1]">Abonar</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- VISTA 5 · CUENTAS POR PAGAR (5 KPIs + 2 gráficas de 6 meses) -->
-  <div data-pv-panel="cxp" hidden class="space-y-4 p-4 sm:p-5 lg:p-6">
-    <div class="grid grid-cols-2 gap-2 lg:grid-cols-5">
-      {apKpis.map((k) => (
-        <div class:list={[CARD, 'border-t-2 p-3.5', k.accent]}>
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#94A3B8]">{k.label}</p>
-          <p class="l11-display mt-1.5 text-[17px] font-bold tabular-nums text-[#F8FAFC]">{k.value}</p>
-          <p class="mt-1 text-[11px] text-[#8A9BB0]">{k.note}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <!-- Área descendente 6 meses -->
-      <div class:list={[CARD, 'p-4 lg:col-span-6']}>
-        <p class="text-[12px] font-semibold text-[#86CEB0]">▼ La deuda bajó $8.2M en 6 meses</p>
-        <p class="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-[#94A3B8]">Saldo pendiente al cierre de cada mes</p>
-
-        <svg viewBox="0 0 320 112" class="mt-4 h-[132px] w-full" aria-label="Reducción de saldo pendiente con proveedores en seis meses">
-          <line x1="12" y1="22" x2="306" y2="22" stroke="#90B2D2" stroke-opacity="0.1" />
-          <line x1="12" y1="54" x2="306" y2="54" stroke="#90B2D2" stroke-opacity="0.1" />
-          <line x1="12" y1="86" x2="306" y2="86" stroke="#90B2D2" stroke-opacity="0.14" />
-          <polygon points="18,30 74,21 130,38 186,52 242,72 296,80 296,92 18,92" fill="#0F6197" fill-opacity="0.28" />
-          <polyline points="18,30 74,21 130,38 186,52 242,72 296,80" fill="none" stroke="#90B2D2" stroke-width="2" stroke-linejoin="round" />
-          <circle cx="296" cy="80" r="3.5" fill="#86CEB0" />
-          <text x="18" y="106" fill="#64748B" font-size="9">Jul</text>
-          <text x="71" y="106" fill="#64748B" font-size="9">Ago</text>
-          <text x="126" y="106" fill="#64748B" font-size="9">Sep</text>
-          <text x="181" y="106" fill="#64748B" font-size="9">Oct</text>
-          <text x="236" y="106" fill="#64748B" font-size="9">Nov</text>
-          <text x="285" y="106" fill="#64748B" font-size="9">Dic</text>
-          <text x="256" y="72" fill="#F8FAFC" font-size="10" font-weight="700">$3.8M</text>
-        </svg>
-      </div>
-
-      <!-- Facturado vs Pagado por mes -->
-      <div class:list={[CARD, 'p-4 lg:col-span-6']}>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#94A3B8]">Facturado vs Pagado por mes</p>
-          <div class="flex items-center gap-3 text-[10.5px] text-[#CBD5E1]">
-            <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 bg-[#0F6197]"></span>Facturado</span>
-            <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 bg-[#90B2D2]"></span>Pagado</span>
-          </div>
-        </div>
-
-        <div class="mt-4 grid grid-cols-6 gap-2.5">
-          {apMonths.map((item) => (
-            <div class="flex flex-col items-center">
-              <div class="flex h-[98px] w-full items-end justify-center gap-1 border-b border-[#90B2D2]/14">
-                <div class="w-2.5 bg-[#0F6197] sm:w-3.5" style={`height: ${item.billed}%;`}></div>
-                <div class="w-2.5 bg-[#90B2D2] sm:w-3.5" style={`height: ${item.paid}%;`}></div>
-              </div>
-              <span class="mt-1.5 text-[10.5px] font-medium text-[#CBD5E1]">{item.m}</span>
-              <span class:list={['text-[9.5px] font-semibold tabular-nums', item.up ? 'text-[#D98B82]' : 'text-[#86CEB0]']}>
-                {item.delta}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div class="mt-4">
+        <h4 class="l11-display text-[15px] font-bold text-[#F8FAFC]">Cuentas por pagar</h4>
+        <p class="mt-1 text-[12.5px] leading-snug text-[#94A3B8]">
+          Control de proveedores, vencimientos y flujo mensual.
+        </p>
       </div>
     </div>
   </div>
 </div>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-pv-demo-root]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pv-tab]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-pv-panel]'));
-
-    const activate = (key: string) => {
-      tabs.forEach((btn) => {
-        const active = btn.dataset.pvTab === key;
-        btn.setAttribute('aria-selected', String(active));
-        btn.classList.toggle('border-[#0F6197]', active);
-        btn.classList.toggle('bg-[#0F6197]', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border-[#90B2D2]/18', !active);
-        btn.classList.toggle('bg-transparent', !active);
-        btn.classList.toggle('text-[#94A3B8]', !active);
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.pvPanel !== key;
-      });
-    };
-
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.pvTab) activate(btn.dataset.pvTab);
-      });
-    });
-  });
-</script>

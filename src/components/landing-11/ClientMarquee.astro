@@ -1,7 +1,7 @@
 ---
 import { CLIENTS } from '../../data/integranet';
 
-// Split 53 clients into 2 compact rows (< 4,500px per group) so each animated
+// Split 54 clients into 2 compact rows (< 4,500px per group) so each animated
 // layer stays comfortably inside Chromium's single GPU compositor tile limit.
 const midpoint = Math.ceil(CLIENTS.length / 2);
 const rowOne = CLIENTS.slice(0, midpoint);

@@ -1,0 +1,1450 @@
+---
+import { TRUCKCONTROL_ERP } from '../../data/integranet';
+import {
+  TC_CATEGORIES,
+  TC_CATEGORY_MAP,
+  TC_CORE_HUB,
+  TC_FLOW_LABELS,
+  TC_MODULES,
+  type TcIconName,
+} from '../../data/truckcontrol';
+
+interface Props {
+  mode?: 'full' | 'preview';
+  idPrefix?: string;
+}
+
+const { mode = 'full', idPrefix = 'tc-diag' } = Astro.props;
+
+const ICONS: Record<TcIconName, string> = {
+  wrench:
+    '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  package:
+    '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  calculator:
+    '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8.01" y1="12" y2="12"/><line x1="12" x2="12.01" y1="12" y2="12"/><line x1="16" x2="16.01" y1="12" y2="12"/><line x1="8" x2="8.01" y1="16" y2="16"/><line x1="12" x2="12.01" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="18"/>',
+  container:
+    '<path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/>',
+  warehouse:
+    '<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>',
+  'file-check':
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  'route-doc':
+    '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  receipt:
+    '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
+  'shield-check':
+    '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  globe:
+    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  'shopping-cart':
+    '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  landmark:
+    '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  wallet:
+    '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  banknote:
+    '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  users:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'id-card':
+    '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+  truck:
+    '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  'map-pin':
+    '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+};
+
+// Geometry for full interactive diagram (viewBox: 48 38 824 614)
+const cx = 460;
+const cy = 345;
+const R = 228;
+const HUB_R = 88;
+const NODE_R = 22;
+
+const nodes = TC_MODULES.map((mod, k) => {
+  const deg = -80 + k * 20;
+  const rad = (deg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const nx = cx + R * cos;
+  const ny = cy + R * sin;
+  const sx = cx + (HUB_R + 4) * cos;
+  const sy = cy + (HUB_R + 4) * sin;
+  const ex = cx + (R - NODE_R - 4) * cos;
+  const ey = cy + (R - NODE_R - 4) * sin;
+  const twoLine = mod.labelLines.length === 2;
+
+  let lx = nx;
+  let ly = ny;
+  let anchor: 'start' | 'end' = 'start';
+
+  if (deg === -80) {
+    lx = nx + 10;
+    ly = ny - (twoLine ? 48 : 36);
+    anchor = 'start';
+  } else if (deg === 260) {
+    lx = nx - 10;
+    ly = ny - (twoLine ? 48 : 36);
+    anchor = 'end';
+  } else if (deg === 80) {
+    lx = nx + 10;
+    ly = ny + 40;
+    anchor = 'start';
+  } else if (deg === 100) {
+    lx = nx - 10;
+    ly = ny + 40;
+    anchor = 'end';
+  } else if (deg >= -60 && deg <= 60) {
+    lx = nx + 33;
+    ly = ny + (twoLine ? -3 : 4.5);
+    anchor = 'start';
+  } else {
+    lx = nx - 33;
+    ly = ny + (twoLine ? -3 : 4.5);
+    anchor = 'end';
+  }
+
+  return {
+    ...mod,
+    deg,
+    nx: Number(nx.toFixed(1)),
+    ny: Number(ny.toFixed(1)),
+    sx: Number(sx.toFixed(1)),
+    sy: Number(sy.toFixed(1)),
+    ex: Number(ex.toFixed(1)),
+    ey: Number(ey.toFixed(1)),
+    lx: Number(lx.toFixed(1)),
+    ly: Number(ly.toFixed(1)),
+    anchor,
+    catColor: TC_CATEGORY_MAP[mod.category].color,
+  };
+});
+
+const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
+
+// Build unique cross-module synergy arcs (quadratic bezier bent gently toward the hub)
+const arcSet = new Set<string>();
+const synergyArcs: Array<{ from: string; to: string; d: string }> = [];
+for (const n of nodes) {
+  for (const targetId of n.connected) {
+    const key = [n.id, targetId].sort().join('--');
+    if (arcSet.has(key) || !nodeById[targetId]) continue;
+    arcSet.add(key);
+    const t = nodeById[targetId];
+    // Control point pulled inward slightly so arcs sweep cleanly around the hub ring
+    const mx = (n.nx + t.nx) / 2;
+    const my = (n.ny + t.ny) / 2;
+    const pull = 0.56;
+    const qx = mx + (cx - mx) * pull;
+    const qy = my + (cy - my) * pull;
+    synergyArcs.push({
+      from: n.id,
+      to: targetId,
+      d: `M ${n.nx} ${n.ny} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${t.nx} ${t.ny}`,
+    });
+  }
+}
+
+// Tick marks every 20 degrees aligned to nodes
+const ticks = nodes.map((n) => {
+  const rad = (n.deg * Math.PI) / 180;
+  const r1 = HUB_R + 18;
+  const r2 = HUB_R + 26;
+  return {
+    x1: (cx + r1 * Math.cos(rad)).toFixed(1),
+    y1: (cy + r1 * Math.sin(rad)).toFixed(1),
+    x2: (cx + r2 * Math.cos(rad)).toFixed(1),
+    y2: (cy + r2 * Math.sin(rad)).toFixed(1),
+  };
+});
+
+// Preview mode geometry (compact 16:9 dark banner for /)
+const pCx = 200;
+const pCy = 112;
+const pR = 84;
+const pHubR = 32;
+const previewNodes = TC_MODULES.map((mod, k) => {
+  const deg = -80 + k * 20;
+  const rad = (deg * Math.PI) / 180;
+  const x = pCx + pR * Math.cos(rad);
+  const y = pCy + pR * Math.sin(rad);
+  const sx = pCx + (pHubR + 2) * Math.cos(rad);
+  const sy = pCy + (pHubR + 2) * Math.sin(rad);
+  const ex = pCx + (pR - 8) * Math.cos(rad);
+  const ey = pCy + (pR - 8) * Math.sin(rad);
+  return {
+    id: mod.id,
+    cat: mod.category,
+    x: Number(x.toFixed(1)),
+    y: Number(y.toFixed(1)),
+    sx: Number(sx.toFixed(1)),
+    sy: Number(sy.toFixed(1)),
+    ex: Number(ex.toFixed(1)),
+    ey: Number(ey.toFixed(1)),
+    delay: (k * 0.28).toFixed(2),
+    highlight: k % 4 === 0 || mod.id === 'carta-porte' || mod.id === 'gps',
+  };
+});
+
+// Default active node: Rutas y Tráfico GPS (id: 'gps', index 18) or Carta Porte (index 7)
+const defaultId = 'gps';
+const defaultMod = nodeById[defaultId];
+const defaultCat = TC_CATEGORY_MAP[defaultMod.category];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const INTEGRATION_TARGET_MAP: Record<string, string> = {
+  'Carta Porte': 'carta-porte',
+  'e-Manifest': 'e-manifest',
+  'C-TPAT': 'ctpat',
+  'CONTPAQi Comercial': 'facturacion',
+  QuickBooks: 'bancos',
+};
+const serializedModules = JSON.stringify(
+  nodes.map((n) => ({
+    id: n.id,
+    index: n.index,
+    title: n.title,
+    category: n.category,
+    categoryLabel: TC_CATEGORY_MAP[n.category].label,
+    catColor: n.catColor,
+    flow: n.flow,
+    flowLabel: TC_FLOW_LABELS[n.flow],
+    summary: n.summary,
+    capabilities: n.capabilities,
+    connected: n.connected,
+    integrations: n.integrations ?? [],
+    deg: n.deg,
+  })),
+);
+---
+
+{mode === 'preview' ? (
+  <div class="tc-preview relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#9BC0E2]/24 bg-[#111A28]">
+    <!-- Faint architectural dot grid -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-35"
+      style="background-image: radial-gradient(rgba(155, 192, 226, 0.24) 1px, transparent 1px); background-size: 20px 20px;"
+    ></div>
+
+    <svg
+      viewBox="0 0 400 225"
+      class="relative z-10 h-full w-full"
+      role="img"
+      aria-label="Vista previa interactiva de los 18 módulos de TruckControl ERP conectados al núcleo central"
+    >
+      <!-- Outer blueprint rings -->
+      <circle cx={pCx} cy={pCy} r="102" fill="none" stroke="#9BC0E2" stroke-opacity="0.09" stroke-width="1" />
+      <circle cx={pCx} cy={pCy} r={pR} fill="none" stroke="#9BC0E2" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4" />
+      <circle cx={pCx} cy={pCy} r="58" fill="none" stroke="#4A83B0" stroke-opacity="0.22" stroke-width="1" class="tc-orbit-slow" />
+      <circle cx={pCx} cy={pCy} r="44" fill="none" stroke="#9BC0E2" stroke-opacity="0.18" stroke-width="1.25" stroke-dasharray="34 20" class="tc-orbit-rev" />
+
+      <!-- Subtle crosshair -->
+      <line x1="68" y1={pCy} x2="332" y2={pCy} stroke="#9BC0E2" stroke-opacity="0.07" stroke-width="1" />
+      <line x1={pCx} y1="10" x2={pCx} y2="215" stroke="#9BC0E2" stroke-opacity="0.07" stroke-width="1" />
+
+      <!-- Spokes & subtle animated pulses -->
+      {previewNodes.map((n) => (
+        <g>
+          <line
+            x1={n.sx}
+            y1={n.sy}
+            x2={n.ex}
+            y2={n.ey}
+            stroke={n.highlight ? '#9BC0E2' : '#4E6981'}
+            stroke-opacity={n.highlight ? '0.52' : '0.32'}
+            stroke-width={n.highlight ? '1.2' : '0.9'}
+          />
+          {n.highlight && (
+            <line
+              x1={n.sx}
+              y1={n.sy}
+              x2={n.ex}
+              y2={n.ey}
+              stroke="#9BC0E2"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="8 60"
+              class="tc-preview-pulse"
+              style={`animation-delay: ${n.delay}s;`}
+            />
+          )}
+        </g>
+      ))}
+
+      <!-- 18 Module nodes -->
+      {previewNodes.map((n) => (
+        <g class="transition-transform duration-300">
+          <circle
+            cx={n.x}
+            cy={n.y}
+            r={n.highlight ? '6.5' : '5'}
+            fill={n.highlight ? '#2B6490' : '#1C293C'}
+            stroke={n.highlight ? '#9BC0E2' : '#5E82A3'}
+            stroke-width={n.highlight ? '1.4' : '1'}
+          />
+          {n.highlight && (
+            <circle cx={n.x} cy={n.y} r="2" fill="#F8FAFC" />
+          )}
+        </g>
+      ))}
+
+      <!-- Side technical annotations -->
+      <g class="hidden sm:block" fill="#9BC0E2" font-size="8.2" font-weight="600" letter-spacing="0.06em" opacity="0.88">
+        <text x="16" y="34">18 MÓDULOS</text>
+        <text x="16" y="46" fill="#B4C5D8" font-weight="500">Núcleo modular</text>
+        <text x="16" y="152">APPS MÓVILES</text>
+        <text x="16" y="164" fill="#B4C5D8" font-weight="500">Chofer · Guardia</text>
+
+        <text x="384" y="34" text-anchor="end">BINACIONAL</text>
+        <text x="384" y="46" text-anchor="end" fill="#B4C5D8" font-weight="500">Carta Porte · e-Manifest</text>
+        <text x="384" y="152" text-anchor="end">INTEGRACIÓN</text>
+        <text x="384" y="164" text-anchor="end" fill="#B4C5D8" font-weight="500">CONTPAQi · QuickBooks</text>
+      </g>
+
+      <!-- Central TruckControl hub -->
+      <circle cx={pCx} cy={pCy} r={pHubR + 2} fill="#131C2B" stroke="#4A83B0" stroke-opacity="0.55" stroke-width="1.2" />
+      <circle cx={pCx} cy={pCy} r={pHubR - 4} fill="#1D2E45" stroke="#9BC0E2" stroke-opacity="0.7" stroke-width="1.4" />
+      <text x={pCx} y={pCy - 3} text-anchor="middle" fill="#F8FAFC" font-size="7.4" font-weight="800" letter-spacing="0.06em">
+        TRUCK
+      </text>
+      <text x={pCx} y={pCy + 6} text-anchor="middle" fill="#9BC0E2" font-size="7.4" font-weight="800" letter-spacing="0.06em">
+        CONTROL
+      </text>
+      <text x={pCx} y={pCy + 16} text-anchor="middle" fill="#B4C5D8" font-size="6.1" font-weight="700" letter-spacing="0.18em">
+        ERP
+      </text>
+    </svg>
+
+    <div class="pointer-events-none absolute inset-x-3 bottom-2.5 z-20 flex items-center justify-between gap-2 text-[10px]">
+      <span class="rounded-md border border-[#9BC0E2]/26 bg-[#131C2B]/90 px-2 py-0.5 font-semibold text-[#E2E8F0]">
+        Diagrama interactivo
+      </span>
+      <span class="rounded-md border border-[#4A83B0]/60 bg-[#2B6490]/90 px-2 py-0.5 font-semibold text-white">
+        Explorar módulos →
+      </span>
+    </div>
+  </div>
+) : (
+  <div
+    class="tc-diagram-root"
+    data-tc-diagram={idPrefix}
+    data-tc-modules={serializedModules}
+    data-tc-default={defaultId}
+  >
+    <!-- Top Controls Bar: Category Filters + Auto-tour Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filtrar módulos por área">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tc-filter="all"
+          class="tc-filter-btn is-active cursor-pointer rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors"
+        >
+          Todos <span class="ml-1 tabular-nums opacity-75">18</span>
+        </button>
+        {TC_CATEGORIES.map((cat) => {
+          const count = TC_MODULES.filter((m) => m.category === cat.key).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tc-filter={cat.key}
+              class="tc-filter-btn cursor-pointer rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors"
+            >
+              {cat.shortLabel} <span class="ml-1 tabular-nums opacity-70">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden text-[11.5px] text-[#B4C5D8] xl:inline">
+          Haz clic o pasa el cursor sobre un módulo
+        </span>
+        <button
+          type="button"
+          data-tc-autoplay
+          aria-pressed="true"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#9BC0E2]/28 bg-[#172334] px-3 py-1.5 text-[11.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#9BC0E2]/60 hover:bg-[#25354C]"
+        >
+          <span class="tc-autoplay-dot h-2 w-2 rounded-full bg-[#9BC0E2]" aria-hidden="true"></span>
+          <span data-tc-autoplay-label>Pausar recorrido</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 12-col Split: Interactive Radial Constellation + Live Inspector -->
+    <div class="mt-5 grid grid-cols-1 items-stretch gap-5 lg:h-[708px] lg:grid-cols-12 lg:gap-6">
+      <!-- LEFT 7 COLS: Radial SVG Constellation -->
+      <div class="relative flex min-h-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#9BC0E2]/24 bg-[#131C2B] p-2.5 sm:p-4 lg:col-span-7 lg:h-full">
+        <!-- Subtle architectural blueprint grid backdrop -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 opacity-45"
+          style="background-image: radial-gradient(rgba(155, 192, 226, 0.14) 1px, transparent 1px); background-size: 24px 24px;"
+        ></div>
+
+        <!-- Radial SVG -->
+        <div class="relative z-10 flex flex-1 items-center justify-center">
+          <svg
+            viewBox="64 46 792 598"
+            class="tc-svg block h-auto w-full select-none"
+            role="group"
+            aria-label="Diagrama interactivo de los 18 módulos de TruckControl ERP"
+          >
+            <defs>
+              <radialGradient id={`${idPrefix}-hub-grad`} cx="50%" cy="42%" r="60%">
+                <stop offset="0%" stop-color="#2E4A6B" />
+                <stop offset="65%" stop-color="#1D2F47" />
+                <stop offset="100%" stop-color="#131C2B" />
+              </radialGradient>
+              <radialGradient id={`${idPrefix}-ambient`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2B6490" stop-opacity="0.22" />
+                <stop offset="65%" stop-color="#2B6490" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#2B6490" stop-opacity="0" />
+              </radialGradient>
+              <clipPath id={`${idPrefix}-logo-clip`}>
+                <circle cx={cx} cy={cy - 18} r="31" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft matte radial ambient wash (zero neon glow) -->
+            <circle cx={cx} cy={cy} r="275" fill={`url(#${idPrefix}-ambient)`} pointer-events="none" />
+
+            <!-- Architectural crosshair hairlines -->
+            <line x1={cx - 260} y1={cy} x2={cx + 260} y2={cy} stroke="#9BC0E2" stroke-opacity="0.06" stroke-width="1" pointer-events="none" />
+            <line x1={cx} y1={cy - 260} x2={cx} y2={cy + 260} stroke="#9BC0E2" stroke-opacity="0.06" stroke-width="1" pointer-events="none" />
+
+            <!-- Concentric blueprint orbit rings -->
+            <circle cx={cx} cy={cy} r={R} fill="none" stroke="#9BC0E2" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 5" pointer-events="none" />
+            <circle cx={cx} cy={cy} r="168" fill="none" stroke="#4A83B0" stroke-opacity="0.16" stroke-width="1" pointer-events="none" />
+            <circle cx={cx} cy={cy} r={HUB_R + 28} fill="none" stroke="#9BC0E2" stroke-opacity="0.12" stroke-width="1" class="tc-orbit-slow" stroke-dasharray="20 14 4 14" pointer-events="none" />
+
+            <!-- Rotating outer bearing arc pointing toward active module -->
+            <g class="tc-bearing-group" pointer-events="none" style={`transform-origin: ${cx}px ${cy}px; transform: rotate(${defaultMod.deg}deg);`}>
+              <path
+                d={`M ${cx + HUB_R + 10} ${cy - 34} A ${HUB_R + 16} ${HUB_R + 16} 0 0 1 ${cx + HUB_R + 10} ${cy + 34}`}
+                fill="none"
+                stroke="#9BC0E2"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                opacity="0.9"
+              />
+              <polygon
+                points={`${cx + HUB_R + 16},${cy} ${cx + HUB_R + 23},${cy - 4} ${cx + HUB_R + 23},${cy + 4}`}
+                fill="#9BC0E2"
+              />
+            </g>
+
+            <!-- 18 subtle radial ticks -->
+            <g aria-hidden="true">
+              {ticks.map((t) => (
+                <line
+                  x1={t.x1}
+                  y1={t.y1}
+                  x2={t.x2}
+                  y2={t.y2}
+                  stroke="#9BC0E2"
+                  stroke-opacity="0.22"
+                  stroke-width="1"
+                />
+              ))}
+            </g>
+
+            <!-- Cross-module synergy arcs (shown smoothly when active/hovered) -->
+            <g class="tc-synergy-layer" aria-hidden="true">
+              {synergyArcs.map((arc) => (
+                <path
+                  d={arc.d}
+                  fill="none"
+                  stroke="#9BC0E2"
+                  stroke-width="1.35"
+                  stroke-dasharray="4 5"
+                  class="tc-synergy-arc"
+                  data-arc-from={arc.from}
+                  data-arc-to={arc.to}
+                />
+              ))}
+            </g>
+
+            <!-- Radial spokes connecting each module to the ERP core -->
+            <g class="tc-spokes-layer" aria-hidden="true">
+              {nodes.map((n) => (
+                <g class="tc-spoke-wrap" data-spoke-id={n.id} data-spoke-cat={n.category}>
+                  <line
+                    x1={n.sx}
+                    y1={n.sy}
+                    x2={n.ex}
+                    y2={n.ey}
+                    class="tc-spoke-base"
+                    stroke="#9BC0E2"
+                    stroke-width="1.2"
+                  />
+                  <line
+                    x1={n.sx}
+                    y1={n.sy}
+                    x2={n.ex}
+                    y2={n.ey}
+                    class:list={['tc-spoke-pulse', n.flow === 'in' ? 'is-in' : 'is-out']}
+                    stroke="#9BC0E2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-dasharray="12 120"
+                  />
+                </g>
+              ))}
+            </g>
+
+            <!-- Central TruckControl ERP Core Hub -->
+            <g class="tc-hub">
+              <circle cx={cx} cy={cy} r={HUB_R + 4} fill="none" stroke="#4A83B0" stroke-opacity="0.38" stroke-width="1.2" />
+              <circle cx={cx} cy={cy} r={HUB_R - 2} fill={`url(#${idPrefix}-hub-grad)`} stroke="#9BC0E2" stroke-opacity="0.55" stroke-width="1.5" />
+              <circle cx={cx} cy={cy} r={HUB_R - 10} fill="none" stroke="#9BC0E2" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 4" />
+
+              <!-- Real TruckControl Logo inside hub -->
+              <image
+                href={TRUCKCONTROL_ERP.logo}
+                x={cx - 32}
+                y={cy - 50}
+                width="64"
+                height="64"
+                clip-path={`url(#${idPrefix}-logo-clip)`}
+                preserveAspectRatio="xMidYMid meet"
+              />
+
+              <text x={cx} y={cy + 26} text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="800" letter-spacing="0.06em" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+                TRUCK CONTROL
+              </text>
+              <text x={cx} y={cy + 41} text-anchor="middle" fill="#9BC0E2" font-size="10.5" font-weight="700" letter-spacing="0.24em" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+                ERP
+              </text>
+              <text
+                data-tc-hub-counter
+                x={cx}
+                y={cy + 58}
+                text-anchor="middle"
+                fill="#B4C5D8"
+                font-size="9.5"
+                font-weight="600"
+                letter-spacing="0.08em"
+                font-family="Plus Jakarta Sans, system-ui, sans-serif"
+              >
+                {pad2(defaultMod.index)} / 18
+              </text>
+            </g>
+
+            <!-- 18 Interactive Module Nodes -->
+            <g class="tc-nodes-layer">
+              {nodes.map((n) => {
+                const isDefault = n.id === defaultId;
+                return (
+                  <g
+                    class:list={['tc-node', isDefault && 'is-active']}
+                    data-node-id={n.id}
+                    data-node-cat={n.category}
+                    role="button"
+                    tabindex={isDefault ? '0' : '-1'}
+                    aria-pressed={isDefault ? 'true' : 'false'}
+                    aria-label={`${pad2(n.index)}. ${n.title}`}
+                  >
+                    <!-- Invisible generous hit target -->
+                    <circle cx={n.nx} cy={n.ny} r="30" fill="transparent" />
+
+                    <!-- Outer focus/active matte halo ring -->
+                    <circle
+                      cx={n.nx}
+                      cy={n.ny}
+                      r={NODE_R + 6}
+                      class="tc-node-ring"
+                      fill="none"
+                      stroke="#9BC0E2"
+                      stroke-width="1.4"
+                    />
+
+                    <!-- Main circle badge -->
+                    <circle
+                      cx={n.nx}
+                      cy={n.ny}
+                      r={NODE_R}
+                      class="tc-node-circle"
+                      fill="#1D2D44"
+                      stroke={n.catColor}
+                      stroke-width="1.4"
+                    />
+
+                    <!-- Crisp inline icon centered inside circle -->
+                    <g
+                      transform={`translate(${n.nx - 9.5}, ${n.ny - 9.5}) scale(0.792)`}
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="tc-node-icon"
+                      set:html={ICONS[n.icon]}
+                    />
+
+                    <!-- Label text placed with verified zero-overlap coordinates -->
+                    <text
+                      x={n.lx}
+                      y={n.ly}
+                      text-anchor={n.anchor}
+                      class="tc-node-label"
+                      font-family="Plus Jakarta Sans, IBM Plex Sans, system-ui, sans-serif"
+                      font-size="12.2"
+                      font-weight="600"
+                    >
+                      {n.labelLines.map((line, i) => (
+                        <tspan x={n.lx} dy={i === 0 ? '0' : '14.5'}>
+                          {line}
+                        </tspan>
+                      ))}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+        </div>
+
+        <!-- Subtle footer bar inside diagram canvas: BI + Core legend -->
+        <div class="relative z-10 mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[#9BC0E2]/14 px-2 pt-2.5 text-[11px] text-[#B4C5D8]">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-3 rounded-full bg-[#9BC0E2]" aria-hidden="true"></span>
+              Módulo activo
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-0 w-3 border-t border-dashed border-[#9BC0E2]/80" aria-hidden="true"></span>
+              Flujos conectados
+            </span>
+          </div>
+          <span class="font-semibold text-[#D1DCE8]">
+            {TC_CORE_HUB.subtitle}
+          </span>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLS: Synchronized Live Detail Inspector -->
+      <div class="flex min-h-0 flex-col justify-between gap-4 lg:col-span-5 lg:h-full">
+        <div
+          class="tc-inspector flex h-[716px] flex-col overflow-hidden rounded-2xl border border-[#9BC0E2]/26 bg-[#172334] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:h-[620px] sm:p-6 lg:h-auto lg:min-h-0 lg:flex-1"
+          aria-live="polite"
+        >
+          <!-- Inspector header: index + category + nav -->
+          <div class="flex items-start justify-between gap-3 border-b border-[#9BC0E2]/18 pb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                data-tc-insp-index
+                class="l11-display rounded-md border border-[#9BC0E2]/34 bg-[#25354C] px-2 py-0.5 text-[11px] font-bold tabular-nums text-[#F8FAFC]"
+              >
+                {pad2(defaultMod.index)} / 18
+              </span>
+              <span
+                data-tc-insp-cat
+                class="rounded-md border border-[#4A83B0]/60 bg-[#2B6490]/28 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#9BC0E2]"
+              >
+                {defaultCat.label}
+              </span>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                data-tc-prev
+                aria-label="Módulo anterior"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#9BC0E2]/24 bg-[#25354C] text-[#E2E8F0] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-tc-next
+                aria-label="Siguiente módulo"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#9BC0E2]/24 bg-[#25354C] text-[#E2E8F0] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animated content body -->
+          <div data-tc-insp-body class="mt-4 flex flex-1 flex-col transition-[opacity,transform] duration-200">
+            <div class="flex items-center gap-2 text-[11px] font-medium text-[#9BC0E2]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#9BC0E2]" aria-hidden="true"></span>
+              <span data-tc-insp-flow>{TC_FLOW_LABELS[defaultMod.flow]}</span>
+            </div>
+
+            <h4
+              data-tc-insp-title
+              class="l11-display mt-2 text-[22px] font-bold leading-tight tracking-[-0.015em] text-[#F8FAFC]"
+            >
+              {defaultMod.title}
+            </h4>
+
+            <p data-tc-insp-summary class="mt-2.5 text-[13.5px] leading-[1.6] text-[#D1DCE8]">
+              {defaultMod.summary}
+            </p>
+
+            <ul data-tc-insp-caps class="mt-4 space-y-2.5 border-t border-[#9BC0E2]/16 pt-4 text-[12.5px] leading-snug text-[#E2E8F0]">
+              {defaultMod.capabilities.map((cap) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-[6px] h-[3px] w-[8px] shrink-0 rounded-full bg-[#4A83B0]" aria-hidden="true"></span>
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Connected Modules (clickable to jump around the wheel) -->
+            <div class="mt-5 border-t border-[#9BC0E2]/16 pt-4">
+              <p class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#B4C5D8]">
+                Se integra en vivo con
+              </p>
+              <div data-tc-insp-connected class="mt-2.5 flex flex-wrap gap-1.5">
+                {defaultMod.connected.map((cid) => {
+                  const target = nodeById[cid];
+                  if (!target) return null;
+                  return (
+                    <button
+                      type="button"
+                      data-tc-jump={cid}
+                      class="cursor-pointer rounded-md border border-[#9BC0E2]/26 bg-[#25354C] px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490] hover:text-white"
+                    >
+                      {target.title} →
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <!-- Extra integration / app tags for active module (always reserved to prevent height jumps) -->
+            <div data-tc-insp-extra-wrap class="mt-auto pt-4">
+              <p class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#B4C5D8]">
+                Apps y enlaces vinculados
+              </p>
+              <div data-tc-insp-extra class="mt-2 flex min-h-[26px] flex-wrap gap-1.5">
+                {defaultMod.integrations?.length ? (
+                  defaultMod.integrations.map((item) => (
+                    <span class="rounded-md border border-[#4A83B0]/65 bg-[#2B6490]/28 px-2.5 py-1 text-[10.5px] font-semibold text-[#F8FAFC]">
+                      {item}
+                    </span>
+                  ))
+                ) : (
+                  <span class="rounded-md border border-[#9BC0E2]/22 bg-[#25354C] px-2.5 py-1 text-[10.5px] font-medium text-[#B4C5D8]">
+                    Núcleo nativo ERP
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress dot bar (18 modules) -->
+          <div class="mt-5 flex items-center gap-1 border-t border-[#9BC0E2]/14 pt-3.5" aria-label="Indicador de módulo seleccionado">
+            {nodes.map((n) => (
+              <button
+                type="button"
+                data-tc-jump={n.id}
+                title={`${pad2(n.index)}. ${n.title}`}
+                aria-label={`Ir a ${n.title}`}
+                class:list={[
+                  'tc-progress-dot h-1.5 flex-1 cursor-pointer rounded-full transition-[background-color,opacity]',
+                  n.id === defaultId ? 'is-active bg-[#9BC0E2]' : 'bg-[#4E6981]/50 hover:bg-[#9BC0E2]/70',
+                ]}
+              />
+            ))}
+          </div>
+        </div>
+
+        <!-- Global Core Bridges & Mobile Apps Strip -->
+        <div class="rounded-xl border border-[#9BC0E2]/20 bg-[#172334]/75 p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#9BC0E2]">
+              Integraciones nativas y apps
+            </span>
+            <span class="text-[10.5px] text-[#B4C5D8]">Enlazado al núcleo ERP</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            {TRUCKCONTROL_ERP.integrations.map((tag) => {
+              const targetId = INTEGRATION_TARGET_MAP[tag];
+              return targetId ? (
+                <button
+                  type="button"
+                  data-tc-jump={targetId}
+                  class="cursor-pointer rounded-md border border-[#9BC0E2]/28 bg-[#25354C] px-2 py-1 text-[10.5px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490]"
+                >
+                  {tag}
+                </button>
+              ) : (
+                <span class="rounded-md border border-[#9BC0E2]/28 bg-[#25354C] px-2 py-1 text-[10.5px] font-semibold text-[#E2E8F0]">
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile/Tablet Compact Module Selector Strip (easy tapping on narrow viewports) -->
+    <div class="mt-4 lg:hidden">
+      <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#B4C5D8]">
+        Todos los módulos ({TC_MODULES.length})
+      </p>
+      <div class="flex gap-1.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
+        {nodes.map((n) => (
+          <button
+            type="button"
+            data-tc-chip={n.id}
+            data-chip-cat={n.category}
+            class:list={[
+              'tc-mobile-chip shrink-0 cursor-pointer rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
+              n.id === defaultId
+                ? 'is-active border-[#9BC0E2] bg-[#2B6490] text-white'
+                : 'border-[#9BC0E2]/22 bg-[#172334] text-[#D1DCE8] hover:border-[#9BC0E2]/55',
+            ]}
+          >
+            <span class="mr-1 tabular-nums opacity-70">{pad2(n.index)}</span>
+            {n.title}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  @keyframes tc-spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes tc-spin-rev {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes tc-pulse-out {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -132;
+    }
+  }
+
+  @keyframes tc-pulse-in {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 132;
+    }
+  }
+
+  @keyframes tc-preview-flow {
+    from {
+      stroke-dashoffset: 0;
+      opacity: 0.15;
+    }
+    30% {
+      opacity: 0.9;
+    }
+    to {
+      stroke-dashoffset: -68;
+      opacity: 0.15;
+    }
+  }
+
+  .tc-orbit-slow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tc-spin-slow 54s linear infinite;
+  }
+
+  .tc-orbit-rev {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tc-spin-rev 38s linear infinite;
+  }
+
+  .tc-preview-pulse {
+    animation: tc-preview-flow 3.4s linear infinite;
+  }
+
+  .tc-bearing-group {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Filter tabs */
+  .tc-filter-btn {
+    border-color: rgba(155, 192, 226, 0.24);
+    background-color: #172334;
+    color: #d1dce8;
+  }
+
+  .tc-filter-btn:hover {
+    border-color: rgba(155, 192, 226, 0.55);
+    color: #f8fafc;
+  }
+
+  .tc-filter-btn.is-active {
+    border-color: #9bc0e2;
+    background-color: #2b6490;
+    color: #ffffff;
+  }
+
+  /* Spokes */
+  .tc-spoke-base {
+    stroke-opacity: 0.16;
+    transition: stroke-opacity 240ms ease, stroke-width 240ms ease, stroke 240ms ease;
+  }
+
+  .tc-spoke-pulse {
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .tc-spoke-wrap.is-filtered .tc-spoke-base {
+    stroke-opacity: 0.34;
+  }
+
+  .tc-spoke-wrap.is-dimmed .tc-spoke-base {
+    stroke-opacity: 0.05;
+  }
+
+  .tc-spoke-wrap.is-connected .tc-spoke-base {
+    stroke: #9bc0e2;
+    stroke-opacity: 0.55;
+    stroke-width: 1.5;
+  }
+
+  .tc-spoke-wrap.is-active .tc-spoke-base {
+    stroke: #9bc0e2;
+    stroke-opacity: 0.92;
+    stroke-width: 2.2;
+  }
+
+  .tc-spoke-wrap.is-active .tc-spoke-pulse {
+    opacity: 0.95;
+  }
+
+  .tc-spoke-wrap.is-active .tc-spoke-pulse.is-out {
+    animation: tc-pulse-out 1.65s linear infinite;
+  }
+
+  .tc-spoke-wrap.is-active .tc-spoke-pulse.is-in {
+    animation: tc-pulse-in 1.65s linear infinite;
+  }
+
+  .tc-spoke-wrap.is-connected .tc-spoke-pulse {
+    opacity: 0.45;
+  }
+
+  .tc-spoke-wrap.is-connected .tc-spoke-pulse.is-out {
+    animation: tc-pulse-out 2.6s linear infinite;
+  }
+
+  .tc-spoke-wrap.is-connected .tc-spoke-pulse.is-in {
+    animation: tc-pulse-in 2.6s linear infinite;
+  }
+
+  /* Cross-module curved synergy arcs */
+  .tc-synergy-arc {
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  .tc-synergy-arc.is-visible {
+    opacity: 0.48;
+  }
+
+  /* Nodes */
+  .tc-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 240ms ease;
+  }
+
+  .tc-node-ring {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.84);
+    transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tc-node-circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 220ms ease, stroke 220ms ease, stroke-width 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tc-node-icon {
+    color: #9bc0e2;
+    transition: color 220ms ease;
+    pointer-events: none;
+  }
+
+  .tc-node-label {
+    fill: #c7d5e5;
+    transition: fill 220ms ease;
+    pointer-events: none;
+  }
+
+  .tc-node.is-dimmed {
+    opacity: 0.24;
+  }
+
+  .tc-node:hover .tc-node-circle,
+  .tc-node:focus-visible .tc-node-circle {
+    fill: #27405e;
+    stroke: #9bc0e2;
+    stroke-width: 1.9;
+    transform: scale(1.07);
+  }
+
+  .tc-node:hover .tc-node-label,
+  .tc-node:focus-visible .tc-node-label {
+    fill: #f8fafc;
+  }
+
+  .tc-node.is-connected .tc-node-circle {
+    fill: #223854;
+    stroke: #9bc0e2;
+    stroke-width: 1.7;
+  }
+
+  .tc-node.is-connected .tc-node-ring {
+    opacity: 0.32;
+    transform: scale(1);
+  }
+
+  .tc-node.is-connected .tc-node-icon {
+    color: #e2e8f0;
+  }
+
+  .tc-node.is-connected .tc-node-label {
+    fill: #f1f5f9;
+  }
+
+  .tc-node.is-active .tc-node-circle {
+    fill: #2b6490;
+    stroke: #f8fafc;
+    stroke-width: 2;
+    transform: scale(1.1);
+  }
+
+  .tc-node.is-active .tc-node-ring {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+
+  .tc-node.is-active .tc-node-icon {
+    color: #ffffff;
+  }
+
+  .tc-node.is-active .tc-node-label {
+    fill: #ffffff;
+    font-weight: 700;
+  }
+
+  .tc-autoplay-dot {
+    transition: background-color 200ms ease, opacity 200ms ease;
+  }
+
+  .tc-autoplay-paused .tc-autoplay-dot {
+    background-color: #64748b;
+  }
+
+  .tc-insp-swap {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-orbit-slow,
+    .tc-orbit-rev,
+    .tc-preview-pulse,
+    .tc-spoke-pulse {
+      animation: none !important;
+    }
+    .tc-bearing-group,
+    .tc-node-circle,
+    .tc-node-ring {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  type ModData = {
+    id: string;
+    index: number;
+    title: string;
+    category: string;
+    categoryLabel: string;
+    catColor: string;
+    flow: 'in' | 'out' | 'bidi';
+    flowLabel: string;
+    summary: string;
+    capabilities: string[];
+    connected: string[];
+    integrations: string[];
+    deg: number;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-tc-diagram]').forEach((root) => {
+    const raw = root.dataset.tcModules;
+    if (!raw) return;
+
+    const modules: ModData[] = JSON.parse(raw);
+    const byId = new Map<string, ModData>(modules.map((m) => [m.id, m]));
+    const pad2 = (n: number) => String(n).padStart(2, '0');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const nodeEls = Array.from(root.querySelectorAll<SVGGElement>('[data-node-id]'));
+    const spokeEls = Array.from(root.querySelectorAll<SVGGElement>('[data-spoke-id]'));
+    const arcEls = Array.from(root.querySelectorAll<SVGPathElement>('[data-arc-from]'));
+    const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tc-filter]'));
+    const progressDots = Array.from(root.querySelectorAll<HTMLButtonElement>('.tc-progress-dot'));
+    const mobileChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tc-chip]'));
+    const bearingEl = root.querySelector<SVGGElement>('.tc-bearing-group');
+    const hubCounter = root.querySelector<SVGTextElement>('[data-tc-hub-counter]');
+
+    const inspBody = root.querySelector<HTMLElement>('[data-tc-insp-body]');
+    const inspIndex = root.querySelector<HTMLElement>('[data-tc-insp-index]');
+    const inspCat = root.querySelector<HTMLElement>('[data-tc-insp-cat]');
+    const inspFlow = root.querySelector<HTMLElement>('[data-tc-insp-flow]');
+    const inspTitle = root.querySelector<HTMLElement>('[data-tc-insp-title]');
+    const inspSummary = root.querySelector<HTMLElement>('[data-tc-insp-summary]');
+    const inspCaps = root.querySelector<HTMLUListElement>('[data-tc-insp-caps]');
+    const inspConnected = root.querySelector<HTMLElement>('[data-tc-insp-connected]');
+    const inspExtraWrap = root.querySelector<HTMLElement>('[data-tc-insp-extra-wrap]');
+    const inspExtra = root.querySelector<HTMLElement>('[data-tc-insp-extra]');
+
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-tc-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-tc-next]');
+    const autoBtn = root.querySelector<HTMLButtonElement>('[data-tc-autoplay]');
+    const autoLabel = root.querySelector<HTMLElement>('[data-tc-autoplay-label]');
+
+    let activeId = root.dataset.tcDefault || modules[0].id;
+    let activeFilter = 'all';
+    let autoPlay = !prefersReduced;
+    let hovered = false;
+    let inView = false;
+    let timer: number | undefined;
+    let currentAngle = byId.get(activeId)?.deg ?? 0;
+
+    const getVisibleModules = () =>
+      activeFilter === 'all' ? modules : modules.filter((m) => m.category === activeFilter);
+
+    const updateBearing = (targetDeg: number) => {
+      if (!bearingEl) return;
+      // Rotate via shortest angular path so the bearing arc never spins backwards 340°
+      let delta = ((targetDeg - currentAngle) % 360 + 540) % 360 - 180;
+      currentAngle += delta;
+      bearingEl.style.transform = `rotate(${currentAngle}deg)`;
+    };
+
+    const renderConnectedButtons = (ids: string[]) => {
+      if (!inspConnected) return;
+      inspConnected.innerHTML = '';
+      ids.forEach((cid) => {
+        const target = byId.get(cid);
+        if (!target) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'cursor-pointer rounded-md border border-[#9BC0E2]/26 bg-[#25354C] px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-[#9BC0E2] hover:bg-[#2B6490] hover:text-white';
+        btn.textContent = `${target.title} →`;
+        btn.addEventListener('click', () => {
+          pauseAuto();
+          if (activeFilter !== 'all' && target.category !== activeFilter) {
+            setFilter('all', false);
+          }
+          setActive(cid, true);
+        });
+        inspConnected.appendChild(btn);
+      });
+    };
+
+    const setActive = (id: string, animateText = true) => {
+      const mod = byId.get(id);
+      if (!mod) return;
+      activeId = id;
+      const connectedSet = new Set(mod.connected);
+
+      nodeEls.forEach((el) => {
+        const nid = el.dataset.nodeId || '';
+        const ncat = el.dataset.nodeCat || '';
+        const isActive = nid === id;
+        const isConn = connectedSet.has(nid);
+        const matchesFilter = activeFilter === 'all' || ncat === activeFilter;
+
+        el.classList.toggle('is-active', isActive);
+        el.classList.toggle('is-connected', !isActive && isConn);
+        el.classList.toggle('is-dimmed', !matchesFilter && !isActive && !isConn);
+        el.setAttribute('aria-pressed', String(isActive));
+        el.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+
+      spokeEls.forEach((el) => {
+        const sid = el.dataset.spokeId || '';
+        const scat = el.dataset.spokeCat || '';
+        const isActive = sid === id;
+        const isConn = connectedSet.has(sid);
+        const matchesFilter = activeFilter === 'all' || scat === activeFilter;
+
+        el.classList.toggle('is-active', isActive);
+        el.classList.toggle('is-connected', !isActive && isConn);
+        el.classList.toggle('is-filtered', activeFilter !== 'all' && matchesFilter && !isActive);
+        el.classList.toggle('is-dimmed', !matchesFilter && !isActive && !isConn);
+      });
+
+      arcEls.forEach((el) => {
+        const from = el.dataset.arcFrom || '';
+        const to = el.dataset.arcTo || '';
+        const show =
+          (from === id && connectedSet.has(to)) || (to === id && connectedSet.has(from));
+        el.classList.toggle('is-visible', show);
+      });
+
+      progressDots.forEach((dot) => {
+        const active = dot.dataset.tcJump === id;
+        dot.classList.toggle('is-active', active);
+        dot.classList.toggle('bg-[#9BC0E2]', active);
+        dot.classList.toggle('bg-[#4E6981]/50', !active);
+      });
+
+      mobileChips.forEach((chip) => {
+        const active = chip.dataset.tcChip === id;
+        chip.classList.toggle('is-active', active);
+        chip.classList.toggle('border-[#9BC0E2]', active);
+        chip.classList.toggle('bg-[#2B6490]', active);
+        chip.classList.toggle('text-white', active);
+        chip.classList.toggle('border-[#9BC0E2]/22', !active);
+        chip.classList.toggle('bg-[#172334]', !active);
+        chip.classList.toggle('text-[#D1DCE8]', !active);
+      });
+
+      updateBearing(mod.deg);
+      if (hubCounter) hubCounter.textContent = `${pad2(mod.index)} / 18`;
+
+      const applyCopy = () => {
+        if (inspIndex) inspIndex.textContent = `${pad2(mod.index)} / 18`;
+        if (inspCat) inspCat.textContent = mod.categoryLabel;
+        if (inspFlow) inspFlow.textContent = mod.flowLabel;
+        if (inspTitle) inspTitle.textContent = mod.title;
+        if (inspSummary) inspSummary.textContent = mod.summary;
+
+        if (inspCaps) {
+          inspCaps.innerHTML = '';
+          mod.capabilities.forEach((cap) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML =
+              '<span class="mt-[6px] h-[3px] w-[8px] shrink-0 rounded-full bg-[#4A83B0]" aria-hidden="true"></span>';
+            const span = document.createElement('span');
+            span.textContent = cap;
+            li.appendChild(span);
+            inspCaps.appendChild(li);
+          });
+        }
+
+        renderConnectedButtons(mod.connected);
+
+        if (inspExtraWrap && inspExtra) {
+          inspExtra.innerHTML = '';
+          const tags = mod.integrations.length ? mod.integrations : ['Núcleo nativo ERP'];
+          tags.forEach((tag, idx) => {
+            const span = document.createElement('span');
+            span.className = mod.integrations.length
+              ? 'rounded-md border border-[#4A83B0]/65 bg-[#2B6490]/28 px-2.5 py-1 text-[10.5px] font-semibold text-[#F8FAFC]'
+              : 'rounded-md border border-[#9BC0E2]/22 bg-[#25354C] px-2.5 py-1 text-[10.5px] font-medium text-[#B4C5D8]';
+            span.dataset.tagIdx = String(idx);
+            span.textContent = tag;
+            inspExtra.appendChild(span);
+          });
+        }
+      };
+
+      if (animateText && inspBody && !prefersReduced) {
+        inspBody.classList.add('tc-insp-swap');
+        window.setTimeout(() => {
+          applyCopy();
+          inspBody.classList.remove('tc-insp-swap');
+        }, 110);
+      } else {
+        applyCopy();
+      }
+    };
+
+    const setFilter = (filter: string, jumpToFirst = true) => {
+      activeFilter = filter;
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.tcFilter === filter;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      mobileChips.forEach((chip) => {
+        const visible = filter === 'all' || chip.dataset.chipCat === filter;
+        chip.classList.toggle('opacity-35', !visible);
+      });
+      const list = getVisibleModules();
+      if (jumpToFirst && list.length && !list.some((m) => m.id === activeId)) {
+        setActive(list[0].id, true);
+      } else {
+        setActive(activeId, false);
+      }
+    };
+
+    const step = (delta: number) => {
+      const list = getVisibleModules();
+      if (!list.length) return;
+      const curIdx = list.findIndex((m) => m.id === activeId);
+      const nextIdx = (curIdx + delta + list.length) % list.length;
+      setActive(list[nextIdx].id, true);
+    };
+
+    const syncAutoUI = () => {
+      if (autoBtn) {
+        autoBtn.setAttribute('aria-pressed', String(autoPlay));
+        autoBtn.classList.toggle('tc-autoplay-paused', !autoPlay);
+      }
+      if (autoLabel) {
+        autoLabel.textContent = autoPlay ? 'Pausar recorrido' : 'Iniciar recorrido';
+      }
+    };
+
+    const restartTimer = () => {
+      if (timer) window.clearInterval(timer);
+      timer = undefined;
+      if (autoPlay && inView && !hovered && !prefersReduced) {
+        timer = window.setInterval(() => step(1), 4200);
+      }
+    };
+
+    const pauseAuto = () => {
+      autoPlay = false;
+      syncAutoUI();
+      restartTimer();
+    };
+
+    // Node interactions: hover previews immediately, click locks & pauses auto-tour
+    nodeEls.forEach((el) => {
+      const id = el.dataset.nodeId;
+      if (!id) return;
+      el.addEventListener('mouseenter', () => {
+        hovered = true;
+        restartTimer();
+        if (activeId !== id) setActive(id, true);
+      });
+      el.addEventListener('click', () => {
+        pauseAuto();
+        setActive(id, true);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pauseAuto();
+          setActive(id, true);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          pauseAuto();
+          step(1);
+          root.querySelector<SVGGElement>(`[data-node-id="${activeId}"]`)?.focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          pauseAuto();
+          step(-1);
+          root.querySelector<SVGGElement>(`[data-node-id="${activeId}"]`)?.focus();
+        }
+      });
+    });
+
+    root.addEventListener('mouseenter', () => {
+      hovered = true;
+      restartTimer();
+    });
+    root.addEventListener('mouseleave', () => {
+      hovered = false;
+      restartTimer();
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setFilter(btn.dataset.tcFilter || 'all', true);
+        restartTimer();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-tc-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.tcJump;
+        if (!targetId) return;
+        const target = byId.get(targetId);
+        pauseAuto();
+        if (target && activeFilter !== 'all' && target.category !== activeFilter) {
+          setFilter('all', false);
+        }
+        setActive(targetId, true);
+      });
+    });
+
+    mobileChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const targetId = chip.dataset.tcChip;
+        if (!targetId) return;
+        pauseAuto();
+        setActive(targetId, true);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      pauseAuto();
+      step(-1);
+    });
+    nextBtn?.addEventListener('click', () => {
+      pauseAuto();
+      step(1);
+    });
+    autoBtn?.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      syncAutoUI();
+      restartTimer();
+    });
+
+    // Only auto-cycle while scrolled into viewport
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          restartTimer();
+        },
+        { threshold: 0.2 },
+      );
+      obs.observe(root);
+    } else {
+      inView = true;
+      restartTimer();
+    }
+
+    syncAutoUI();
+    setActive(activeId, false);
+  });
+</script>

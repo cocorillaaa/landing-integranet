@@ -157,7 +157,7 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     partners: ['Panduit', 'Cisco', 'UniFi'],
     image: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
     imageWidth: 1600,
-    imageHeight: 901,
+    imageHeight: 1200,
     imageAlt: 'Rack Panduit con cableado estructurado Cat6 etiquetado y equipo Hikvision instalado por Integranet',
     metric: { value: 'Fluke', label: 'Certificación en cada nodo' },
   },
@@ -177,8 +177,8 @@ export const INFRASTRUCTURE_AREAS: InfraArea[] = [
     ],
     partners: ['Hikvision', 'Fortinet'],
     image: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
-    imageWidth: 1600,
-    imageHeight: 744,
+    imageWidth: 1152,
+    imageHeight: 864,
     imageAlt: 'Centro de monitoreo CCTV industrial con pantallas de videovigilancia implementado por Integranet',
     metric: { value: 'VASP', label: 'Partner certificado Hikvision' },
   },
@@ -518,7 +518,7 @@ export const PROMO_VIDEO = {
     {
       src: withBase('/assets/photos/infra-rack-panduit-hikvision.jpg'),
       width: 1600,
-      height: 901,
+      height: 1200,
       alt: 'Rack Panduit con cableado estructurado azul instalado por personal de Integranet',
       eyebrow: 'Trabajo en sitio · 01',
       title: 'Cableado estructurado Panduit y grabación Hikvision',
@@ -533,32 +533,32 @@ export const PROMO_VIDEO = {
     },
     {
       src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
-      width: 1440,
-      height: 1080,
+      width: 1152,
+      height: 864,
       alt: 'Equipo Fluke Networks Versiv 2 certificando enlaces con resultado aprobatorio',
       eyebrow: 'Certificación · 03',
       title: 'Validación de cada nodo con equipo Fluke Networks Versiv 2',
     },
     {
       src: withBase('/assets/photos/infra-cctv-monitoreo-hd.jpg'),
-      width: 1600,
-      height: 744,
+      width: 1152,
+      height: 864,
       alt: 'Centro de monitoreo CCTV industrial implementado por Integranet',
       eyebrow: 'Seguridad electrónica · 04',
       title: 'Centros de monitoreo CCTV y videovigilancia empresarial',
     },
     {
       src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
-      width: 1280,
-      height: 960,
+      width: 1152,
+      height: 864,
       alt: 'Peinado de cableado estructurado Cat6 con velcro Panduit en site empresarial',
       eyebrow: 'Redes empresariales · 05',
       title: 'Peinado y etiquetado Cat6 bajo estándares internacionales',
     },
     {
       src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
-      width: 1280,
-      height: 960,
+      width: 1152,
+      height: 864,
       alt: 'Instalación de enlaces satelitales e inalámbricos en sitio por equipo de Integranet',
       eyebrow: 'Conectividad · 06',
       title: 'Enlaces satelitales e inalámbricos de alta disponibilidad',
@@ -616,7 +616,7 @@ export const ROLE_SOLUTIONS: RoleSolution[] = [
 ];
 
 export const CLIENTS: ClientLogo[] = [
-  // Todos los 53 clientes reales intercalados (21 Infraestructura + 18 TruckControl + 14 PVIntegra)
+  // Todos los 54 clientes reales intercalados (21 Infraestructura + 19 TruckControl con Plextyren + NOE + 14 PVIntegra)
   { name: 'Fender', sector: 'Manufactura', src: withBase('/assets/clients/fender.png'), isMonochromeWhite: true },
   { name: 'Tecma Group', sector: 'Logística y Transporte · TruckControl', src: withBase('/assets/clients/tecma.png'), isMonochromeWhite: true },
   { name: 'Comex', sector: 'Retail · PVIntegra', src: withBase('/assets/clients/comex.png'), isMonochromeWhite: true },
@@ -667,6 +667,7 @@ export const CLIENTS: ClientLogo[] = [
   { name: 'Factory1', sector: 'Manufactura y Fulfillment · TruckControl', src: withBase('/assets/clients/factory1.png'), isMonochromeWhite: true },
   { name: 'Punta Morro Hotel', sector: 'Hospitalidad', src: withBase('/assets/clients/punta-morro.png'), isMonochromeWhite: true },
   { name: 'Plextyren', sector: 'Industria y Distribución · TruckControl', src: withBase('/assets/clients/plextyren.png'), isMonochromeWhite: true },
+  { name: 'Number 1 Expedite (NOE)', sector: 'Logística Expedite · TruckControl', src: withBase('/assets/clients/noe.png'), isMonochromeWhite: true },
   { name: 'EM Manufacturing', sector: 'Manufactura', src: withBase('/assets/clients/em-manufacturing.png'), isMonochromeWhite: true },
   { name: 'Thor Urbana', sector: 'Desarrollo', src: withBase('/assets/clients/thor-urbana.png'), isMonochromeWhite: true },
   { name: 'Nissan Ensenada', sector: 'Automotriz', src: withBase('/assets/clients/nissan-ensenada.png'), isMonochromeWhite: true },
@@ -697,7 +698,7 @@ export const TRUCKCONTROL_CLIENTS: { name: string; sector: string; src: string; 
   { name: 'Transportes HARF', sector: 'Carga Especializada', src: withBase('/assets/clients-truck/harf.png'), width: 440, height: 89 },
   { name: 'ABBA Logistic', sector: 'Almacenaje y Carga', src: withBase('/assets/clients-truck/abba-logistic.png'), width: 440, height: 179 },
   { name: 'Factory1', sector: 'Fulfillment', src: withBase('/assets/clients-truck/factory1.png'), width: 440, height: 110, darkTile: true },
-  { name: 'Plextyren', sector: 'Industria', src: withBase('/assets/clients-truck/plextyren.png'), width: 440, height: 105 },
+  { name: 'Number 1 Expedite (NOE)', sector: 'Logística Expedite', src: withBase('/assets/clients-truck/noe.png'), width: 440, height: 168, darkTile: true },
 ];
 
 export const PV_INTEGRA_CLIENTS: { name: string; sector: string; src: string; width: number; height: number; darkTile?: boolean }[] = [
@@ -797,16 +798,16 @@ export const PROCESS_STEPS = [
 export const OFFICE_GALLERY: OfficePhoto[] = [
   {
     src: withBase('/assets/photos/office-exterior.jpg'),
-    width: 640,
-    height: 385,
+    width: 1600,
+    height: 963,
     title: 'Oficinas Integranet · Ensenada',
     caption: 'Isla Santa Catalina 198, Nueva Ensenada, B.C.',
     isPlaceholder: false,
   },
   {
     src: withBase('/assets/photos/team-aniversario.jpg'),
-    width: 720,
-    height: 405,
+    width: 1600,
+    height: 900,
     title: 'Nuestro Equipo · 15 Aniversario',
     caption: 'Ingenieros, técnicos certificados y especialistas en desarrollo.',
     isPlaceholder: false,
@@ -823,15 +824,15 @@ export const INFRA_GALLERY = [
   },
   {
     src: withBase('/assets/photos/infra-fluke-versiv-pasa.jpg'),
-    width: 1440,
-    height: 1080,
+    width: 1152,
+    height: 864,
     title: 'Fluke Versiv 2',
     tag: 'Certificación',
   },
   {
     src: withBase('/assets/photos/infra-cableado-cat6-hd.jpg'),
-    width: 1280,
-    height: 960,
+    width: 1152,
+    height: 864,
     title: 'Peinado Panduit',
     tag: 'Cableado Cat6',
   },
@@ -844,8 +845,8 @@ export const INFRA_GALLERY = [
   },
   {
     src: withBase('/assets/photos/infra-enlaces-starlink.jpg'),
-    width: 1280,
-    height: 960,
+    width: 1152,
+    height: 864,
     title: 'Enlaces Starlink',
     tag: 'Conectividad',
   },

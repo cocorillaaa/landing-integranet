@@ -7,6 +7,7 @@ import {
   CUSTOM_SOFTWARE_IA,
 } from '../../data/integranet';
 import PvIntegraDemoShowcase from './PvIntegraDemoShowcase.astro';
+import TruckControlDiagram from './TruckControlDiagram.astro';
 
 interface Props {
   theme?: 'dark' | 'light' | 'slate' | 'navy';
@@ -54,41 +55,6 @@ const palette = {
     diagramBg: 'bg-white border-[#D1DCE8]',
   },
 }[theme];
-
-const tcGroups = [
-  {
-    title: 'Operación y apps móviles',
-    items: [
-      'Apps Chofer, Guardia, Tráfico y Gerencia',
-      'Tráfico y rutas GPS',
-      'Renta de cajas y yarda',
-    ],
-  },
-  {
-    title: 'Taller, refacciones y costeo',
-    items: [
-      'Mantenimiento preventivo y correctivo',
-      'Refacciones, compras y almacén',
-      'Costeo por unidad y viaje',
-    ],
-  },
-  {
-    title: 'Fiscal y fronterizo',
-    items: [
-      'Carta Porte y e-Manifest',
-      'Trazabilidad C-TPAT',
-      'CONTPAQi y QuickBooks',
-    ],
-  },
-  {
-    title: 'Finanzas, BI y portal',
-    items: [
-      'BI, Big Data y reportes',
-      'Bancos, nóminas y cobranza',
-      'Portal web y facturación',
-    ],
-  },
-];
 
 const aiCardCopy: Record<string, { num: string; title: string; keywords: string[] }> = {
   soluciones: {
@@ -147,74 +113,8 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
       </p>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-      <!-- Real Diagram Image + Zoom -->
-      <div class="lg:col-span-7">
-        <button
-          type="button"
-          class:list={['group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border p-2 text-left sm:p-3', palette.diagramBg]}
-          data-sw-zoom={TRUCKCONTROL_ERP.diagramImage}
-          data-sw-zoom-alt={TRUCKCONTROL_ERP.diagramAlt}
-          aria-label="Ampliar Diagrama General de TruckControl ERP"
-        >
-          <img
-            src={TRUCKCONTROL_ERP.diagramImage}
-            alt={TRUCKCONTROL_ERP.diagramAlt}
-            width="1600"
-            height="986"
-            loading="lazy"
-            decoding="async"
-            class="block h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.015]"
-          />
-          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#1C293C]/90 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors group-hover:bg-[#2B6490]">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
-            </svg>
-            Ampliar diagrama
-          </span>
-        </button>
-      </div>
-
-      <!-- Editorial Hairline Accordions (no heavy boxes) -->
-      <div class="flex flex-col gap-5 lg:col-span-5">
-        <div class="divide-y divide-[#9BC0E2]/20 border-y border-[#9BC0E2]/20">
-          {tcGroups.map((group, idx) => (
-            <details open={idx === 0} class="ig-acc group">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[13.5px] font-semibold text-[#F8FAFC] transition-colors hover:text-[#9BC0E2]">
-                <span>{group.title}</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9BC0E2"
-                  stroke-width="2.2"
-                  class="shrink-0 transition-transform duration-200 group-open:rotate-180"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </summary>
-              <ul class="space-y-2 pb-4 text-[12.5px] text-[#D1DCE8]">
-                {group.items.map((item) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-[7px] h-[3px] w-[7px] shrink-0 rounded-full bg-[#4A83B0]" aria-hidden="true"></span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          {TRUCKCONTROL_ERP.integrations.map((tag) => (
-            <span class:list={['border px-2.5 py-1 text-[11px] font-semibold', palette.chip]}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
+    <div class="mt-6">
+      <TruckControlDiagram mode="full" idPrefix={idPrefix} />
     </div>
 
     <!-- TruckControl Clients Grid -->
@@ -501,27 +401,6 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
   )}
 </div>
 
-<!-- Lightbox Zoom Modal (shared for TruckControl Diagram) -->
-<div
-  class="ig-sw-modal fixed inset-0 z-[120] hidden items-center justify-center bg-[#0F1724]/94 p-4 sm:p-8"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Diagrama General TruckControl ERP ampliado"
-  data-sw-modal={idPrefix}
->
-  <button
-    type="button"
-    data-sw-close
-    aria-label="Cerrar vista ampliada"
-    class="absolute right-4 top-4 cursor-pointer rounded-lg border border-white/30 bg-[#1C293C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2B6490]"
-  >
-    Cerrar ✕
-  </button>
-  <div class="max-h-[90vh] w-full max-w-6xl overflow-auto rounded-2xl bg-white p-2 sm:p-4">
-    <img src="" alt="" data-sw-modal-img class="mx-auto block max-h-[82vh] w-auto object-contain" />
-  </div>
-</div>
-
 <style>
   .ig-acc summary::-webkit-details-marker {
     display: none;
@@ -575,38 +454,6 @@ const aiCardCopy: Record<string, { num: string; title: string; keywords: string[
           serviceSelect.value = link.dataset.prefillService;
         }
       });
-    });
-
-    // Zoom modal (move to <body> so ancestors never clip it)
-    const modal = document.querySelector<HTMLElement>(`[data-sw-modal="${idPrefix}"]`);
-    if (modal) document.body.appendChild(modal);
-    const modalImg = modal?.querySelector<HTMLImageElement>('[data-sw-modal-img]');
-    const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-sw-close]');
-
-    const closeModal = () => {
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    };
-
-    root.querySelectorAll<HTMLButtonElement>('[data-sw-zoom]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        if (!modal || !modalImg) return;
-        modalImg.src = trigger.dataset.swZoom || '';
-        modalImg.alt = trigger.dataset.swZoomAlt || '';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    closeBtn?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
     });
   });
 </script>
